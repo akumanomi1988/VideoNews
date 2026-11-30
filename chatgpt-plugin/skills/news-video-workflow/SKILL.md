@@ -8,7 +8,8 @@ description: Use VideoNews AI Studio for conversational NewSphere news research,
 ## NewSphere economic and social desk
 
 When the user has not specified a topic, look first for changes to household
-finances and everyday public services in Spain. Compare the concrete
+finances and everyday public services in Spain. Prioritize housing, employment,
+taxes, benefits, prices, energy and regulation with practical consequences. Compare the concrete
 consequence, novelty, source support, visual evidence and overlap with the
 channel before selecting. Record why an exceptional off-beat story matters.
 

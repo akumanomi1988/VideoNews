@@ -82,3 +82,120 @@ Los datos del canal no se usaron para atribuir causalidad.
 Las medidas de volumen, pausas y alineación no permiten juzgar expresividad,
 acento o fatiga. Las cifras de actividad de prueba no permiten inferir
 retención orgánica. El A/B local compara el montaje, no el rendimiento del canal.
+
+## Revalidaci?n de los m?steres en Windows
+
+La muestra se eligi? por los temas solicitados y por disponibilidad de proyecto, MP4 y marcas de palabra. Se ejecut? ffprobe sobre cada fichero. Los l?mites de plano se reconstruyeron con el mismo c?lculo de Studio y se contrastaron visualmente con la hoja de contacto. Las aperturas incluyen las palabras cuya marca inicial es anterior a 00:30; conservan el texto guardado.
+
+Seis de ocho aperturas repiten la bienvenida. Los primeros planos duran entre 14,1 y 23,9 segundos. Los grafismos con archivo de animaci?n se contabilizan por separado del movimiento de c?mara. La duraci?n y las pausas proceden de marcas de audio. La pronunciaci?n, prosodia y fatiga quedan para la audici?n. Los datos disponibles no permiten atribuir estos patrones a una ca?da de audiencia.
+
+### 1. GTA VI cuesta 79,99 € y sale a 30 FPS: por qué su lanzamiento decepciona
+
+Proyecto `5053cca9d4ab43f8b0bfc7715131e665`. M?ster de 203.08 s.
+
+> Bienvenidos a NewSphere. Hoy vamos a hablar de por qué el estreno de Gran Theft Auto seis decepciona en puntos que importan. La edición básica de PlayStation cuesta casi ochenta euros en España. Y el gran escaparate de la generación llega con un objetivo de treinta imágenes por segundo. Vaya manera de pedirle al jugador que pague como en primera fila y acepte el menú cerrado. Dale a me gusta, suscríbete, activa la campana y dime qué cambiarías tú: el precio, la fluidez o las misiones.
+
+- Gancho y desarrollo. Precio y fluidez se anuncian pronto. La valoraci?n ?decepciona? se adelanta a la comparaci?n.
+- Correspondencia visual. La caja registradora se mantiene durante la primera escena. El calendario posterior aporta datos; una comparaci?n de framerate y precio ayudar?a antes.
+- Planos en segundos. 23.5, 21.1, 26.5, 27.8, 24.3, 26.7, 31.3, 21.9. 8 recursos por hash y 2 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.60 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. Enlazar un an?lisis de rendimiento si existe; el cierre actual invita a suscribirse.
+- Empaquetado. Miniatura ?GTA VI a 30 FPS?. Descripci?n de 1697 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 2. El INE registra un 13,4 % menos de compraventas de vivienda en septiembre
+
+Proyecto `8d154b25b3e1444a90ac21c1124d7213`. M?ster de 216.33 s.
+
+> Bienvenidos a NewSphere. Hoy vamos a hablar de la caída de las compraventas de vivienda en España. Imagina que llevas semanas mirando pisos. Lees que se han vendido menos y, por un segundo, te ves negociando una rebaja. Pero el dato cuenta llaves que cambian de manos. Para saber qué pasa con la etiqueta del precio, hace falta mirar la otra mitad de la foto. Antes de seguir, dale a me gusta, suscríbete, activa la campana y dime: si buscaras piso, ¿qué cambiarías tú, el barrio o el tamaño?
+
+- Gancho y desarrollo. Promesa ?til: distinguir transacciones de precios. La hip?tesis llega antes que la cifra del titular.
+- Correspondencia visual. La llave mantiene el encuadre durante la apertura. Mostrar desde el principio dos series separadas con sus periodos y unidades.
+- Planos en segundos. 22.4, 17.9, 25.9, 25.0, 20.5, 24.2, 31.4, 25.6, 23.3. 9 recursos por hash y 2 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.62 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. El cierre da una pista pr?ctica sobre precios comparables y luego vuelve a la suscripci?n.
+- Empaquetado. Miniatura ?Menos ventas de pisos?. Descripci?n de 1143 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 3. El SMI sube a 1.286 € en 2027: qué notarás en tu nómina
+
+Proyecto `7ce4fd67ba2f4c0a8b1c7e133a9277f1`. M?ster de 231.33 s.
+
+> Bienvenidos a NewSphere. Hoy vamos a hablar de la subida del salario mínimo en 2027. El titular anuncia 65 euros más por paga. Pero cuando abras la nómina, hay tres preguntas distintas: cuánto sube el mínimo bruto, qué ocurre con los impuestos y cómo cuentan los complementos que ya cobras. Si esta noticia te afecta, o simplemente quieres entenderla sin traducir un real decreto, dale a like, suscríbete y activa la campana. Y cuéntame: ¿qué cambiarías tú para que una subida
+
+- Gancho y desarrollo. ?65 euros m?s por paga? concreta la promesa. Se juntan bruto, impuestos y complementos antes de explicar cada caso.
+- Correspondencia visual. Doce recursos y cero animaciones registradas. Una n?mina simulada por capas aclarar?a bruto, complementos y retenci?n.
+- Planos en segundos. 19.8, 19.0, 23.4, 16.1, 14.9, 16.3, 14.7, 20.2, 21.6, 19.7, 17.7, 28.0. 12 recursos por hash y 0 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.68 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. El cierre pide suscripci?n y temas siguientes. Es m?s ?til enlazar una explicaci?n de n?mina.
+- Empaquetado. Miniatura ?65 € MÁS, ¿AL BOLSILLO??. Descripci?n de 1707 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 4. VOX propone bajar impuestos y dar prioridad a españoles en vivienda pública
+
+Proyecto `58af2ba9a6d54c7ebf75f807cc53daab`. M?ster de 217.75 s.
+
+> Bienvenidos a NewSphere. Hoy vamos a hablar del programa electoral de Vox para el veintinueve de noviembre. Imagina que en una mano tienes la llave de tu primera casa y en la otra, la solicitud de vivienda pública. Vox propone quitar impuestos en un lado y cambiar quién tiene prioridad en el otro. Son dos puertas distintas, y conviene mirar qué llave abre cada una. Dale a me gusta, suscríbete, activa la campana y cuéntame: ¿qué cambiarías tú? Hoy vamos a ver cuánto promete quitar Vox de la factura,
+
+- Gancho y desarrollo. Las dos llaves representan dos propuestas distintas. El saludo y la petici?n de interacci?n aplazan sus condiciones.
+- Correspondencia visual. La met?fora inicial dura m?s de veinte segundos. Dos tarjetas con fuente y condici?n distinguir?an impuesto y prioridad.
+- Planos en segundos. 22.3, 19.1, 24.4, 22.9, 26.8, 28.4, 25.5, 23.4, 25.0. 9 recursos por hash y 2 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.72 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. Cita programa y convocatoria. El CTA de cierre vuelve a abrir una elecci?n de temas.
+- Empaquetado. Miniatura ?Propuestas de VOX?. Descripci?n de 1212 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 5. Debate económico: las cifras grandes y las preguntas pendientes
+
+Proyecto `9df0f7e5e2bb4bc2a13c56a9ffa87b48`. M?ster de 226.58 s.
+
+> Cincuenta mil euros de salario medio y un millón de viviendas. Las cifras del debate suenan grandes, pero todavía faltan las instrucciones de montaje. El encuentro económico de anoche en laSexta dejó propuestas muy distintas. Para entenderlas, la pregunta útil no es quién habló más alto, sino qué promete cada uno y cómo pretende conseguirlo. Por el PSOE participó Carlos Cuerpo y por el PP, Juan Bravo. Frente Amplio estuvo representado por Pablo Bustinduy y Vox por José María Figaredo.
+
+- Gancho y desarrollo. Abre con cincuenta mil euros y un mill?n de viviendas. Promete examinar c?mo se lograr?an, aunque la lista de participantes interrumpe el avance.
+- Correspondencia visual. Las maquetas contextualizan la vivienda, pero los datos requieren un cuadro de compromisos y medidas.
+- Planos en segundos. 21.0, 26.0, 22.0, 23.3, 22.6, 24.5, 23.1, 22.7, 19.7, 21.5. 10 recursos por hash y 1 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.65 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. Retoma la met?fora de las instrucciones. Una continuaci?n debe desarrollar una medida concreta.
+- Empaquetado. Miniatura ?FALTA EL CÓMO?. Descripci?n de 1726 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 6. Gasolina y diésel: siguen los 20 céntimos, pero ojo con esto
+
+Proyecto `1c25d529e9954b9cbc3bf37418f436d4`. M?ster de 210.06 s.
+
+> Los veinte céntimos siguen en diciembre. Pero no son un cupón que puedas exigir en la caja de la gasolinera. La noticia tiene dos partes: continúa la rebaja fiscal de gasolina y diésel, y eso no significa que el surtidor vaya a marcar veinte céntimos menos mañana. Vamos a separar el alivio del espejismo. La novedad se conoció este trece de noviembre, tras publicarse los datos de precios de octubre. El Independiente y elDiario.es coinciden: esos datos mantienen la rebaja
+
+- Gancho y desarrollo. Abre con una cifra y aclara que el efecto en surtidor es distinto. ?Vamos a separar el alivio del espejismo? a?ade ?nfasis sin un dato nuevo.
+- Correspondencia visual. La gasolinera aparece repetida en las muestras iniciales. Una f?rmula visual separar?a impuesto y precio final de inmediato.
+- Planos en segundos. 19.6, 20.5, 22.6, 22.0, 22.0, 20.4, 21.7, 20.9, 20.3, 20.2. 10 recursos por hash y 2 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.60 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. Distingue precio y vigencia normativa. Puede continuar hacia el coste de otros suministros.
+- Empaquetado. Miniatura ?SIGUEN LOS 20 CÉNTIMOS?. Descripci?n de 1563 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 7. Bruselas avisa: la falta de vivienda puede frenar el empleo en España
+
+Proyecto `6c98dcff57f04888a7a8f32d28dfcae4`. M?ster de 226.21 s.
+
+> Bienvenidos a NewSphere. Hoy vamos a hablar de la advertencia de Bruselas sobre la vivienda y el empleo en España. Puedes conseguir trabajo y seguir sin poder mudarte. Esa puerta cerrada también puede frenar la economía. Si te interesa entender cómo te afecta, dale a me gusta, suscríbete y activa la campana. Y nos interesa saber qué cambiarías tú para mejorar el acceso a la vivienda. Hoy vamos a ver qué ha dicho la Comisión, cómo conecta el alquiler con el empleo y por qué construir más no
+
+- Gancho y desarrollo. La conexi?n ?puedes conseguir trabajo y seguir sin poder mudarte? traduce el informe a una situaci?n comprensible. Las llamadas a interactuar ocupan parte de la apertura.
+- Correspondencia visual. La puerta representa una barrera. Un diagrama alquiler, distancia y movilidad aportar?a relaciones visibles.
+- Planos en segundos. 14.1, 18.1, 19.6, 18.4, 19.3, 18.8, 19.0, 19.1, 18.4, 19.7, 21.4, 20.3. 12 recursos por hash y 1 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.64 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. Termina con otra invitaci?n de interacci?n. Puede continuar en el episodio sobre compraventas, si se explica la relaci?n.
+- Empaquetado. Miniatura ?TRABAJO SÍ, CASA NO?. Descripci?n de 1705 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### 8. El Congreso avala las ayudas por la DANA Adam: quién puede pedirlas
+
+Proyecto `e16b1b1aeedd4fd688f1635eb572b17a`. M?ster de 203.88 s.
+
+> Bienvenidos a NewSphere. Hoy vamos a hablar de las ayudas tras la dana Adam. Imagina que tienes un bar y que, después de la riada, encuentras la persiana intacta. Pero la calle está cortada, los clientes no pueden llegar y el negocio pierde varios días de actividad. El decreto contempla algo que a primera vista parece raro: también puedes acreditar el impacto aunque el agua no haya entrado. Dale a me gusta, suscríbete, activa la campana y dime qué cambiarías tú para que estas ayudas lleguen antes.
+
+- Gancho y desarrollo. El ejemplo del bar con persiana intacta hace comprensible una condici?n poco intuitiva. El CTA llega en medio de la explicaci?n.
+- Correspondencia visual. El primer plano dura cerca de 24 segundos. Separar acceso cortado, efecto econ?mico y prueba documental mediante revelaciones.
+- Planos en segundos. 23.9, 18.2, 23.7, 21.5, 22.8, 22.9, 21.1, 24.8, 24.9. 9 recursos por hash y 2 con animaci?n registrada.
+- Voz. Mayor pausa entre palabras 0.86 s. La alineaci?n y las pausas no eval?an la calidad de la interpretaci?n.
+- Cierre y continuidad. Resuelve con comprobaciones pr?cticas. El cierre promete seguimiento sin seleccionar un v?deo relacionado.
+- Empaquetado. Miniatura ?Ayudas tras la DANA?. Descripci?n de 1488 caracteres. Su texto completo y el t?tulo guardado constan en el registro local de auditor?a.
+
+### Correcciones prioritarias
+
+1. Entregar la consecuencia y su evidencia visual desde la primera frase.
+2. Tratar un cambio de cifra, documento o relaci?n como evento visual con un tiempo de audio verificable.
+3. Comparar voces con el mismo texto y volumen equiparado.
+4. Usar un cierre relacionado cuando el cat?logo contenga una continuaci?n editorial ?til.

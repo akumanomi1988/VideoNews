@@ -1,0 +1,747 @@
+{
+  "brief": {
+    "selection_mode": "manual",
+    "selected_story": {
+      "title": "Hipoteca | Cómo cambian la cuota y el coste total con el tipo y el plazo",
+      "summary": "Una simulación paso a paso de una hipoteca con distintos tipos y plazos. Los importes son ejemplos con supuestos explícitos. La comparación separa cuota mensual, amortización e intereses totales.",
+      "primary_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+      "why_selected": "¿Qué diferencia hay entre bajar la cuota y abaratar la hipoteca?"
+    },
+    "alternatives": [],
+    "verified_sources": [
+      {
+        "title": "Simulador de préstamo hipotecario o personal",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "publisher": "Banco de España",
+        "published_at": "Consulta 30 de noviembre de 2026",
+        "supports": "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      },
+      {
+        "title": "Cuota hipotecaria",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+        "publisher": "Banco de España",
+        "published_at": "Consulta 30 de noviembre de 2026",
+        "supports": "Capital amortizado más intereses. En el sistema francés la cuota se mantiene cuando el tipo de interés no cambia."
+      },
+      {
+        "title": "Cálculo de la TAE de un préstamo hipotecario",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES",
+        "publisher": "Banco de España",
+        "published_at": "Consulta 30 de noviembre de 2026",
+        "supports": "Distingue gastos periódicos y gastos en origen. Cálculo bajo supuestos explícitos."
+      }
+    ],
+    "format": "long",
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 361,
+    "duration_tolerance_seconds": 54,
+    "editorial_format": "DEEP_DIVE",
+    "editorial_angle": "¿Qué diferencia hay entre bajar la cuota y abaratar la hipoteca?",
+    "tone": "Castellano directo, preguntas concretas y ejemplos explícitos.",
+    "target_audience": "Personas en España que quieren entender vivienda y economía cotidiana",
+    "language": "es-ES",
+    "narrative_concept": "Una simulación paso a paso de una hipoteca con distintos tipos y plazos. Los importes son ejemplos con supuestos explícitos. La comparación separa cuota mensual, amortización e intereses totales.",
+    "opening_hook": "Ciento cincuenta mil euros de hipoteca a veinticinco años salen a unos setecientos once euros al mes al tres por ciento.",
+    "visual_strategy": "Explicaciones visuales y revelaciones ligadas a palabras alineadas.",
+    "image_sources": [
+      "Composiciones originales de GraphicsEngine"
+    ],
+    "destination": "NewSphere",
+    "privacy_status": "private",
+    "approval_status": "approved"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "narration": "Ciento cincuenta mil euros de hipoteca a veinticinco años salen a unos setecientos once euros al mes al tres por ciento. Al cuatro por ciento, la misma deuda sube a unos setecientos noventa y dos. El ejemplo usa cuotas mensuales y deja fuera gastos y comisiones. Cada cifra sale de cambiar una sola variable. Al final veremos qué ocurre cuando la variable que mueves es el plazo y el interés se queda quieto.",
+      "visual_prompt": "Landscape 16:9. A concerned hand-drawn homebuyer compares two faceless stacks of coins beside a paper model house at a kitchen table. Each stack has visibly different height, one gloved hand shifts coins, rich hand-inked foreground-midground depth, warm window light. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "La misma deuda, otra cuota",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Préstamo simulado: 150.000 €",
+          "phrase": "ciento cincuenta mil euros",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "3 % nominal: 711,32 €/mes",
+          "phrase": "setecientos once euros",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "4 % nominal: 791,76 €/mes",
+          "phrase": "setecientos noventa y dos",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "narration": "Una cuota reúne dos pagos. Uno reduce lo que debes al banco. El otro paga el interés por usar ese dinero durante el mes. Para un préstamo de cuota constante hacen falta el capital inicial, el tipo y el número de pagos. Aquí partimos de un sistema francés con pagos mensuales. Si cambian las condiciones del contrato, cambia también el cálculo y puede cambiar la cifra que ves en la cuenta.",
+      "visual_prompt": "Landscape 16:9. On a credibly staged kitchen table, a cartoon homebuyer splits a pile of coins between a small wooden model house and a plain bank tray. Oversized readable hands, engaging face, vertical upper clearance for data overlays. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Qué intenta resolver la cuota",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Capital amortizado más intereses. En el sistema francés la cuota se mantiene cuando el tipo de interés no cambia."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Amortización: reduce la deuda",
+          "phrase": "reduce lo que debes",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "Interés: coste del periodo",
+          "phrase": "durante el mes",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "Sistema francés de cuota constante",
+          "phrase": "sistema francés",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-03",
+      "narration": "Volvamos al préstamo de ciento cincuenta mil euros. Si el tipo nominal anual es del tres por ciento, nuestro cálculo simplificado lo divide en doce meses. Eso da un cuarto de punto porcentual al mes. Aplicado al saldo inicial, el primer interés suma trescientos setenta y cinco euros. Como la cuota es mayor, el resto se dedica a devolver capital. Después de pagar ese recibo, el saldo pendiente es un poco menor.",
+      "visual_prompt": "Gráfico original. Desmontar el primer recibo",
+      "visual_concept": "Desmontar el primer recibo",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-04",
+      "narration": "El mes siguiente, los intereses se calculan sobre lo que queda por pagar. Si el tipo sigue igual, la cuota total es la misma. Como el saldo pendiente ha bajado, también baja un poco el interés de ese mes y aumenta la parte de capital que devuelves. El recibo se parece al anterior por fuera. Por dentro va cambiando la proporción entre intereses y amortización.",
+      "visual_prompt": "Gráfico original. La composición cambia mes a mes",
+      "visual_concept": "La composición cambia mes a mes",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Capital amortizado más intereses. En el sistema francés la cuota se mantiene cuando el tipo de interés no cambia."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-05",
+      "narration": "Ahora mantenemos la deuda y el plazo y movemos el tipo un punto, del tres al cuatro por ciento. En el ejemplo simulado, la diferencia es de unos ochenta euros mensuales. Esta comparación sirve porque hemos dejado iguales todas las demás variables. Si comparas dos ofertas con capitales o plazos distintos, la diferencia ya combina varios cambios. Primero empareja las condiciones y después observa cuánto mueve el recibo cada ajuste.",
+      "visual_prompt": "Gráfico original. Un cambio aislado en el tipo",
+      "visual_concept": "Un cambio aislado en el tipo",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-06",
+      "narration": "Ahora probemos el movimiento contrario. Fijamos el interés del tres por ciento y alargamos de veinticinco a treinta años la devolución. El capital que hay que devolver es el mismo y hay sesenta cuotas adicionales. Eso reduce el importe mensual. Con los supuestos de este cálculo, queda en unos seiscientos treinta y dos euros. La primera cifra que ves mejora si mirabas solo el presupuesto de este mes. Falta mirar el total.",
+      "visual_prompt": "Landscape 16:9. A wide hand-inked scene of a homebuyer replacing a short strip of blank calendar sheets with a longer strip beside a model house and a stack of coins. Face and hands large, kept above the lower text area of the thumbnail, no lettering. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Qué cambia con el plazo",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "3 % nominal se mantiene",
+          "phrase": "interés del tres por ciento",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "De 25 a 30 años",
+          "phrase": "veinticinco a treinta años",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "Nueva cuota aproximada: 632,41 €",
+          "phrase": "seiscientos treinta y dos euros",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-07",
+      "narration": "La deuda tarda más tiempo en bajar y se cobran intereses durante más meses. Redondeando, el ejemplo de veinticinco años acumula unos sesenta y tres mil cuatrocientos euros de intereses. El de treinta años, unos setenta y siete mil setecientos. El dato que cambia tu lectura es que la cuota mensual y el coste total responden a preguntas distintas. Una describe el esfuerzo de cada mes. El otro explica cuánto se habrá pagado por financiarse.",
+      "visual_prompt": "Gráfico original. Pagar menos al mes y más en total",
+      "visual_concept": "Pagar menos al mes y más en total",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-08",
+      "narration": "En un préstamo variable, el tipo puede cambiar en la fecha de revisión prevista en el contrato. Para calcular lo que pasa entonces se parte del saldo de ese momento y del plazo que queda. Por eso una simulación de cambio de tipo al principio no equivale a la revisión de una hipoteca que lleva años en marcha. La idea útil es volver a introducir los datos de la fecha de revisión y comprobar qué supuesto ha cambiado.",
+      "visual_prompt": "Gráfico original. Revisión en un préstamo variable",
+      "visual_concept": "Revisión en un préstamo variable",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Capital amortizado más intereses. En el sistema francés la cuota se mantiene cuando el tipo de interés no cambia."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-09",
+      "narration": "El cálculo de nuestras cuotas supone que no hay gastos adicionales ni comisiones. Una oferta real puede incluir gastos en origen y costes periódicos, según sus condiciones. La tasa anual equivalente incorpora determinados costes y se calcula bajo supuestos explícitos. Si tienes delante dos ofertas, comprueba qué se ha incluido y qué tendría que cambiar para que el coste sea distinto. La tasa y la cuota cuentan partes relacionadas de la misma decisión.",
+      "visual_prompt": "Gráfico original. Qué queda fuera del recibo",
+      "visual_concept": "Qué queda fuera del recibo",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Distingue gastos periódicos y gastos en origen. Cálculo bajo supuestos explícitos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-10",
+      "narration": "Una comparación entendible cabe en tres movimientos. Primero escribe capital, plazo y tipo de cada ficha. En segundo lugar anota cuándo se revisa el tipo, si la oferta prevé revisión. En tercero guarda las comisiones y cargos que cada simulación incluye. Así puedes explicar qué produce la diferencia de cuota y qué coste permanece fuera de esa parte. El simulador del Banco de España permite repetir el ejercicio con los datos del contrato.",
+      "visual_prompt": "Gráfico original. Comparar dos ofertas con orden",
+      "visual_concept": "Comparar dos ofertas con orden",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-12",
+      "narration": "Imagina que recibes un ingreso extraordinario y lo usas para reducir la deuda pendiente. Un simulador permite comparar dos caminos con el mismo importe amortizado. En uno conservas el plazo y reduces la cuota. En el otro mantienes la cuota y acortas el plazo. Son resultados diferentes porque cambian calendarios distintos. Al compararlos incluye la fecha del pago y cualquier comisión que corresponda a las condiciones del préstamo.",
+      "visual_prompt": "Gráfico original. Simular una amortización anticipada",
+      "visual_concept": "Simular una amortización anticipada",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-13",
+      "narration": "En el cálculo de veinticinco años, la cuota de setecientos once euros se repite trescientas veces si mantenemos el tipo del tres por ciento. Al sumar esas cuotas, el capital inicial ya está incluido dentro del total. Para aislar el coste por intereses, resta los ciento cincuenta mil euros prestados. Esa operación mantiene claro qué parte era dinero recibido y qué parte pagaste por tenerlo disponible durante esos años. Los importes aquí se calculan antes de redondear.",
+      "visual_prompt": "Gráfico original. Ver cuánto sale de la cuenta",
+      "visual_concept": "Ver cuánto sale de la cuenta",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-14",
+      "narration": "Antes de cambiar varias cifras a la vez, prepara un caso de referencia y un caso alternativo. Mantén igual el plazo si quieres estudiar el interés. Mantén igual el interés si quieres estudiar el plazo. Guarda también los gastos que has decidido incluir y la fecha en la que haces el cálculo. Así, cuando aparezca una oferta nueva, podrás explicar qué supuesto explica la diferencia y qué parte del ejemplo depende de ese escenario.",
+      "visual_prompt": "Gráfico original. Usar escenarios con el mismo horizonte",
+      "visual_concept": "Usar escenarios con el mismo horizonte",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-15",
+      "narration": "La cuota dice cuánto sale de tu cuenta cada mes. Para entender la oferta completa, pon al lado el plazo y el coste que obtienes con los mismos supuestos. Vuelve a calcular si cambia el tipo y distingue los números de la simulación de las condiciones escritas. Esa es la forma de saber qué variable te está moviendo la factura. Para entender el otro lado de la compra, en NewSphere tienes el episodio sobre las compraventas de vivienda y el uso de esas cifras.",
+      "visual_prompt": "Landscape 16:9. A vintage cartoon host finishes drawing a diagram on the left edge of a desk, with a house model and a few coins. Simple warm cream wall occupying the right half for a manually configured interactive end card. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Qué revela la cuota",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "Sistema francés con cuotas iguales si no cambia el tipo, cálculo del préstamo y amortización anticipada. Las cifras del reportaje son simulaciones propias con sus supuestos."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Repite el cálculo con el mismo supuesto",
+          "phrase": "los mismos supuestos",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "Datos de la oferta y ejemplo simulado",
+          "phrase": "condiciones escritas",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        },
+        {
+          "text": "Siguiente vídeo: compraventas de vivienda",
+          "phrase": "el episodio sobre las compraventas",
+          "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+          "seconds": 1.8
+        }
+      ]
+    }
+  ],
+  "graphics": [
+    {
+      "scene_id": "scene-03",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Desmontar el primer recibo",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Tipo nominal anual: 3 %",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Tipo mensual del ejemplo: 0,25 %",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Primer interés: 375 €",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          }
+        ],
+        "cue_phrases": [
+          "tipo nominal anual",
+          "un cuarto de punto",
+          "trescientos setenta y cinco euros"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-04",
+      "specification": {
+        "kind": "timeline",
+        "title": "La composición cambia mes a mes",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Saldo pendiente más bajo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+          },
+          {
+            "label": "La cuota total se mantiene",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+          },
+          {
+            "label": "Mayor parte de devolución de capital",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+          }
+        ],
+        "cue_phrases": [
+          "sobre lo que queda",
+          "cuota total es la misma",
+          "aumenta la parte de capital"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-05",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Un cambio aislado en el tipo",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Iguales: 150.000 € y 25 años",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Tipo: del 3 % al 4 %",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Diferencia: unos 80 € al mes",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          }
+        ],
+        "cue_phrases": [
+          "mantenemos la deuda y el plazo",
+          "del tres al cuatro por ciento",
+          "ochenta euros mensuales"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-07",
+      "specification": {
+        "kind": "statistical_chart",
+        "title": "Pagar menos al mes y más en total",
+        "aspect_ratio": "16:9",
+        "animation": "bars",
+        "items": [
+          {
+            "label": "25 años de plazo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+            "value": 63400
+          },
+          {
+            "label": "30 años de plazo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+            "value": 77700
+          }
+        ],
+        "cue_phrases": [
+          "sesenta y tres mil cuatrocientos",
+          "setenta y siete mil setecientos"
+        ],
+        "unit": "€ de intereses"
+      }
+    },
+    {
+      "scene_id": "scene-08",
+      "specification": {
+        "kind": "timeline",
+        "title": "Revisión en un préstamo variable",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Fecha de revisión según el contrato",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+          },
+          {
+            "label": "Saldo que queda ese día",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+          },
+          {
+            "label": "Plazo pendiente",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+          }
+        ],
+        "cue_phrases": [
+          "fecha de revisión prevista",
+          "saldo de ese momento",
+          "plazo que queda"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-09",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Qué queda fuera del recibo",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Simulación: capital e interés",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES"
+          },
+          {
+            "label": "Gastos en origen y costes periódicos",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES"
+          },
+          {
+            "label": "TAE: comprobar supuestos y costes",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES"
+          }
+        ],
+        "cue_phrases": [
+          "no hay gastos adicionales",
+          "gastos en origen",
+          "supuestos explícitos"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-10",
+      "specification": {
+        "kind": "timeline",
+        "title": "Comparar dos ofertas con orden",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "1. Capital, plazo y tipo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "2. Fecha de revisión",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "3. Cargos incluidos",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES"
+          }
+        ],
+        "cue_phrases": [
+          "capital plazo y tipo",
+          "cuándo se revisa",
+          "comisiones y cargos"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-12",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Simular una amortización anticipada",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Amortización anticipada: menor saldo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Mantener plazo, reducir cuota",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Mantener cuota, acortar plazo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          }
+        ],
+        "cue_phrases": [
+          "reducir la deuda pendiente",
+          "conservas el plazo",
+          "acortas el plazo"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-13",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Ver cuánto sale de la cuenta",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "300 cuotas mensuales",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "El total incorpora el capital",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Intereses: total menos capital prestado",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          }
+        ],
+        "cue_phrases": [
+          "trescientas veces",
+          "ya está incluido",
+          "euros prestados"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-14",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Usar escenarios con el mismo horizonte",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Caso de referencia y caso alternativo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Cambia una variable relevante",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          },
+          {
+            "label": "Anota gastos y fecha del cálculo",
+            "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html"
+          }
+        ],
+        "cue_phrases": [
+          "caso de referencia",
+          "quieres estudiar el plazo",
+          "la fecha"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Hipoteca | Cómo cambian la cuota y el coste total con el tipo y el plazo",
+    "description": "Una simulación paso a paso de una hipoteca con distintos tipos y plazos. Los importes son ejemplos con supuestos explícitos. La comparación separa cuota mensual, amortización e intereses totales.\n\nPiloto editorial local. Los periodos de referencia figuran en pantalla.\n\nBanco de España · Consulta 30 de noviembre de 2026 · Simulador de préstamo hipotecario o personal — https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html\nBanco de España · Consulta 30 de noviembre de 2026 · Cuota hipotecaria — https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html\nBanco de España · Consulta 30 de noviembre de 2026 · Cálculo de la TAE de un préstamo hipotecario — https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES\n\nGuion, narración y gráficos de NewSphere.\n\n#Vivienda #Economía #NewSphere",
+    "tags": [
+      "hipoteca",
+      "cuota hipotecaria",
+      "tipo de interés",
+      "amortización francesa",
+      "Banco de España",
+      "simulador hipoteca",
+      "plazo hipoteca",
+      "intereses",
+      "finanzas domésticas",
+      "NewSphere"
+    ],
+    "hashtags": [
+      "Vivienda",
+      "Economía",
+      "NewSphere"
+    ],
+    "thumbnail_concept": "Composición Rubber Hose con un sujeto, un gesto y un rótulo corto.",
+    "thumbnail_text": "¿CUOTA MÁS BAJA?",
+    "thumbnail_scene_id": "scene-06",
+    "thumbnail_layout": "rubber_hose",
+    "thumbnail_concepts": [
+      "Composición Rubber Hose con un sujeto, un gesto y un rótulo corto.",
+      "Dos tarjetas de interés acumulado en 25 y 30 años."
+    ],
+    "title_candidates": [
+      "Hipoteca | Cómo cambian la cuota y el coste total con el tipo y el plazo",
+      "¿Una cuota hipotecaria más baja reduce el coste total?",
+      "Hipoteca a 25 o 30 años | Lo que cambia en la cuota y los intereses"
+    ],
+    "language": "es",
+    "category_id": "25",
+    "contains_synthetic_media": false
+  },
+  "continuation": {
+    "related_project_id": "8d154b25b3e1444a90ac21c1124d7213",
+    "relationship": "Aporta contexto sobre el dato de compraventas para continuar desde la financiación hacia el mercado.",
+    "playlist_id": "PLIJZ0IuvIY-7zgkJvudwqMWeg1DjfwMQu"
+  },
+  "generate_illustrations": true,
+  "editorial_review": {
+    "question": "¿Qué diferencia hay entre bajar la cuota y abaratar la hipoteca?",
+    "answer": "Cuota y coste total pueden moverse en direcciones distintas al ampliar el plazo.",
+    "change": "La simulación cambia primero el tipo y después el plazo del mismo préstamo.",
+    "why_it_matters": "Comparar ofertas exige identificar la variable que cambia la cuota y el total.",
+    "caveats": "Sistema francés simplificado, tipos nominales, sin gastos ni comisiones. No es una oferta bancaria.",
+    "beats": [
+      {
+        "scene_id": "scene-01",
+        "phrase": "ciento cincuenta mil euros",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "La misma deuda, otra cuota"
+      },
+      {
+        "scene_id": "scene-02",
+        "phrase": "reduce lo que debes",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+        "new_information": "Qué intenta resolver la cuota"
+      },
+      {
+        "scene_id": "scene-03",
+        "phrase": "tipo nominal anual",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Desmontar el primer recibo"
+      },
+      {
+        "scene_id": "scene-04",
+        "phrase": "sobre lo que queda",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+        "new_information": "La composición cambia mes a mes"
+      },
+      {
+        "scene_id": "scene-05",
+        "phrase": "mantenemos la deuda y el plazo",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Un cambio aislado en el tipo"
+      },
+      {
+        "scene_id": "scene-06",
+        "phrase": "interés del tres por ciento",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Qué cambia con el plazo"
+      },
+      {
+        "scene_id": "scene-07",
+        "phrase": "sesenta y tres mil cuatrocientos",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Pagar menos al mes y más en total"
+      },
+      {
+        "scene_id": "scene-08",
+        "phrase": "fecha de revisión prevista",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html",
+        "new_information": "Revisión en un préstamo variable"
+      },
+      {
+        "scene_id": "scene-09",
+        "phrase": "no hay gastos adicionales",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html?hl=es-ES",
+        "new_information": "Qué queda fuera del recibo"
+      },
+      {
+        "scene_id": "scene-10",
+        "phrase": "capital plazo y tipo",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Comparar dos ofertas con orden"
+      },
+      {
+        "scene_id": "scene-12",
+        "phrase": "reducir la deuda pendiente",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Simular una amortización anticipada"
+      },
+      {
+        "scene_id": "scene-13",
+        "phrase": "trescientas veces",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Ver cuánto sale de la cuenta"
+      },
+      {
+        "scene_id": "scene-14",
+        "phrase": "caso de referencia",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Usar escenarios con el mismo horizonte"
+      },
+      {
+        "scene_id": "scene-15",
+        "phrase": "los mismos supuestos",
+        "source_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+        "new_information": "Qué revela la cuota"
+      }
+    ]
+  }
+}

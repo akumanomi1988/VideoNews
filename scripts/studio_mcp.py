@@ -351,6 +351,33 @@ class VideoNewsStudio:
                     published_urls.update(s["url"] for s in self._read(entry["id"]).get("sources", []))
         return rank_candidates(candidates, published_urls)
 
+    def find_related_videos(self, job_id: str, terms: list[str], limit: int = 5) -> dict:
+        from scripts.editorial_overlays import words
+
+        if not 1 <= limit <= 20 or not 1 <= len(terms) <= 12:
+            raise ValueError('Supply up to twelve search terms and a limit of 1–20')
+        queries = [' '.join(words(term)) for term in terms]
+        if any(not query for query in queries):
+            raise ValueError('Related search terms must contain words')
+        with _LOCK:
+            self._read(job_id)
+            candidates = []
+            for entry in self.list_projects(limit=100):
+                if entry['id'] == job_id or entry['status'] != 'published':
+                    continue
+                candidate = self._read(entry['id'])
+                video_id = candidate.get('video_id', '')
+                if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
+                    continue
+                title = ' '.join(words(candidate['title']))
+                tags = ' '.join(words(' '.join(candidate.get('youtube_metadata', {}).get('tags', []))))
+                matches = [query for query in queries if f' {query} ' in f' {title} {tags} ']
+                if matches:
+                    candidates.append({'project_id': candidate['id'], 'title': candidate['title'],
+                                       'video_id': video_id, 'matched_terms': matches})
+        candidates.sort(key=lambda candidate: len(candidate['matched_terms']), reverse=True)
+        return {'candidates': candidates[:limit], 'editorial_review_required': True}
+
     def plan_end_screen(self, job_id: str, related_project_id: str,
                         relationship: str, playlist_id: str | None = None) -> dict:
         """Record a manual YouTube Studio handoff for a local master."""
@@ -376,6 +403,12 @@ class VideoNewsStudio:
                 "related_video_id": related["video_id"], "related_title": related["title"],
                 "relationship": relationship.strip(), "playlist_id": playlist_id,
                 "placement": "Fit above subtitles in reviewed empty image space",
+                "suggested_normalized_bounds": {"x": 0.55, "y": 0.24, "w": 0.38, "h": 0.36},
+                "studio_steps": [
+                    "Open the published video in YouTube Studio and choose End screen.",
+                    "Add the related video or the selected playlist and review the placement on mobile.",
+                    "Verify the saved element in the editor and use the End screens analytics report after release.",
+                ],
                 "state": "manual_youtube_studio_pending",
             }
             target = self._dir(job_id) / "end_screen_plan.json"
@@ -549,6 +582,18 @@ class VideoNewsStudio:
             # Report opening, CTA and length problems before voice and images
             # are paid for; the same checks run again on the rendered video.
             return dict(self._public(project), script_diagnostics=script_diagnostics(project))
+
+    def save_editorial_review(self, job_id: str, review: dict[str, Any]) -> dict:
+        from scripts.editorial_review import validate_review
+
+        with _LOCK:
+            project = self._read(job_id)
+            self._require_editable(project)
+            evidence = validate_review(project, review)
+            project['editorial_review'] = evidence
+            self._revision(project, 'editorial_review', evidence)
+            self._save(project)
+            return evidence
 
     def save_storyboard(self, job_id: str, scenes: list[dict[str, Any]]) -> dict:
         if not isinstance(scenes, list) or not 1 <= len(scenes) <= 60:
@@ -883,7 +928,8 @@ class VideoNewsStudio:
         brief = cls._validate_editorial_brief(project.get("editorial_brief", {}))
         if brief["approval_status"] != "approved":
             raise StudioError("The active editorial brief is only a proposal; approve it before production")
-        minimum = project.get("production_preferences", {}).get("minimum_duration_seconds", 0)
+        from scripts.editorial_quality import minimum_duration_seconds
+        minimum = minimum_duration_seconds(project)
         if brief["format"] == "long" and brief["target_duration_seconds"] < minimum:
             raise StudioError(f"The long-form workflow requires at least {minimum} seconds")
         if project.get("format") != brief["format"] or project.get("aspect_ratio") != brief["aspect_ratio"]:
@@ -915,7 +961,7 @@ class VideoNewsStudio:
             if os.getenv("VIDEO_ENABLE_PAID_IMAGE_GENERATION", "false").lower() not in ("1", "true", "yes"):
                 raise StudioError("Paid image generation is disabled; explicitly import reviewed assets instead")
             max_scenes = int(os.getenv("VIDEO_IMAGE_MAX_SCENES_PER_JOB", "12"))
-            if not 1 <= max_scenes <= 60 or len(scenes) > max_scenes:
+            if not 1 <= max_scenes <= 60:
                 raise StudioError(f"Storyboard exceeds VIDEO_IMAGE_MAX_SCENES_PER_JOB ({max_scenes})")
             if count is not None and count != len(scenes):
                 raise ValueError("count must equal the storyboard scene count; scene mapping is exact")
@@ -956,6 +1002,8 @@ class VideoNewsStudio:
                     scene["asset_ids"] = [record["id"] for record in valid]
                 else:
                     missing.append(scene)
+            if len(missing) > max_scenes:
+                raise StudioError(f"Missing storyboard images exceed VIDEO_IMAGE_MAX_SCENES_PER_JOB ({max_scenes})")
             if not missing:
                 project["images"] = [record["path"] for scene in scenes for record in records
                                       if record.get("scene_id") == scene["id"]]
@@ -1538,6 +1586,9 @@ class VideoNewsStudio:
             self._save(project)
             return {"job_id": job_id, "video": str(output), "bytes": output.stat().st_size}
 
+            from scripts.visual_timeline import visual_timeline
+            project["visual_timeline"] = visual_timeline(
+                project, image_durations, ordered_records, callouts, duration)
     def render_preview(self, job_id: str) -> dict:
         """Produce a low-resolution review render without approving publication."""
         with _LOCK:
@@ -1652,7 +1703,8 @@ class VideoNewsStudio:
                 if duration <= 0:
                     problems.append("Invalid video duration")
                 else:
-                    minimum = project.get("production_preferences", {}).get("minimum_duration_seconds", 0)
+                    from scripts.editorial_quality import minimum_duration_seconds
+                    minimum = minimum_duration_seconds(project)
                     if project.get("format") == "long" and duration < minimum:
                         problems.append(f"Long-form video is below the required minimum of {minimum} seconds")
                     try:
@@ -1818,6 +1870,12 @@ class VideoNewsStudio:
 
     def issue_owner_authorization(self, job_id: str, *, owner_confirmed: bool,
                                   target_account_id: str, privacy_status: str = "private",
+            from scripts.editorial_review import script_hash
+            evidence = project.get('editorial_review', {})
+            result['editorial_evidence_current'] = (
+                evidence.get('script_sha256') == script_hash(project)
+                and all(beat['source_url'] in {source['url'] for source in project['sources']}
+                        for beat in evidence.get('beats', [])))
                                   ttl_seconds: int = 600) -> dict:
         """Mint a one-use exact-video grant after explicit owner confirmation."""
         if not owner_confirmed:

@@ -37,6 +37,10 @@ not a requirement to make every scene a brown sepia postcard.
 
 ## Current NewSphere style: Rubber Hose
 
+Use Rubber Hose for all new NewSphere illustrations. Keep explanatory graphics
+in the same ink-and-paper palette. Represent verified document findings with
+source-linked extracts and original graphics drawn in that treatment.
+
 Pass `style="RUBBER_HOSE"` to `generate_images` and state the intent in each
 `visual_prompt`; the preset supplies the rendering language, not the story.
 

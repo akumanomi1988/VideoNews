@@ -128,6 +128,12 @@ def rank_editorial_candidates(candidates: list[CandidateAssessment]) -> dict:
 
 
 @mcp.tool()
+def find_related_videos(job_id: str, terms: list[str], limit: int = 5) -> dict:
+    """Find published catalogue candidates for an editor to consider as the next video."""
+    return call('find_related_videos', job_id=job_id, terms=terms, limit=limit)
+
+
+@mcp.tool()
 def plan_end_screen(job_id: str, related_project_id: str, relationship: str,
                     playlist_id: str | None = None) -> dict:
     """Create a local handoff for placing a related video in YouTube Studio."""
@@ -145,6 +151,12 @@ def save_editorial_brief(job_id: str, brief: EditorialBrief) -> dict:
 def save_script(job_id: str, narration: str | list[dict]) -> dict:
     """Persist ChatGPT-authored narration or scene-linked narration segments."""
     return call("save_script", job_id=job_id, narration=narration)
+
+
+@mcp.tool()
+def save_editorial_review(job_id: str, review: dict) -> dict:
+    """Store the agent's question, answer and sourced beats for the saved narration."""
+    return call('save_editorial_review', job_id=job_id, review=review)
 
 
 @mcp.tool()

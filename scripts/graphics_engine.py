@@ -135,7 +135,7 @@ class GraphicsEngine:
 
     def render(self,data,folder):
         spec=self.validate(data);folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
-        version='layout-v4-rubber-hose-motion-v4-eased:'
+        version='layout-v4-rubber-hose-motion-v5-strip:'
         digest=hashlib.sha256((version+spec.model_dump_json()).encode()).hexdigest()[:16]
         receipt=folder/(digest+'.json')
         if receipt.is_file():

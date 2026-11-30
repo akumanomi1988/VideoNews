@@ -192,6 +192,7 @@ class YoutubeMediaUploader:
                             "tags": sanitized,
                             "categoryId": "25",
                             "defaultLanguage": default_language,
+                            "defaultAudioLanguage": default_language,
                         },
                         "status": {
                             "privacyStatus": privacy_status,
