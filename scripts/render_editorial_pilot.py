@@ -8,6 +8,21 @@ from scripts.spoken_spanish import prepare_spoken_text
 from scripts.studio_mcp import VideoNewsStudio
 
 
+def chapter_description(description, chapters, timeline):
+    if not chapters:
+        return description
+    starts = {scene['scene_id']: int(scene['start']) for scene in timeline}
+    markers = [(starts[chapter['scene_id']], chapter['title']) for chapter in chapters]
+    if (len(markers) < 3 or markers[0][0] != 0
+            or any(b[0] - a[0] < 10 for a, b in zip(markers, markers[1:]))
+            or timeline[-1]['end'] - markers[-1][0] < 10):
+        raise ValueError('Chapters require at least three ordered markers ten seconds apart, starting at zero')
+    lines = [f'{at // 60:02d}:{at % 60:02d} {title}' for at, title in markers]
+    paragraphs = description.split('\n\n')
+    paragraphs.insert(2, 'Capítulos\n' + '\n'.join(lines))
+    return '\n\n'.join(paragraphs)
+
+
 def render(specification, output):
     spec = json.loads(specification.read_text(encoding='utf-8-sig'))
     output.mkdir(parents=True, exist_ok=True)
@@ -60,15 +75,21 @@ def render(specification, output):
         studio.generate_graphic(project_id, graphic['scene_id'], graphic['specification'])
     if spec.get('generate_illustrations'):
         studio.generate_images(project_id, style='RUBBER_HOSE')
-    saved_metadata = studio.get_project(project_id).get('youtube_metadata', {})
-    if not all(saved_metadata.get(key) == value for key, value in spec['metadata'].items()):
-        studio.save_youtube_metadata(project_id, spec['metadata'])
-    if not studio.get_project(project_id)['youtube_metadata'].get('thumbnail_path'):
-        studio.create_thumbnail(project_id)
     current_video = studio.get_project(project_id).get('video')
     if not current_video or not Path(current_video).is_file():
         print(f'{project_id} · render', flush=True)
         studio.render_video(project_id)
+    else:
+        studio.rebuild_visual_timeline(project_id)
+    project = studio.get_project(project_id)
+    metadata = dict(spec['metadata'])
+    metadata['description'] = chapter_description(
+        metadata['description'], spec.get('chapters'), project['visual_timeline'])
+    saved_metadata = project.get('youtube_metadata', {})
+    if not all(saved_metadata.get(key) == value for key, value in metadata.items()):
+        project = studio.save_youtube_metadata(project_id, metadata)
+    if not project['youtube_metadata'].get('thumbnail_path'):
+        studio.create_thumbnail(project_id)
     if spec.get('continuation'):
         studio.plan_end_screen(project_id, **spec['continuation'])
     report = studio.review_video(project_id)

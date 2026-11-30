@@ -16,7 +16,7 @@ NewSphere cubre la economía y la actualidad social que afectan a la vida cotidi
 2. Guarda la narración final con `save_script`. El diccionario opcional `pronunciations` del ejecutor local aplica sustituciones aprobadas antes de guardar, para que la voz, los subtítulos y los anclajes compartan el texto pronunciado. Revisa las sustituciones como parte del guion.
 3. Usa `save_editorial_review` para registrar pregunta, respuesta, cambio, importancia y matices. Cada bloque enlaza una frase audible única, una fuente registrada y un aporte editorial. El registro se vincula por hash a la versión del guion. El agente sigue revisando el significado y el respaldo de las fuentes.
 4. Guarda el storyboard con `save_storyboard`. Usa ilustraciones Rubber Hose y gráficos originales con la misma paleta de tinta y papel. Los rótulos y gráficos declaran frases exactas y fuentes. Los tiempos se resuelven con los límites acústicos, y el proyecto guarda `visual_timeline` al renderizar. El registro cuenta apariciones de recursos, revelaciones y llamadas editoriales. Un movimiento de cámara permanece asociado al recurso original.
-5. Guarda el título seleccionado, otras dos propuestas, dos conceptos de miniatura y una composición Rubber Hose. Los metadatos de publicación declaran `es` para el audio. Consulta `find_related_videos` para encontrar posibles continuaciones y elige una relación que añada información. `plan_end_screen` guarda el intervalo final, la posición sugerida y el destino editorial.
+5. Guarda el título seleccionado, otras dos propuestas, dos conceptos de miniatura y una composición Rubber Hose. Studio declara `es` con `defaultLanguage` al insertar el vídeo. Comprueba `defaultAudioLanguage` mediante lectura posterior y corrige en YouTube Studio cuando el servicio informe un idioma erróneo. Consulta `find_related_videos` para encontrar posibles continuaciones y elige una relación que añada información. `plan_end_screen` guarda el intervalo final, la posición sugerida y el destino editorial. [Campos admitidos en videos.insert](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
 6. Comprueba los planos y los rótulos en la hoja de contacto y verifica la decodificación completa. La voz se comprueba técnicamente con la alineación, duración y niveles. Las muestras de audición permiten valorar el habla, nombres, preguntas, pausas y fatiga.
 
 ## Pilotos locales reproducibles
@@ -55,3 +55,23 @@ Una pista se identifica con parte del hash del archivo. Ante una respuesta incie
 ```
 
 El comando requiere `youtube.readonly` y `yt-analytics.readonly`. Comprueba el canal, registra los días de informe desde la publicación y separa valores reportados, periodos abiertos y respuestas sin filas. El dato cercano a 30 segundos se identifica con su intervalo real. Los cortes de uno, dos y siete días son días de calendario de YouTube. Un corte horario exacto necesita otra fuente con esa granularidad. Las impresiones y su CTR pueden proceder de YouTube Reporting o de una exportación de Studio. Las métricas no consultadas se mantienen como valores ausentes. Los contadores públicos y la actividad de prueba se registran por separado del análisis orgánico. [Métricas de Analytics](https://developers.google.com/youtube/analytics/metrics) · [Métricas de Reporting](https://developers.google.com/youtube/reporting/v1/reports/metrics)
+
+Guarda `--format` y `--topic` para comparar episodios equivalentes. `compare_windows` acepta los informes JSON cargados, los días que se van a comparar y un umbral de reproducciones elegido para el estudio. Devuelve las exclusiones por datos incompletos, muestras pequeñas o tráfico de prueba reportado o desconocido. `--no-test-traffic-reported` registra explícitamente la revisión de esa condición.
+
+## Evidencia de la ejecución local
+
+| Piloto | Proyecto de Studio | Duración | Ilustraciones Rubber Hose | Planos | Eventos visuales | Entradas SRT |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Compraventas y precios | `73311700fdd548c7ba6acff72a09142e` | 2:15 | 3 | 7 | 26 | 66 |
+| Ventas, hipotecas y precios | `ee8d6d4ee32d44f2a70fe8e1b77f22ab` | 5:08 | 3 | 11 | 44 | 153 |
+| Cuota y coste de una hipoteca | `9e7963e47cee4c5ea886659b76e5bb96` | 6:09 | 4 | 14 | 55 | 185 |
+
+Los tres másteres locales son H.264/AAC, 1920 × 1080 y 24 fps. Pasaron la decodificación completa y la comparación entre SRT, límites de palabra y guion. La prueba `silencedetect` a −45 dB no detectó intervalos de un segundo. El resumen y el reportaje incluyen capítulos calculados a partir de sus escenas. Los tres planes de pantalla final tienen un destino editorial y esperan aplicación manual.
+
+La comparación de vivienda extrajo fotogramas de los dos montajes a 1,0, 7,3, 14,9 y 27,2 s. El PCM decodificado de ambos coincide por SHA-256. El montaje final introduce la cifra al empezar su frase, a 6,807 s, encima de la ilustración. El vídeo histórico de compraventas la introducía a 51,98 s. Las muestras están en `output/mission-pilots/vivienda/comparacion-apertura.jpg`.
+
+En una ejecución local del mismo gráfico de tres barras de 2,3 s, la máscara por tira completó el render en 13,451 s. La anterior tardó 77,706 s. Ambos MP4 produjeron el mismo SHA-256. El tiempo depende de la carga del equipo. Las diez ilustraciones finales se atribuyen a Azure MAI y los 22 gráficos a GraphicsEngine. El importe facturado no se consultó.
+
+Las tres audiciones con el mismo texto están en `output/mission-voice/`, con archivos equiparados en volumen. Los resultados técnicos no evalúan pronunciación, expresividad ni fatiga. La lectura del canal confirmó contadores públicos y playlists mediante la Data API. El token existente carece del permiso de YouTube Analytics, y el tráfico de prueba reportado impide tomar los contadores como muestra orgánica.
+
+La suite local pasó con 500 pruebas aprobadas y 3 omitidas. Después de añadir los capítulos se repitieron 17 pruebas de regresión centradas en los pilotos, el contrato MCP, los controles editoriales y el payload de publicación.

@@ -10,8 +10,10 @@ from scripts.editorial_overlays import words
 from scripts.editorial_quality import minimum_duration_seconds
 from scripts.editorial_review import validate_review
 from scripts.graphics_engine import GraphicsEngine
+from scripts.render_editorial_pilot import chapter_description
 from scripts.spoken_spanish import prepare_spoken_text
 from scripts.visual_timeline import visual_timeline
+from scripts.youtube_performance import compare_windows
 
 
 @pytest.mark.parametrize('name', ['vivienda', 'resumen', 'hipoteca'])
@@ -62,6 +64,40 @@ def test_visual_timeline_distinguishes_cues_from_camera_motion():
     assert result['end'] == 6
     assert [(event['kind'], event['time']) for event in result['events']] == [
         ('primary_asset', 0), ('graphic_reveal', 2.1), ('editorial_callout', 3)]
+
+
+def test_visual_timeline_recovers_long_graphics_from_matching_receipt(tmp_path):
+    animation = tmp_path / 'graphic.mp4'
+    animation.with_suffix('.json').write_text(json.dumps({
+        'animation_sha256': 'matching-hash',
+        'spec': {'cue_seconds': [0.2, 1.1],
+                 'items': [{'label': label, 'source_url': 'https://example.org'}
+                           for label in ('First', 'Second')]},
+    }), encoding='utf-8')
+    record = {'id': 'graphic', 'animation': str(animation), 'animation_sha256': 'matching-hash',
+              'provenance': {'provider': 'NewSphere GraphicsEngine', 'specification': '{"items":'}}
+    project = {'storyboard': [{'id': 'scene', 'narration': 'First. Second.'}]}
+    events = visual_timeline(project, [3], [record], [], 3)[0]['events']
+    assert [event['text'] for event in events if 'text' in event] == ['First', 'Second']
+
+
+def test_analytics_comparison_excludes_test_traffic_and_incomplete_windows():
+    base = {'editorial_format': 'DAILY_BRIEF', 'topic': 'vivienda',
+            'calendar_windows': {'2': {'status': 'reported', 'rows': [{'views': 15}, {'views': 15}]}},
+            'test_traffic_reported': False}
+    report = compare_windows([dict(base, video_id='clear'), dict(base, video_id='test', test_traffic_reported=True),
+                              dict(base, video_id='unknown', test_traffic_reported=None),
+                              dict(base, video_id='not-ready', calendar_windows={})], 2, 25)
+    assert [item['video_id'] for item in report['comparable']] == ['clear']
+    assert [item['video_id'] for item in report['excluded']] == ['test', 'unknown', 'not-ready']
+
+
+def test_chapters_use_rendered_scene_offsets():
+    chapters = [{'scene_id': key, 'title': key.upper()} for key in ('a', 'b', 'c')]
+    timeline = [{'scene_id': name, 'start': start, 'end': end}
+                for name, start, end in [('a', 0, 15.4), ('b', 15.4, 70.7), ('c', 70.7, 100)]]
+    description = chapter_description('Resumen\n\nContexto\n\nFuentes', chapters, timeline)
+    assert 'Capítulos\n00:00 A\n00:15 B\n01:10 C' in description
 
 
 @pytest.mark.skipif(not shutil.which('ffmpeg'), reason='FFmpeg is required')

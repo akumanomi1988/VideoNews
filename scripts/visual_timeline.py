@@ -1,6 +1,24 @@
 """Describe the visual events scheduled by the production renderer."""
 from collections import defaultdict
 import json
+from pathlib import Path
+
+
+def _read_graphic_spec(record):
+    # Older imports capped the provenance text at 1,000 characters. Recover
+    # the full specification from the receipt attached to the same animation.
+    receipt = Path(record['animation']).with_suffix('.json')
+    try:
+        data = json.loads(receipt.read_text(encoding='utf-8'))
+        if (isinstance(data, dict) and record.get('animation_sha256')
+                and data.get('animation_sha256') == record['animation_sha256']):
+            return data.get('spec', {})
+    except (OSError, ValueError):
+        pass
+    try:
+        return json.loads(record.get('provenance', {}).get('specification') or '{}')
+    except (TypeError, ValueError):
+        return {}
 
 
 def visual_timeline(project, scene_durations, records, callouts, duration):
@@ -18,12 +36,8 @@ def visual_timeline(project, scene_durations, records, callouts, duration):
         end = min(duration, start + length)
         provenance = record.get('provenance', {})
         events = [{'kind': 'primary_asset', 'time': round(start, 3)}]
-        specification = provenance.get('specification')
         if record.get('animation') and provenance.get('provider') == 'NewSphere GraphicsEngine':
-            try:
-                spec = json.loads(specification or '{}')
-            except (TypeError, ValueError):
-                spec = {}
+            spec = _read_graphic_spec(record)
             if not isinstance(spec, dict):
                 spec = {}
             for item, cue in zip(spec.get('items', []), spec.get('cue_seconds', [])):

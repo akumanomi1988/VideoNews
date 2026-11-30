@@ -236,6 +236,8 @@ class VideoNewsStudio:
         project.pop("approval_digest", None)
         project.pop("review_fingerprint", None)
         project.pop("owner_authorization", None)
+        if not project.get('video'):
+            project.pop('visual_timeline', None)
         project["status"] = "draft"
 
     @staticmethod
@@ -1586,9 +1588,24 @@ class VideoNewsStudio:
             self._save(project)
             return {"job_id": job_id, "video": str(output), "bytes": output.stat().st_size}
 
-            from scripts.visual_timeline import visual_timeline
-            project["visual_timeline"] = visual_timeline(
-                project, image_durations, ordered_records, callouts, duration)
+    def rebuild_visual_timeline(self, job_id: str) -> list:
+        """Recover the visual manifest of an existing local draft render."""
+        from scripts.visual_timeline import visual_timeline
+
+        with _LOCK:
+            project = self._read(job_id)
+            self._require_editable(project)
+            video = Path(project.get('video', ''))
+            if not video.is_file():
+                raise StudioError('Render the current draft before rebuilding its visual manifest')
+            duration = self._probe_duration(Path(project['voice']))
+            timeline = visual_timeline(
+                project, self._scene_image_durations(project, duration),
+                self._ordered_asset_records(project), project.get('rendered_callouts', []), duration)
+            project['visual_timeline'] = timeline
+            self._save(project)
+            return timeline
+
     def render_preview(self, job_id: str) -> dict:
         """Produce a low-resolution review render without approving publication."""
         with _LOCK:

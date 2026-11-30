@@ -534,6 +534,28 @@
     "playlist_id": "PLFQi1I0_QMoo"
   },
   "generate_illustrations": true,
+  "chapters": [
+    {
+      "scene_id": "scene-01",
+      "title": "El mercado en tres cifras"
+    },
+    {
+      "scene_id": "scene-02",
+      "title": "Compraventas inscritas"
+    },
+    {
+      "scene_id": "scene-04",
+      "title": "Hipotecas constituidas sobre viviendas"
+    },
+    {
+      "scene_id": "scene-07",
+      "title": "Precios por tipo de vivienda"
+    },
+    {
+      "scene_id": "scene-09",
+      "title": "Cómo usar las tres series"
+    }
+  ],
   "editorial_review": {
     "question": "¿Por qué caen las compraventas registradas mientras aumentan las hipotecas?",
     "answer": "Ventas, hipotecas y precios observan unidades y periodos distintos.",

@@ -651,6 +651,36 @@
     "playlist_id": "PLIJZ0IuvIY-7zgkJvudwqMWeg1DjfwMQu"
   },
   "generate_illustrations": true,
+  "chapters": [
+    {
+      "scene_id": "scene-01",
+      "title": "La misma deuda con dos tipos"
+    },
+    {
+      "scene_id": "scene-03",
+      "title": "Interés y capital en cada cuota"
+    },
+    {
+      "scene_id": "scene-05",
+      "title": "Qué cambia al mover el tipo"
+    },
+    {
+      "scene_id": "scene-06",
+      "title": "El efecto del plazo"
+    },
+    {
+      "scene_id": "scene-08",
+      "title": "Revisión del tipo variable"
+    },
+    {
+      "scene_id": "scene-10",
+      "title": "Cómo comparar ofertas"
+    },
+    {
+      "scene_id": "scene-12",
+      "title": "Amortización anticipada"
+    }
+  ],
   "editorial_review": {
     "question": "¿Qué diferencia hay entre bajar la cuota y abaratar la hipoteca?",
     "answer": "Cuota y coste total pueden moverse en direcciones distintas al ampliar el plazo.",
