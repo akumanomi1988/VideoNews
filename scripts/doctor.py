@@ -64,8 +64,10 @@ def audit(mode: str = "studio") -> list[dict]:
     add("media_configuration", media, "optional",
         "Configured AI image provider is primary; Pexels requires explicit selection and no placeholder fallback is used")
 
-    tts = os.getenv("TTS_PROVIDER", "edge").lower()
-    add("tts_provider", tts in ("edge", "elevenlabs", "bark"), "required",
+    studio_mode = mode == "studio"
+    tts = os.getenv("TTS_PROVIDER", "auto" if studio_mode else "edge").lower()
+    supported = ("auto", "voicebox", "kokoro", "edge") if studio_mode else ("edge", "elevenlabs", "bark")
+    add("tts_provider", tts in supported, "required",
         f"Voice provider selection: {tts}")
     if tts == "elevenlabs":
         add("elevenlabs", Path(os.getenv("ELEVENLABS_ACCOUNTS_FILE",

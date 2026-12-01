@@ -66,7 +66,7 @@ def render(specification, output):
             studio.save_editorial_review(project_id, spec['editorial_review'])
     if not studio.get_project(project_id).get('voice'):
         print(f'{project_id} · narration', flush=True)
-        studio.generate_voice(project_id, provider='kokoro', voice='em_alex', speed=1.0)
+        studio.generate_voice(project_id, provider='auto', speed=1.0)
     if not studio.get_project(project_id).get('subtitles'):
         studio.generate_subtitles(project_id, max_words=7)
 

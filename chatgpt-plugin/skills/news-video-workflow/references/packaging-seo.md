@@ -113,9 +113,20 @@ synonym padding.
   concept, use a relevant storyboard scene and frame it so the key gesture and
   prop stay above the lettering. Set `thumbnail_scene_id` to that scene instead
   of relying on the default first image. Avoid generic desks and small collages.
-- Write 3-6 plain words in `thumbnail_text`. Name the topic or the concrete
-  stake. Repeating the subject is fine when it makes the thumbnail stand alone.
-  Avoid generic lines such as “¿Qué notarás tú?” that could fit any story.
+- Write `thumbnail_text` as a loud, alarming curiosity hook: 2-4 words, ideally
+  at most 22 characters, in CAPS, built around the single most striking fact,
+  number, loss or open question (e.g. `¡SOLO 2 DÍAS!`, `¿10 DÍAS YA?`,
+  `NO ES LEY`, `TE AFECTA`, `¡CAMBIA TODO!`, `LO QUE NO DICEN`). Prefer one
+  punchy number, a shock verb or a question that withholds the answer so the
+  viewer must click. Avoid calm descriptive labels (`Aprobado, pero no vigente`)
+  and generic lines that fit any story (`¿Qué notarás tú?`).
+- Bait must stay honest (see integrity rules): the video has to answer the
+  promise within the first minute. No invented scandal, no false urgency, no
+  "última hora" on non-breaking news, no blame the sources do not support.
+  Alarm comes from a real stake or a real unknown, never from fabrication.
+- Vitality check before saving: read the text at phone size in one second. If it
+  does not provoke a reaction (surprise, worry, doubt) rewrite it shorter and
+  harsher. Pair it with an exaggerated expression or oversized prop.
 - Example for a policy explainer: a cartoon figure turns oversized empty pockets
   inside out in a close-up, with `Propuestas de Frente Amplio` on the card.
   The gesture represents household finances. The title names the actual
@@ -124,10 +135,14 @@ synonym padding.
   thick black lettering with a warm offset shadow, source scene in the same
   Rubber Hose style. `overlay` remains valid for a classic lower-third card and
   `framed` for scenes that must not be cropped.
-- Put the numbers or short phrase that carries the story in `thumbnail_text`, not
-  a full sentence. In Spanish, plain numerals read better at small size.
+- Never use a full sentence in `thumbnail_text`. In Spanish, plain numerals and
+  `¡`/`¿` punctuation read better at small size.
 - For tragic stories, choose a respectful tension (weather, distance, empty
   objects), no grinning caricatures and no disaster spectacle.
+- A public figure named in the story may carry the thumbnail as a recognisable
+  Rubber Hose caricature (exaggerated identifying features, honest expression).
+  Keep private people anonymous and never fake a reaction the sources do not
+  support.
 - Never fabricate a document, headline, figure or official seal; never imply an AI
   illustration is photographic evidence.
 - Check the 1280×720 export at phone size. The focal gesture and text must both be

@@ -269,7 +269,7 @@ end of every paragraph.
   answer, then deliver the NewSphere despedida: a brief thanks, one final
   subscribe/like CTA and a forward hook or real question. Keep it short and
   honest; never pad runtime, invent urgency or repeat the payoff.
-- Estimate spoken duration from the approved brief, then verify the real Kokoro
+- Estimate spoken duration from the approved brief, then verify the real narration
   duration. If it is short, add sourced explanation or a useful example. If it
   is long, cut repetition. Never pad with slower speech, silence or restatement.
 

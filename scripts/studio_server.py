@@ -214,7 +214,7 @@ def list_assets(job_id: str) -> list[dict]:
 @mcp.tool()
 def generate_voice(job_id: str, voice: str | None = None, provider: str | None = None,
                    speed: float | None = None) -> dict:
-    """Narrate using Kokoro CPU with acoustic alignment, or explicitly selected Edge."""
+    """Narrate with auto (Voicebox local, LAN, then Kokoro) or an explicit provider."""
     return call("start_job", action="generate_voice", project_id=job_id,
                 arguments={"voice": voice, "provider": provider, "speed": speed})
 

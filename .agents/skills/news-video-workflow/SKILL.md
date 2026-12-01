@@ -34,11 +34,13 @@ canonical plugin instructions and the repeatable production runbook:
    `chatgpt-plugin/skills/news-video-workflow/references/visual-direction.md`.
    It governs scene illustrations and deterministic GraphicsEngine charts:
    graphics share the RUBBER_HOSE palette and inked paper feel, use a layout
-   that explains the data, and animate only from verified Kokoro cues. For music,
+   that explains the data, and animate only from verified acoustic cues. For music,
    use only an intact, catalog-verified track with explicit commercial rights;
    when one fits, start very quietly (`music_level=0.06`, `ducking=10`), otherwise
-   record no music. Local Spanish Kokoro choices are `ef_dora`, `em_alex` and
-   `em_santa` (default: `em_alex`).
+   record no music. Generate narration with `provider="auto"`. Studio checks
+   local Voicebox, then the private LAN, then local Kokoro. It prefers Dani or
+   another recognized Spanish male Voicebox profile, and falls back to `em_alex`
+   by default. Report the actual provider and voice from the voice report.
 
 Use the MCP tools exposed by this repository's configured VideoNews server.
 Start with `studio_status`, then operate one project ID sequentially. Confirm
@@ -77,7 +79,11 @@ global skills as another source of VideoNews policy.
   use the `StylePreset` enum key `RUBBER_HOSE` for NewSphere art, not a display
   label. Write news-specific prompts (who acts, how many, where, when, object,
   visible change, 3-5 sourced details); the preset supplies the 1930s hand-inked
-  look. Use `thumbnail_layout="rubber_hose"` with 3-6 punchy, honest words. A
+  look. Public figures named in the reporting may be drawn as recognisable
+  editorial caricatures in that idiom (exaggerated identifying features, never a
+  photorealistic likeness); private individuals, bystanders, minors and victims
+  stay anonymous. Stage invented scenes as real moments: blocking, eyelines,
+  motivated practical light, believable props and depth, not a stagey diorama. Use `thumbnail_layout="rubber_hose"` with a loud, alarming 2-4 word CAPS bait hook (honest; see packaging-seo.md). A
   rejected style is a preflight failure; check
   `list_assets` before retrying so completed paid assets are not regenerated.
 - **Windows MCP workers must not emit Colorama output.** Colorama may wrap the

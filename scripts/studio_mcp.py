@@ -1318,7 +1318,7 @@ class VideoNewsStudio:
 
     def generate_voice(self, job_id: str, voice: str | None = None,
                        provider: str | None = None, speed: float | None = None) -> dict:
-        """Synthesize with an explicit provider and real acoustic word timing."""
+        """Synthesize narration with automatic routing or an explicit provider."""
         with _LOCK:
             project = self._read(job_id)
             self._require_editable(project)
@@ -1328,7 +1328,7 @@ class VideoNewsStudio:
             audio = folder / "narration.mp3"
             boundaries = folder / "word_boundaries.srt"
             report = synthesize(project["script"], folder, self._config(), provider, voice, speed)
-            if report.get("provider") == "kokoro":
+            if report.get("provider") in ("kokoro", "voicebox"):
                 audio = folder / "narration.wav"
             # Synthesis runs for minutes in an isolated process. Preserve unrelated
             # assets persisted by other worker processes while it was running.
@@ -1357,7 +1357,9 @@ class VideoNewsStudio:
             project["video"] = ""
             self._invalidate_review(project)
             self._save(project)
-            return {"job_id": job_id, "voice": str(audio), "word_boundaries": str(boundaries)}
+            return {"job_id": job_id, "voice": str(audio), "word_boundaries": str(boundaries),
+                    "provider": report.get("provider"), "voice_name": report.get("voice"),
+                    "voice_location": report.get("location")}
 
     def generate_subtitles(self, job_id: str, max_words: int = 5) -> dict:
         if not 1 <= max_words <= 12:
@@ -1495,7 +1497,9 @@ class VideoNewsStudio:
             if not path.is_file() or not path.stat().st_size:
                 raise StudioError(f"Visual asset for scene {scene_id} is missing")
             digest = VideoNewsStudio._hash(path)
-            if record.get('animation') and record.get('animation_timing_sha256') != VideoNewsStudio._hash(Path(project['word_boundaries'])):
+            # Entrance motion is untimed by narration, so only voice-bound animations need it.
+            if (record.get('animation') and record.get('animation_kind') != 'entrance'
+                    and record.get('animation_timing_sha256') != VideoNewsStudio._hash(Path(project['word_boundaries']))):
                 raise StudioError('Animation narration timing changed; regenerate only the affected graphic')
             if record.get('animation') and (not Path(record['animation']).is_file() or VideoNewsStudio._hash(Path(record['animation'])) != record.get('animation_sha256')):
                 raise StudioError('Animated scene failed checksum validation')
@@ -1584,6 +1588,9 @@ class VideoNewsStudio:
             project["video"] = str(output)
             project["actual_video_qa"] = media
             project["rendered_callouts"] = callouts
+            from scripts.visual_timeline import visual_timeline
+            project["visual_timeline"] = visual_timeline(
+                project, image_durations, ordered_records, callouts, duration)
             self._invalidate_review(project)
             self._save(project)
             return {"job_id": job_id, "video": str(output), "bytes": output.stat().st_size}
@@ -1883,16 +1890,16 @@ class VideoNewsStudio:
                       "ready_for_editorial_review": not problems}
             from scripts.editorial_quality import script_diagnostics
             result["script_diagnostics"] = script_diagnostics(project, duration)
-            return result
-
-    def issue_owner_authorization(self, job_id: str, *, owner_confirmed: bool,
-                                  target_account_id: str, privacy_status: str = "private",
             from scripts.editorial_review import script_hash
             evidence = project.get('editorial_review', {})
             result['editorial_evidence_current'] = (
                 evidence.get('script_sha256') == script_hash(project)
                 and all(beat['source_url'] in {source['url'] for source in project['sources']}
                         for beat in evidence.get('beats', [])))
+            return result
+
+    def issue_owner_authorization(self, job_id: str, *, owner_confirmed: bool,
+                                  target_account_id: str, privacy_status: str = "private",
                                   ttl_seconds: int = 600) -> dict:
         """Mint a one-use exact-video grant after explicit owner confirmation."""
         if not owner_confirmed:
@@ -2309,6 +2316,8 @@ class VideoNewsStudio:
             "news_search_configured": bool(config.get("serpapi", {}).get("api_key")),
             "edge_tts_version": edge_version,
             "tts_provider": config["tts"]["provider"],
+            "tts_auto_order": ["voicebox_local", "voicebox_lan", "kokoro_local"],
+            "voicebox_lan_discovery": config.get("tts_voicebox", {}).get("discover_lan", True),
             "kokoro": kokoro_status(config),
             "image_import_inbox_ready": (self.workspace / "_imports").is_dir(),
             "paid_image_generation_enabled": bool(
@@ -2455,6 +2464,7 @@ class VideoNewsStudio:
                 asset['animation'] = result['animation']
                 asset['animation_sha256'] = self._hash(Path(result['animation']))
                 asset['animation_timing_sha256'] = timing_sha
+                asset['animation_kind'] = result['spec']['animation']
                 self._save(current)
             return dict(result, asset=imported['asset'])
 

@@ -180,16 +180,16 @@ truth if an interface changes.
 
 ## 6. Create voice, acoustic alignment and captions
 
-1. Call `generate_voice(project_id, provider="kokoro", voice="em_alex",
-   speed=1.0)` for the current NewSphere default. This runs on CPU and writes
-   primary PCM/WAV narration. Edge is an explicit alternative; never switch
-   silently if Kokoro or its aligner fails.
+1. Call `generate_voice(project_id, provider="auto", speed=1.0)`. Studio tries
+   Voicebox on this PC, then on the private LAN, then local Kokoro. It prefers
+   the Spanish Voicebox profile Dani and defaults to male Kokoro `em_alex`
+   for fallback. Both produce PCM/WAV with local acoustic alignment.
 2. Treat voice synthesis as a long-running job. Poll `get_job`; do not issue a
    second synthesis for the same project while the first is active. On failure,
    inspect job/PID and `voice_report.json`, alignment output, narration WAV and
    preserved completed chunks before deciding whether to resume.
-3. Check persisted `voice_metadata`: provider and voice must be Kokoro/
-   `em_alex`, alignment must be acoustically verified against the known script,
+3. Check persisted `voice_metadata` for the actual provider, voice and route.
+   Alignment must be acoustically verified against the known script,
    and actual narration duration must fall within the approved target tolerance.
    Reject unresolved or low-confidence regions; do not distribute timestamps by
    word count, characters or scene percentages.
@@ -214,7 +214,7 @@ truth if an interface changes.
 2. Plan a strong thumbnail composition in the storyboard and name the selected
    source scene using `thumbnail_scene_id`. After metadata is saved and images
    exist, call `create_thumbnail` with `thumbnail_layout="rubber_hose"` for
-   the cream ink card and 3-6 concrete words. `overlay` and `framed` remain
+   the cream ink card and a loud 2-4 word CAPS bait hook. `overlay` and `framed` remain
    valid for specific cases. It creates a 1280×720 thumbnail from a selected
    project scene and authored text. Poll the job and read back the stored
    thumbnail path. Saving metadata again can clear the generated thumbnail path,

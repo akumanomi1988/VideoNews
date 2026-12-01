@@ -26,3 +26,12 @@ def test_provider_receives_each_requested_subject_and_orientation(tmp_path, monk
     # Windows MCP host, Colorama's wrapper can flush the JSON-RPC stream and
     # fail the job before or after a billable provider request.
     assert capsys.readouterr() == ("", "")
+
+
+def test_rubber_hose_allows_public_figure_caricature_but_keeps_private_people_anonymous():
+    preset = StylePreset.RUBBER_HOSE.value.casefold()
+    assert "public figures" in preset
+    assert "recognisable editorial caricatures" in preset
+    assert "never a photorealistic likeness" in preset
+    assert "stay anonymous" in preset
+    assert "never real identifiable" not in preset

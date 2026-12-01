@@ -52,8 +52,9 @@ Never pad with silence, duplicate images or deliberately slow speech.
 Use the visual-direction reference and plan a meaningful variation approximately
 every 5-10 seconds, adjusted to content. Each scene must advance the narrative.
 Render every illustration in the approved `RUBBER_HOSE` style: 1930s hand-inked
-cartoon, thick contours, cream/mustard/terracotta/faded-teal palette, anonymous
-characters, no lettering. Keep sensitive stories respectful and never comic.
+cartoon, thick contours, cream/mustard/terracotta/faded-teal palette, public
+figures as recognisable editorial caricatures and private people anonymous, no
+lettering. Keep sensitive stories respectful and never comic.
 Compose images natively for landscape; reject or regenerate vertical provider
 results. Editorial cropping can preserve geometry, but stretching is forbidden.
 Use original AI illustrations, authorized documentary assets, original explanatory
@@ -99,7 +100,9 @@ Defaults that must hold:
   kept under 500 total characters; the current uploader publishes tags, not the
   separate `hashtags` field.
 - Thumbnail: one large Rubber Hose gesture, expression or prop that conveys
-  the stakes at phone size, plus 3-6 words naming the topic or consequence.
+  the stakes at phone size, plus a loud, alarming, very short bait hook (2-4
+  words in CAPS, one striking number or open question) that the opening
+  narration answers honestly; see packaging-seo.md.
   Select its source with `thumbnail_scene_id`, use
   `thumbnail_layout="rubber_hose"` and inspect the actual 1280x720 export.
 
