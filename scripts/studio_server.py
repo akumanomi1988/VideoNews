@@ -69,6 +69,10 @@ class EditorialBrief(_StrictBriefModel):
     privacy_status: Literal["public", "private", "unlisted"]
     approval_status: Literal["proposed", "approved"]
     duration_tolerance_seconds: int = Field(ge=3, le=300)
+    # The YouTube title the opening narration reads aloud as its headline.
+    working_title: str | None = Field(default=None, min_length=1, max_length=100)
+    # NewSphere's one-sentence opinion, grounded in the verified sources.
+    editorial_stance: str | None = Field(default=None, min_length=1, max_length=1000)
 
 
 class CandidateAssessment(_StrictBriefModel):
@@ -167,7 +171,7 @@ def save_storyboard(job_id: str, scenes: list[dict]) -> dict:
 
 @mcp.tool()
 def save_youtube_metadata(job_id: str, metadata: dict) -> dict:
-    """Persist the reviewed title, description, tags, thumbnail idea and synthetic-media flag."""
+    """Persist title, description, tags, 2-3 hashtags, thumbnail copy and synthetic-media flag; returns packaging_diagnostics."""
     return call("save_youtube_metadata", job_id=job_id, metadata=metadata)
 
 
@@ -261,6 +265,12 @@ def publish_youtube(job_id: str,
 def retry_youtube_thumbnail(job_id: str) -> dict:
     """Set the project's custom thumbnail on its verified published video; never uploads a video."""
     return call("retry_youtube_thumbnail", job_id=job_id)
+
+
+@mcp.tool()
+def upload_youtube_captions(job_id: str) -> dict:
+    """Attach the Spanish caption track to the project's verified published video; never uploads a video."""
+    return call("upload_youtube_captions", job_id=job_id)
 
 
 @mcp.tool()

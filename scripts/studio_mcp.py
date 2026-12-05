@@ -37,6 +37,9 @@ _BRIEF_FIELDS = {
     "visual_strategy", "image_sources", "destination", "privacy_status",
     "approval_status", "duration_tolerance_seconds",
 }
+# working_title: the YouTube title the opening narration reads as its headline.
+# editorial_stance: NewSphere's declared opinion on the story, kept apart from facts.
+_BRIEF_OPTIONAL_FIELDS = {"editorial_format", "working_title", "editorial_stance"}
 
 
 class StudioError(RuntimeError):
@@ -422,7 +425,7 @@ class VideoNewsStudio:
         """Validate the stable conversational brief contract without editorial inference."""
         if not isinstance(brief, dict) or len(json.dumps(brief, ensure_ascii=False)) > 20000:
             raise ValueError("brief must be an object no larger than 20000 characters")
-        unknown = set(brief) - _BRIEF_FIELDS - {"editorial_format"}
+        unknown = set(brief) - _BRIEF_FIELDS - _BRIEF_OPTIONAL_FIELDS
         missing = _BRIEF_FIELDS - set(brief)
         if unknown or missing:
             raise ValueError(f"brief schema mismatch; missing={sorted(missing)}, unknown={sorted(unknown)}")
@@ -434,6 +437,10 @@ class VideoNewsStudio:
                 brief["format"] != "long"
                 or brief["editorial_format"] not in ("DAILY_BRIEF", "DEEP_DIVE", "BREAKING_EXPLAINER")):
             raise ValueError("Unsupported editorial format for this production")
+        for key, limit in (("working_title", 100), ("editorial_stance", 1000)):
+            if key in brief and (not isinstance(brief[key], str) or not brief[key].strip()
+                                 or len(brief[key]) > limit):
+                raise ValueError(f"{key} must be a non-empty string up to {limit} characters")
         duration = brief["target_duration_seconds"]
         if isinstance(duration, bool) or not isinstance(duration, int) or not 10 <= duration <= 3600:
             raise ValueError("target_duration_seconds must be an integer from 10 to 3600")
@@ -719,11 +726,16 @@ class VideoNewsStudio:
                 raise ValueError(f"{key} contains an invalid option")
         if not isinstance(metadata.get("contains_synthetic_media", False), bool):
             raise ValueError("contains_synthetic_media must be a boolean")
+        hashtags = metadata.get("hashtags", [])
+        if not isinstance(hashtags, list) or any(not isinstance(tag, str) for tag in hashtags):
+            raise ValueError("hashtags must be a list of strings")
+        from scripts.packaging_quality import normalize_hashtag, packaging_diagnostics
         if metadata.get("thumbnail_layout", "overlay") not in ("overlay", "framed", "rubber_hose"):
             raise ValueError("thumbnail_layout must be overlay, framed or rubber_hose")
         clean = {"title": title, "description": description,
                  "tags": [str(tag)[:60] for tag in tags[:30]],
-                 "hashtags": [str(tag)[:80] for tag in metadata.get("hashtags", [])[:15]],
+                 "hashtags": list(dict.fromkeys(
+                     tag for tag in (normalize_hashtag(value) for value in hashtags[:15]) if tag)),
                  "thumbnail_concept": str(metadata.get("thumbnail_concept", ""))[:1000],
                  "thumbnail_text": str(metadata.get("thumbnail_text", title))[:100],
                  "thumbnail_scene_id": str(metadata.get("thumbnail_scene_id", ""))[:100],
@@ -746,7 +758,9 @@ class VideoNewsStudio:
             self._revision(project, "youtube_metadata", clean)
             self._invalidate_review(project)
             self._save(project)
-            return self._public(project)
+            # Report a silent opening, a label-list thumbnail or broken hashtags
+            # while they are still cheap to fix.
+            return dict(self._public(project), packaging_diagnostics=packaging_diagnostics(project))
 
     def research_news(self, query: str, language: str = "es", limit: int = 10,
                       country: str = "es", category: str = "") -> dict:
@@ -1559,8 +1573,10 @@ class VideoNewsStudio:
             output = self._dir(job_id) / "video.mp4"
             duration = self._probe_duration(audio)
             image_durations = self._scene_image_durations(project, duration)
-            from scripts.editorial_overlays import resolve_callouts
+            from scripts.editorial_overlays import resolve_callouts, opening_headline
             callouts = resolve_callouts(project, duration)
+            # The title is read aloud and shown as the opening headline (titular).
+            headline = opening_headline(project, duration, callouts)
             assembler = VideoAssembler(subtitle_file=str(srt), voiceover_file=str(audio),
                                        output_file=str(output), media_images=[str(p) for p in images],
                                        aspect_ratio=_SUPPORTED[project["format"]],
@@ -1569,7 +1585,7 @@ class VideoNewsStudio:
                                        scene_transitions=[scene["transition"] for scene in project["storyboard"]],
                                        scene_video_files=[a.get("animation", "") for a in ordered_records],
                                        background_music=music, audio_mastered=mastered, audio_bitrate=bitrate,
-                                       editorial_callouts=callouts)
+                                       editorial_callouts=([headline] if headline else []) + callouts)
             assembler.assemble_video(position=Position.BOTTOM_CENTER)
             if not output.is_file() or not output.stat().st_size:
                 raise StudioError("FFmpeg returned no playable video")
@@ -1588,6 +1604,8 @@ class VideoNewsStudio:
             project["video"] = str(output)
             project["actual_video_qa"] = media
             project["rendered_callouts"] = callouts
+            project["rendered_headline"] = (headline["text"] if headline else
+                                            "" if project.get("aspect_ratio") == "16:9" else None)
             from scripts.visual_timeline import visual_timeline
             project["visual_timeline"] = visual_timeline(
                 project, image_durations, ordered_records, callouts, duration)
@@ -1635,7 +1653,9 @@ class VideoNewsStudio:
                 output = self._dir(job_id) / "preview.mp4"
                 duration = self._probe_duration(audio)
                 image_durations = self._scene_image_durations(project, duration)
-                from scripts.editorial_overlays import resolve_callouts
+                from scripts.editorial_overlays import resolve_callouts, opening_headline
+                callouts = resolve_callouts(project, duration)
+                headline = opening_headline(project, duration, callouts)
                 VideoAssembler(subtitle_file=str(srt), voiceover_file=str(audio),
                                output_file=str(output), media_images=[str(p) for p in images],
                                aspect_ratio=_SUPPORTED[project["format"]],
@@ -1644,7 +1664,7 @@ class VideoNewsStudio:
                                scene_transitions=[scene["transition"] for scene in project["storyboard"]],
                                scene_video_files=[a.get("animation", "") for a in ordered_records],
                                background_music=music, audio_mastered=mastered, audio_bitrate=bitrate,
-                               editorial_callouts=resolve_callouts(project, duration)).assemble_video(
+                               editorial_callouts=([headline] if headline else []) + callouts).assemble_video(
                                    position=Position.BOTTOM_CENTER)
                 if not output.is_file() or not output.stat().st_size:
                     raise StudioError("Preview render produced no playable video")
@@ -1712,6 +1732,8 @@ class VideoNewsStudio:
                 metadata = project.get("youtube_metadata", {})
                 if len(metadata.get("title_candidates", [])) != 3 or len(metadata.get("thumbnail_concepts", [])) != 2:
                     problems.append("Long-form packaging requires three title candidates and two thumbnail concepts")
+                from scripts.packaging_quality import blocking_packaging_problems
+                problems.extend(blocking_packaging_problems(project))
             if "\ufffd" in metadata_text or any(ord(character) < 32 and character not in "\n\r\t"
                                                     for character in metadata_text):
                 problems.append("YouTube metadata contains invalid Unicode or control characters")
@@ -1890,6 +1912,9 @@ class VideoNewsStudio:
                       "ready_for_editorial_review": not problems}
             from scripts.editorial_quality import script_diagnostics
             result["script_diagnostics"] = script_diagnostics(project, duration)
+            if project.get("youtube_metadata", {}).get("title"):
+                from scripts.packaging_quality import packaging_diagnostics
+                result["packaging_diagnostics"] = packaging_diagnostics(project)
             from scripts.editorial_review import script_hash
             evidence = project.get('editorial_review', {})
             result['editorial_evidence_current'] = (
@@ -2073,6 +2098,7 @@ class VideoNewsStudio:
                     str(video), title=upload_title,
                     description=upload_description,
                     tags=upload_tags, privacy_status=requested_privacy,
+                    hashtags=metadata.get("hashtags", []),
                     contains_synthetic_media=metadata.get("contains_synthetic_media", False),
                     default_language=upload_language,
                     thumbnail_path=thumbnail_path,
@@ -2127,7 +2153,51 @@ class VideoNewsStudio:
             if thumbnail_status == "failed":
                 result["thumbnail_warning"] = project["youtube_thumbnail_warning"]
                 result["next_step"] = "Call retry_youtube_thumbnail; the video itself is published"
+            # Captions never put the verified video at risk: report their state and
+            # let upload_youtube_captions retry or the owner grant the scope.
+            captions = self._attach_youtube_captions(project, config)
+            result["captions_status"] = captions["captions_status"]
+            if captions.get("captions_warning"):
+                result["captions_warning"] = captions["captions_warning"]
             return result
+
+    def _attach_youtube_captions(self, project: dict[str, Any], config: dict[str, Any]) -> dict:
+        from scripts import youtube_captions
+
+        status: dict[str, Any] = {"captions_status": "failed", "captions_warning": ""}
+        try:
+            track = youtube_captions.build_caption_track(project, self._dir(project["id"]))
+            token_files = [Path(config["youtube"].get(
+                               "captions_token_file", youtube_captions.DEFAULT_CAPTIONS_TOKEN)).resolve(),
+                           Path(config["youtube"].get("token_file", ".secrets/token.json")).resolve()]
+            youtube = youtube_captions.captions_client(token_files)
+            observed = youtube_captions.sync_captions(youtube, project, apply=True, subtitles=track)
+            status = {"captions_status": "set", "captions_warning": "",
+                      "caption_id": observed["caption_id"], "caption_sha256": observed["sha256"],
+                      "caption_file": str(track)}
+        except youtube_captions.CaptionsNotAuthorized as exc:
+            status = {"captions_status": "not_authorized", "captions_warning": str(exc)}
+        except Exception as exc:  # the video is already verified; never fail the publication
+            status = {"captions_status": "failed",
+                      "captions_warning": f"{type(exc).__name__}: {exc}"[:500]}
+        project["youtube_captions"] = status
+        self._save(project)
+        return status
+
+    def upload_youtube_captions(self, job_id: str) -> dict:
+        """Attach the Spanish caption track to this project's verified upload; never uploads video."""
+        with _LOCK:
+            project = self._read(job_id)
+            if project.get("status") != "published" or not project.get("video_id"):
+                raise StudioError("Only a verified published project can receive captions")
+            if not project.get("word_boundaries") and not project.get("subtitles"):
+                raise StudioError("The project has no verified word boundaries or subtitles")
+            status = self._attach_youtube_captions(project, self._config())
+            if status["captions_status"] == "not_authorized":
+                raise StudioError(status["captions_warning"])
+            if status["captions_status"] != "set":
+                raise StudioError("YouTube did not accept the captions: " + status["captions_warning"])
+            return {"job_id": job_id, "video_id": project["video_id"], **status}
 
     def retry_youtube_thumbnail(self, job_id: str) -> dict:
         """Set the reviewed custom thumbnail on this project's verified upload; never uploads video."""

@@ -1266,6 +1266,10 @@ def test_studio_status_reports_effective_azure_provider_and_live_channel_fields(
         "youtube_channel_matches_policy": True,
         "youtube_authorization_error": None,
     }
+    # Azure is the effective provider only when paid generation is enabled; do
+    # not let the developer's local .env decide this assertion.
+    monkeypatch.setenv("VIDEO_ENABLE_PAID_IMAGE_GENERATION", "true")
+    monkeypatch.delenv("MEDIA_SOURCE", raising=False)
     monkeypatch.setattr(studio, "_config", lambda: config)
     monkeypatch.setattr(studio, "_readonly_youtube_verification",
                         lambda _config, _policy: live)

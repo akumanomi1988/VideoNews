@@ -107,7 +107,12 @@ def script_diagnostics(project, duration=None):
     tolerance = None
     if isinstance(target, int):
         tolerance = max(brief.get("duration_tolerance_seconds", 0), round(target * 0.10))
+    from scripts.packaging_quality import opening_reads_title
+    headline = (project.get("youtube_metadata", {}).get("title")
+                or brief.get("working_title") or "")
     return {
+        **opening_reads_title(script, headline),
+        "headline_checked": headline,
         "editorial_format": editorial_format,
         "segment_count": len(narration),
         "word_count": len(tokens),
@@ -122,5 +127,6 @@ def script_diagnostics(project, duration=None):
                                         and abs(measured_or_estimated - target) > tolerance),
         "editorial_review_required": [
             "opening_delivers_title_promise", "each_beat_adds_information", "sources_support_each_claim",
+            "opinion_is_marked_and_grounded_in_cited_facts",
         ],
     }

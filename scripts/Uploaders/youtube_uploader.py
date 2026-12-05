@@ -132,7 +132,7 @@ class YoutubeMediaUploader:
         return {"video_id": str(video_id), "channel_id": actual_channel,
                 "privacy_status": actual_privacy}
 
-    def upload(self, video_path, title, description, tags, thumbnail_path=None, default_language='es', privacy_status='private', contains_synthetic_media=False):
+    def upload(self, video_path, title, description, tags, thumbnail_path=None, default_language='es', privacy_status='private', contains_synthetic_media=False, hashtags=None):
         stage = "metadata_preflight"
         try:
             self.validate_short_parameters(video_path, title, description, tags, default_language, privacy_status)
@@ -160,7 +160,7 @@ class YoutubeMediaUploader:
             sanitized = final_tags
             log.info(f"YouTube tags ({len(sanitized)}, {total}c): {sanitized[:5]}...")
 
-            tag_line = f"\n\n{' #'.join(sanitized)}" if sanitized else ""
+            tag_line = self.hashtag_line(description, hashtags or [])
 
             desc_candidates = [
                 description,
@@ -240,6 +240,23 @@ class YoutubeMediaUploader:
             error.upload_stage = stage
             error.video_insert_started = stage == "execute_videos_insert_request"
             raise error from e
+
+    @staticmethod
+    def hashtag_line(description, hashtags):
+        """Footer with the selected hashtags that the description does not already show.
+
+        Tags are search metadata, not hashtags: turning every tag into a hashtag
+        produced broken ones ("#precio de la vivienda") and too many of them.
+        """
+        from scripts.packaging_quality import normalize_hashtag
+
+        present = description.casefold()
+        chosen = []
+        for value in hashtags:
+            tag = normalize_hashtag(value)
+            if tag and tag.casefold() not in present and tag.casefold() not in {c.casefold() for c in chosen}:
+                chosen.append(tag)
+        return f"\n\n{' '.join(chosen[:5])}" if chosen else ""
 
     def validate_short_parameters(self, video_path, title, description, tags, default_language, privacy_status):
         """Validates parameters for short video uploads."""

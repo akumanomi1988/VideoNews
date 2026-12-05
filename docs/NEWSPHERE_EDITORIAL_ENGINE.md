@@ -16,7 +16,7 @@ NewSphere cubre la economía y la actualidad social que afectan a la vida cotidi
 2. Guarda la narración final con `save_script`. El diccionario opcional `pronunciations` del ejecutor local aplica sustituciones aprobadas antes de guardar, para que la voz, los subtítulos y los anclajes compartan el texto pronunciado. Revisa las sustituciones como parte del guion.
 3. Usa `save_editorial_review` para registrar pregunta, respuesta, cambio, importancia y matices. Cada bloque enlaza una frase audible única, una fuente registrada y un aporte editorial. El registro se vincula por hash a la versión del guion. El agente sigue revisando el significado y el respaldo de las fuentes.
 4. Guarda el storyboard con `save_storyboard`. Usa ilustraciones Rubber Hose y gráficos originales con la misma paleta de tinta y papel. Los rótulos y gráficos declaran frases exactas y fuentes. Los tiempos se resuelven con los límites acústicos, y el proyecto guarda `visual_timeline` al renderizar. El registro cuenta apariciones de recursos, revelaciones y llamadas editoriales. Un movimiento de cámara permanece asociado al recurso original.
-5. Guarda el título seleccionado, otras dos propuestas, dos conceptos de miniatura y una composición Rubber Hose. Studio declara `es` con `defaultLanguage` al insertar el vídeo. Comprueba `defaultAudioLanguage` mediante lectura posterior y corrige en YouTube Studio cuando el servicio informe un idioma erróneo. Consulta `find_related_videos` para encontrar posibles continuaciones y elige una relación que añada información. `plan_end_screen` guarda el intervalo final, la posición sugerida y el destino editorial. [Campos admitidos en videos.insert](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+5. Guarda el título seleccionado, otras dos propuestas, dos conceptos de miniatura y una composición Rubber Hose. El título se fija antes del guion como `working_title`: el narrador lo lee justo después de «Bienvenidos a NewSphere» y el render lo muestra como rótulo de titular. `packaging_diagnostics` comprueba que la apertura lo lee, que la miniatura no es una lista de etiquetas ni usa glifos sin soporte, y los hashtags y tags. Studio declara `es` con `defaultLanguage` al insertar el vídeo. Comprueba `defaultAudioLanguage` mediante lectura posterior y corrige en YouTube Studio cuando el servicio informe un idioma erróneo. Consulta `find_related_videos` para encontrar posibles continuaciones y elige una relación que añada información. `plan_end_screen` guarda el intervalo final, la posición sugerida y el destino editorial. [Campos admitidos en videos.insert](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
 6. Comprueba los planos y los rótulos en la hoja de contacto y verifica la decodificación completa. La voz se comprueba técnicamente con la alineación, duración y niveles. Las muestras de audición permiten valorar el habla, nombres, preguntas, pausas y fatiga.
 
 ## Pilotos locales reproducibles
@@ -40,10 +40,18 @@ YouTube distingue el valor original de los vídeos repetitivos o producidos en m
 
 La Data API documenta las operaciones de vídeos, miniaturas, pistas de subtítulos y listas. La edición de la pantalla final se aplica manualmente en YouTube Studio y se revisa allí después de guardar. El archivo de plan reserva una zona en el máster y propone un vídeo o una playlist. [Referencia de YouTube Data API](https://developers.google.com/youtube/data/reference/rest) · [Pantallas finales en YouTube Studio](https://support.google.com/youtube/answer/6388789)
 
-El comando de subtítulos comprueba la pertenencia a NewSphere, la monotonía del SRT y el estado de la pista. Con un token que ya tenga `youtube.force-ssl`, el modo predeterminado lee y prepara la operación. Para aplicar un cambio autorizado, añade `--apply-to-video ID_EXACTO`.
+`publish_youtube` sube automáticamente, después de verificar el vídeo, una pista de subtítulos en español creada a partir de los límites de palabra verificados (`captions_youtube.srt`, entradas de hasta 12 palabras). Los subtítulos nunca bloquean ni deshacen una publicación verificada: el resultado informa `captions_status` (`set`, `not_authorized` o `failed`). La herramienta MCP `upload_youtube_captions` reintenta la subida o la añade a vídeos ya publicados sin volver a subir el vídeo.
+
+`captions.insert` requiere el permiso `youtube.force-ssl`, que el token de subida no tiene. El propietario lo concede una sola vez desde la consola de Windows; el comando abre el navegador y guarda un token aparte en `.secrets/token_captions.json` (configurable con `youtube.captions_token_file`), con el permiso de subtítulos y el de YouTube Analytics:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.youtube_captions output/studio/ID/project.json RUTA_TOKEN_AUTORIZADO
+.\.venv\Scripts\python.exe -m scripts.youtube_captions --authorize
+```
+
+Para revisar o aplicar manualmente una pista concreta, el modo predeterminado solo lee y prepara la operación; `--apply-to-video ID_EXACTO` la aplica:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.youtube_captions output/studio/ID/project.json .secrets/token_captions.json
 ```
 
 Una pista se identifica con parte del hash del archivo. Ante una respuesta incierta, consulta la pista y su estado antes de intentar otra operación. [Operación oficial captions.insert](https://developers.google.com/youtube/v3/docs/captions/insert)
