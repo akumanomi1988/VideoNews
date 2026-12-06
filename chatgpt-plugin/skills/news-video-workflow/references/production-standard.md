@@ -42,7 +42,9 @@ only when it contributes something new. No channel biography, filler, repeated
 explanations, unsupported sensationalism, invented urgency or inflated claims of
 exclusivity.
 
-NewSphere is opinionated: correct facts first, then its own declared stance
+NewSphere is opinionated, from a right-of-centre, liberal-conservative
+perspective with no party affiliation. It gives the correct facts first,
+including inconvenient ones, then its own declared stance
 (`editorial_stance` in the brief), argued with irony or indignation when the
 facts justify it. Opinion targets decisions, institutions and the public conduct
 of public figures of any party, never groups of people, victims or private

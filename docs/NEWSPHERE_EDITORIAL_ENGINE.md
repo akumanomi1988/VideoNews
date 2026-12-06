@@ -2,7 +2,7 @@
 
 ## Flujo de producción
 
-NewSphere cubre la actualidad de España con opinión: conflicto político y personajes públicos, tribunales, sucesos con consecuencias, y tecnología, videojuegos y espacio con ángulo español. La economía entra cuando hay polémica, no como explicación de estadísticas. El agente revisa las fuentes y escribe el texto. El servidor MCP conserva el brief, guion, storyboard, recursos, evidencias y metadatos. Python y FFmpeg procesan el material y generan los archivos locales con Kokoro y GraphicsEngine.
+NewSphere opina desde una perspectiva liberal-conservadora, de centroderecha y sin afiliación a ningún partido. Defiende menos impuestos y un gasto público que rinda cuentas, el Estado de derecho y la independencia judicial, la seguridad, una inmigración ordenada y legal, la propiedad y la libertad de expresión. Fiscaliza primero al Gobierno central y también critica al PP o a Vox cuando los hechos lo justifican. El enfoque es de derechas, pero los datos se cuentan como son, aunque no gusten a esta audiencia. Cubre la actualidad de España: conflicto político y personajes públicos, tribunales, sucesos con consecuencias, y tecnología, videojuegos y espacio con ángulo español. La economía entra cuando hay polémica, no como explicación de estadísticas. El agente revisa las fuentes y escribe el texto. El servidor MCP conserva el brief, guion, storyboard, recursos, evidencias y metadatos. Python y FFmpeg procesan el material y generan los archivos locales con Kokoro y GraphicsEngine.
 
 | Formato | Duración de referencia | Cadencia editorial |
 | --- | --- | --- |

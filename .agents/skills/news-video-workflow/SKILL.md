@@ -17,7 +17,9 @@ canonical plugin instructions and the repeatable production runbook:
    `chatgpt-plugin/skills/news-video-workflow/references/script-direction.md`,
    including its editorial line, NewSphere voice, entertainment edit, reusable
    hook, beat-map and script prompt. NewSphere gives the correct sourced facts
-   and then its own declared opinion (`editorial_stance`): it looks for broken
+   and then its own declared opinion (`editorial_stance`). The opinion is right
+   of centre: liberal-conservative, belonging to no party, with the central
+   government scrutinised first and the facts never bent. It looks for broken
    promises, contradictions, who pays, figures that do not add up, double
    standards and unanswered questions, answers the best counter-argument and
    closes with a verdict marked as opinion, aimed at decisions and public conduct,

@@ -18,6 +18,8 @@ DESK_TOPICS = frozenset({
     "política", "elecciones", "gobierno", "corrupción", "justicia", "tribunales",
     "inmigración", "sucesos", "clima", "tiempo", "tecnología", "inteligencia artificial",
     "videojuegos", "espacio", "ciencia", "deportes",
+    "gasto público", "fiscalidad", "amnistía", "independentismo", "okupación",
+    "seguridad", "fronteras", "defensa", "educación", "libertad de expresión",
     "vivienda", "alquiler", "hipotecas", "empleo", "salarios", "impuestos", "ayudas",
     "prestaciones", "consumo", "precios", "energía", "normativa", "servicios",
 })

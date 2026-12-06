@@ -7,6 +7,19 @@ description: Use VideoNews AI Studio for conversational NewSphere news research,
 
 ## NewSphere desk: attention first, facts always
 
+NewSphere serves a right-leaning Spanish audience. Its opinion is
+liberal-conservative and belongs to no party:
+
+- lower taxes and accountable spending;
+- rule of law, judicial independence and the Constitution;
+- security, and orderly, legal immigration;
+- property, enterprise and freedom of expression;
+- energy pragmatism.
+
+The central government gets the most scrutiny. PP and Vox are criticised too
+when the facts warrant it. The facts themselves are never bent to please the
+audience. See "NewSphere's perspective" in script-direction.md.
+
 Channel data (December 2026, 1,518 public videos): Shorts earn a median of
 roughly 400-800 views; single-story 3-4 minute explainers about 10. Within the
 long videos, political conflict with named actors, breaking events, technology,
@@ -14,7 +27,10 @@ games and space beat statistics explainers (paro, IPC, IVA: 2-6 views).
 
 When the user has not specified a topic, choose stories people already argue
 about: political conflict and public figures (Gobierno, PP, PSOE, Vox,
-ministers, courts), corruption and judicial cases, breaking events with human
+ministers, courts), corruption and judicial cases, the topics this audience
+follows most closely (tax burden and public spending, amnesty and concessions to
+partners, judicial independence, okupación, public security, border and
+immigration policy, energy, freedom of expression), breaking events with human
 consequences (weather, accidents, migration), then technology/AI, video games,
 space and science with a Spanish angle. Housing, prices, taxes and jobs qualify
 when there is a dispute, a broken promise or a named culprit, not as a
