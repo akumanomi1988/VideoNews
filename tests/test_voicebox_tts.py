@@ -62,7 +62,7 @@ def voicebox_http():
 def test_discovers_local_voicebox_before_lan_and_uses_its_wav_api(voicebox_http, monkeypatch):
     endpoint, payloads, audio = voicebox_http
     audio["Hola"] = b"RIFF" + bytes(4) + b"WAVE" + bytes(40)
-    settings = {**DEFAULTS["tts_voicebox"], "local_url": endpoint}
+    settings = {**DEFAULTS["tts_voicebox"], "local_url": endpoint, "excluded_profiles": []}
     monkeypatch.setattr(voicebox_client, "_windows_lan_hosts",
                         lambda: pytest.fail("LAN discovery ran despite a local match"))
     selected = next(voicebox_client.candidates(settings, "DANI"))
@@ -71,6 +71,32 @@ def test_discovers_local_voicebox_before_lan_and_uses_its_wav_api(voicebox_http,
     assert voicebox_client.synthesize_chunk(selected, "Hola") == audio["Hola"]
     assert payloads == [{"profile_id": DANI["id"], "text": "Hola", "language": "es",
                          "personality": False, "effects_chain": []}]
+
+
+def test_default_voice_prefers_nuno_and_excludes_guille_and_dani(monkeypatch):
+    profiles = [
+        {"id": "guillermo", "name": "Guillermo", "language": "es", "gender": "male"},
+        {"id": "dani-es", "name": "Dani", "language": "es", "gender": "male"},
+        {"id": "nuno-es", "name": "Nuno", "language": "es", "gender": "male"},
+        {"id": "mateo-es", "name": "Mateo", "language": "es", "gender": "male"},
+    ]
+    monkeypatch.setattr(voicebox_client, "_json", lambda _endpoint, path, _timeout:
+                        {"/profiles": profiles}[path])
+    settings = DEFAULTS["tts_voicebox"]
+    selected = voicebox_client._select_profile(
+        "http://192.168.1.48:17493", settings["profile"], explicit=False,
+        excluded=settings["excluded_profiles"],
+    )
+    assert selected["name"] == "Nuno"
+
+    fallback_profiles = [profiles[0], profiles[1], profiles[3]]
+    monkeypatch.setattr(voicebox_client, "_json", lambda _endpoint, path, _timeout:
+                        {"/profiles": fallback_profiles}[path])
+    fallback = voicebox_client._select_profile(
+        "http://192.168.1.48:17493", "Nuno", explicit=False,
+        excluded=["Guille", "Guillermo", "Dani"],
+    )
+    assert fallback["name"] == "Mateo"
 
 
 def test_discovers_lan_and_uses_spanish_male_preset(monkeypatch):
@@ -124,7 +150,8 @@ def test_restricts_voicebox_to_local_http_origins(url):
 def test_voicebox_wav_is_acoustically_aligned_locally(tmp_path, voicebox_http):
     endpoint, payloads, audio = voicebox_http
     config = copy.deepcopy(DEFAULTS)
-    config["tts_voicebox"].update(local_url=endpoint, discover_lan=False)
+    config["tts_voicebox"].update(local_url=endpoint, discover_lan=False,
+                                   profile="Dani", excluded_profiles=[])
     text = "Un informe preliminar aporta pistas, pero todavía deja cuestiones abiertas."
     fixture = tmp_path / "source"
     fixture.mkdir()

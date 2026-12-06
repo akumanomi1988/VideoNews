@@ -42,9 +42,13 @@ is not upgraded or modified. Setup does not register a service or paid provider.
 
 New Studio narrations default to `TTS_PROVIDER=auto` at speed 1.0. Studio tries
 the Voicebox desktop API on loopback, then available Voicebox servers in the
-private LAN, then local CPU Kokoro. It looks for the Spanish profile Dani first
-on each server, followed by an identifiable male Spanish profile. Set
-`VOICEBOX_PROFILE` to the name or ID of another preferred Spanish profile.
+private LAN, then local CPU Kokoro. The current NewSphere preference is the
+Spanish male Voicebox profile `Nuno`; `Guille`/`Guillermo` and `Dani` are excluded
+from automatic selection. Set `VOICEBOX_PROFILE` to the name or ID of another
+preferred Spanish profile and `VOICEBOX_EXCLUDED_PROFILES` to a comma-separated
+list of profiles that must not be used. An explicit per-job voice selection takes
+precedence over the automatic exclusions only when Voicebox is explicitly pinned;
+the normal `auto` route continues to honor the exclusion list.
 Kokoro uses the configured male Spanish voice or `em_alex`. A failed Voicebox
 attempt restarts the full narration with the next provider.
 

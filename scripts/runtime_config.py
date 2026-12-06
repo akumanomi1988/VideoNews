@@ -33,7 +33,8 @@ DEFAULTS: dict[str, Any] = {
     "tts_edge": {"voice": "es-ES-ElviraNeural", "language": "es"},
     "tts": {"provider": "auto"},
     "tts_voicebox": {"local_url": "http://127.0.0.1:17493", "lan_urls": "",
-                     "profile": "Dani", "discover_lan": True, "timeout": 180},
+                     "profile": "Nuno", "excluded_profiles": ["Guille", "Guillermo", "Dani"],
+                     "discover_lan": True, "timeout": 180},
     "tts_kokoro": {"voice": "em_alex", "speed": "1.0", "device": "cpu",
                    "python": "output/voice_lab/runtime/Scripts/python.exe",
                    "model_dir": "output/voice_lab/models", "alignment_model": "base"},
@@ -101,6 +102,7 @@ def load_runtime_config(config_file: str = "settings.json") -> dict[str, Any]:
         ("tts_voicebox", "local_url"): "VOICEBOX_LOCAL_URL",
         ("tts_voicebox", "lan_urls"): "VOICEBOX_LAN_URLS",
         ("tts_voicebox", "profile"): "VOICEBOX_PROFILE",
+        ("tts_voicebox", "excluded_profiles"): "VOICEBOX_EXCLUDED_PROFILES",
         ("tts_voicebox", "discover_lan"): "VOICEBOX_DISCOVER_LAN",
         ("tts_voicebox", "timeout"): "VOICEBOX_TIMEOUT",
         ("tts_kokoro", "voice"): "KOKORO_VOICE",
@@ -117,6 +119,13 @@ def load_runtime_config(config_file: str = "settings.json") -> dict[str, Any]:
         config[section][key] = _getenv(var, config[section][key])
 
     voicebox = config["tts_voicebox"]
+    excluded_profiles = voicebox["excluded_profiles"]
+    if isinstance(excluded_profiles, str):
+        excluded_profiles = excluded_profiles.split(",")
+    if not isinstance(excluded_profiles, list) or any(
+            not isinstance(profile, str) for profile in excluded_profiles):
+        raise ValueError("VOICEBOX_EXCLUDED_PROFILES must be comma-separated profile names or IDs")
+    voicebox["excluded_profiles"] = [profile.strip() for profile in excluded_profiles if profile.strip()]
     voicebox["discover_lan"] = str(voicebox["discover_lan"]).lower() in ("1", "true", "yes")
     try:
         voicebox["timeout"] = int(voicebox["timeout"])

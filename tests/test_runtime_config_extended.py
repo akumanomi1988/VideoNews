@@ -10,7 +10,8 @@ def isolated_settings(tmp_path, monkeypatch):
         "SERPAPI_API_KEY", "PEXELS_API_KEY", "NEWS_API_KEY", "CURRENTS_API_KEY",
         "GROQ_API_KEY", "AZURE_OPENAI_API_KEY", "AZURE_OPENAI_ENDPOINT",
         "OLLAMA_MODEL", "VIDEO_TEMP_DIR", "MEDIA_SOURCE", "TTS_VOICE",
-        "OLLAMA_ENABLED", "YOUTUBE_CLIENT_SECRETS_FILE", "YOUTUBE_TOKEN_FILE",
+        "VOICEBOX_PROFILE", "VOICEBOX_EXCLUDED_PROFILES", "OLLAMA_ENABLED",
+        "YOUTUBE_CLIENT_SECRETS_FILE", "YOUTUBE_TOKEN_FILE",
         "SERPAPI_USE_CACHE", "SERPAPI_CACHE_TTL_HOURS"
     ):
         monkeypatch.delenv(key, raising=False)
@@ -26,7 +27,17 @@ def test_defaults_are_isolated_between_calls():
     first["llm"]["providers"].append({"type": "bad"})
     second = load_runtime_config()
     assert second["serpapi"]["api_key"] == ""
+    assert second["tts_voicebox"]["profile"] == "Nuno"
+    assert second["tts_voicebox"]["excluded_profiles"] == ["Guille", "Guillermo", "Dani"]
     assert all(item["type"] != "bad" for item in second["llm"]["providers"])
+
+
+def test_voicebox_exclusions_parse_from_environment(monkeypatch):
+    monkeypatch.setenv("VOICEBOX_PROFILE", "Nuno")
+    monkeypatch.setenv("VOICEBOX_EXCLUDED_PROFILES", "Guille, Guillermo, Dani")
+    config = load_runtime_config()
+    assert config["tts_voicebox"]["profile"] == "Nuno"
+    assert config["tts_voicebox"]["excluded_profiles"] == ["Guille", "Guillermo", "Dani"]
 
 def test_youtube_token_path_can_be_isolated_from_existing_credentials(monkeypatch):
     monkeypatch.setenv("YOUTUBE_TOKEN_FILE", ".secrets/youtube-desktop/token.json")

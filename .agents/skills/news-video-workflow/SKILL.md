@@ -46,9 +46,10 @@ canonical plugin instructions and the repeatable production runbook:
    use only an intact, catalog-verified track with explicit commercial rights;
    when one fits, start very quietly (`music_level=0.06`, `ducking=10`), otherwise
    record no music. Generate narration with `provider="auto"`. Studio checks
-   local Voicebox, then the private LAN, then local Kokoro. It prefers Dani or
-   another recognized Spanish male Voicebox profile, and falls back to `em_alex`
-   by default. Report the actual provider and voice from the voice report.
+   local Voicebox, then the private LAN, then local Kokoro. For current NewSphere
+   videos it prefers the Spanish male Voicebox profile Nuno and excludes Guille/
+   Guillermo and Dani from automatic selection; it falls back to `em_alex` if
+   Voicebox is unavailable. Report the actual provider, profile and route.
 
 Use the MCP tools exposed by this repository's configured VideoNews server.
 Start with `studio_status`, then operate one project ID sequentially. Confirm

@@ -187,10 +187,12 @@ truth if an interface changes.
 
 ## 6. Create voice, acoustic alignment and captions
 
-1. Call `generate_voice(project_id, provider="auto", speed=1.0)`. Studio tries
-   Voicebox on this PC, then on the private LAN, then local Kokoro. It prefers
-   the Spanish Voicebox profile Dani and defaults to male Kokoro `em_alex`
-   for fallback. Both produce PCM/WAV with local acoustic alignment.
+1. Call `generate_voice(project_id, provider="auto", voice="Nuno", speed=1.0)`.
+   Studio tries Voicebox on this PC, then on the private LAN, then local Kokoro.
+   For current NewSphere videos prefer the Spanish male Voicebox profile Nuno;
+   exclude Guille/Guillermo and Dani from automatic selection. Kokoro defaults
+   to male Spanish `em_alex` if Voicebox is unavailable. Both produce PCM/WAV
+   with local acoustic alignment. Report the actual provider, profile and route.
 2. Treat voice synthesis as a long-running job. Poll `get_job`; do not issue a
    second synthesis for the same project while the first is active. On failure,
    inspect job/PID and `voice_report.json`, alignment output, narration WAV and
