@@ -131,7 +131,7 @@ def _listening(endpoint):
         return False
 
 
-def _select_profile(endpoint, preferred, *, explicit):
+def _select_profile(endpoint, preferred, *, explicit, excluded=()):
     profiles = _json(endpoint, "/profiles", 3)
     if not isinstance(profiles, list):
         raise VoiceboxError("Voicebox /profiles returned an unexpected response")
@@ -141,11 +141,19 @@ def _select_profile(endpoint, preferred, *, explicit):
                and str(p.get("language", "")).lower().split("-")[0] == "es"
                and p.get("voice_type") != "import"]
     preferred = preferred.casefold()
-    for profile in spanish:
-        if preferred in (profile["id"].casefold(), profile["name"].casefold()):
-            return profile
+    excluded_values = excluded.split(",") if isinstance(excluded, str) else excluded
+    excluded = {str(value).strip().casefold() for value in excluded_values if str(value).strip()}
+    preferred_matches = [profile for profile in spanish
+                         if preferred in (profile["id"].casefold(), profile["name"].casefold())]
+    if preferred_matches and (explicit or not any(
+            value in excluded for value in (preferred_matches[0]["id"].casefold(),
+                                            preferred_matches[0]["name"].casefold()))):
+        return preferred_matches[0]
     if explicit:
         return None
+    spanish = [profile for profile in spanish
+               if profile["id"].casefold() not in excluded
+               and profile["name"].casefold() not in excluded]
 
     for profile in spanish:
         if (str(profile.get("gender", "")).casefold() in MALE_GENDERS
@@ -176,7 +184,8 @@ def candidates(settings, preferred, *, explicit=False):
 
     def select(location, endpoint):
         try:
-            profile = _select_profile(endpoint, preferred, explicit=explicit)
+            profile = _select_profile(endpoint, preferred, explicit=explicit,
+                                      excluded=settings.get("excluded_profiles", ()))
         except VoiceboxError:
             return None
         if profile:
