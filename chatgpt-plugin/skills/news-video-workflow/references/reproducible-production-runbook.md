@@ -116,15 +116,15 @@ truth if an interface changes.
 ## 4. Write a scene-linked script and storyboard
 
 1. Follow `script-direction.md`, its editorial line and its NewSphere retention
-   structure: "Bienvenidos a NewSphere." followed by the `working_title` read
-   aloud as the headline, then the sharpest supported tension with a hint of the
-   stance by ~20 seconds, then one like/subscribe/bell CTA with a polarizing
-   comment question by ~35 seconds. Put a specific "hoy vamos a ver" roadmap and
-   the first hard fact before ~55 seconds. Build at least two sourced itch beats
-   and answer the strongest counter-argument in one line. A second CTA is
-   optional and only after minute two. Resolve the promise, deliver NewSphere's
-   verdict marked as opinion and close with a short branded despedida that
-   repeats the question. Write with conviction: human stakes first, concrete
+   structure for the format: the `working_title` read aloud as the first
+   sentence (daily brief: then "Esto es NewSphere." and a one-line menu;
+   single story: "Bienvenidos a NewSphere." before it; Short: the title-hook and
+   nothing else), the sharpest supported tension with a hint of the stance by
+   ~20 seconds and the first hard fact by ~40. Build at least two sourced itch
+   beats and answer the strongest counter-argument in one line. Resolve the
+   promise, deliver NewSphere's verdict marked as opinion and close with the
+   polarizing question and the only like/subscribe request; `save_script`
+   reports `early_cta`, which must be false. Write with conviction: human stakes first, concrete
    verbs, direct address, irony or indignation only where the facts justify it;
    no insults, exact legal status, and keep tragic stories respectful.
    `save_script` returns `script_diagnostics.opening_reads_title`; fix a false

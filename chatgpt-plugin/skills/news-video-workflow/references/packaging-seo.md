@@ -33,9 +33,9 @@ Read this before every `save_youtube_metadata` call.
 
 ## Title
 
-The title is also the spoken headline: the narrator reads it right after
-"Bienvenidos a NewSphere." and the renderer shows it as the opening headline
-card. Write it as something that sounds good aloud.
+The title is also the spoken headline: the narrator reads it as the first
+sentence (after "Bienvenidos a NewSphere." only in a single-story episode) and
+the renderer shows it as the opening headline card. Write it as something that sounds good aloud.
 
 Formula: **[searchable entity] + [hard fact or figure] + [conflict, contradiction
 or verdict]**. Lead with the actor, place or institution people search (Sánchez,
@@ -73,6 +73,33 @@ the opening no longer matches: update the script and re-voice, or keep the
 title. `save_youtube_metadata` returns `packaging_diagnostics` with
 `opening_reads_title`; `review_video` blocks NewSphere long-form release when it
 is false or when the rendered headline card shows an outdated title.
+
+**Daily brief titles.** Lead with the strongest, most disputed story and its
+conflict, then name the other stories in a short tail only if it still fits in
+90 characters: `Feijóo se come la rebaja del IRPF, Interior sabía lo de Ceuta y la luz
+sube` (too long: cut the tail) becomes `Feijóo se come la rebaja del IRPF y Ceuta señala a
+Interior`. The thumbnail sells the lead story only. The description lists every
+story with its own short paragraph and sources, in order, so each is findable.
+
+## Shorts
+
+Each Short is its own project (`format: short`, 9:16, 1080x1920, 40-58 s) about
+one story, usually one of the daily brief's stories.
+
+- **Title = the hook the narrator says first**, at most 70 characters, a sourced
+  claim with conflict: `Interior sabía lo de Ceuta y no movió un dedo`,
+  `Feijóo prometió bajar el IRPF y ahora dice que no hay caja`. No emojis, no
+  ALL CAPS, no `Última hora` unless literally true. `review_video` blocks a Short
+  whose title words are not spoken in its first 20 words.
+- **Description:** two lines that restate the claim and the stance, the sources
+  with dates, the link to the published daily brief when it exists ("El análisis
+  completo: <URL>"), and 2-3 `hashtags` including `#Shorts` and `#NewSphere`.
+- **Tags:** 5-10 natural Spanish tags including NewSphere.
+- **No custom thumbnail:** YouTube shows a frame of the Short; make the first
+  scene a strong, readable image. Do not call `create_thumbnail` for a Short.
+- **Burned-in captions** come from the normal subtitles stage; keep them.
+- The same integrity rules apply: every fact sourced, opinion marked, exact
+  legal status.
 
 ## Description
 

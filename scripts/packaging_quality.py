@@ -130,6 +130,35 @@ def blocking_packaging_problems(project):
     rendered = project.get("rendered_headline")
     if project.get("video") and rendered is not None and rendered != headline_text(metadata["title"]):
         problems.append("Rendered opening headline differs from the YouTube title; render the video again")
+    problems.extend(_early_cta_problem(project))
+    return problems
+
+
+def _early_cta_problem(project):
+    from scripts.editorial_quality import early_cta
+    tokens = words(project.get("script", ""))
+    if tokens and early_cta(tokens, project.get("format")):
+        if project.get("format") == "short":
+            return ["Short asks for like/subscribe before its final quarter; keep the CTA for the last line"]
+        return ["Like/subscribe CTA appears in the first two minutes; move it to the closing despedida"]
+    return []
+
+
+SHORT_HOOK_WINDOW = 20
+
+
+def blocking_short_problems(project):
+    """Release blockers for a NewSphere Short: the hook is the title, said at once."""
+    metadata = project.get("youtube_metadata", {})
+    title = metadata.get("title")
+    if not title:
+        return []
+    problems = []
+    coverage, missing = opening_title_coverage(project.get("script", ""), title, window=SHORT_HOOK_WINDOW)
+    if coverage is not None and coverage < OPENING_TITLE_MIN_COVERAGE:
+        problems.append("A Short must say its title hook in the first sentence; missing title words: "
+                        + ", ".join(missing))
+    problems.extend(_early_cta_problem(project))
     return problems
 
 

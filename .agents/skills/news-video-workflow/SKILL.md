@@ -24,12 +24,16 @@ canonical plugin instructions and the repeatable production runbook:
    never at vulnerable groups or victims. Narration should be dynamic,
    passionate, conversational and ironic when it fits; rewrite numerical
    catalogues and flat exposition before generating voice. Follow its retention
-   structure: "Bienvenidos a NewSphere." followed by the video title read aloud
-   as the headline (`working_title`, checked as `opening_reads_title`), the
-   sharpest supported tension by ~20 seconds, one like/subscribe/bell CTA with a
-   polarizing comment question by ~35 seconds, a specific "hoy vamos a ver" roadmap and first hard fact before ~55
-   seconds, and a branded despedida with a final CTA. A second CTA is optional and
-   only after minute two. Read the visual and production-standard guidance when
+   structure for the format: the video title read aloud as the first sentence
+   (`working_title`, checked as `opening_reads_title`; daily brief: then "Esto es
+   NewSphere." and a one-line menu; single story: "Bienvenidos a NewSphere."
+   before it; Short: the title-hook and nothing else), the sharpest supported
+   tension by ~20 seconds, the first hard fact by ~40, and a closing with the
+   polarizing question and the only like/subscribe request (`early_cta` false).
+   The daily default is a three-story `DAILY_BRIEF` plus at least two 9:16
+   Shorts; pick stories people already argue about (conflict, named public
+   figures, breaking events, technology, games, space) over statistics
+   explainers. Read the visual and production-standard guidance when
    those stages are part of the request.
 4. Before saving titles, descriptions or tags, read and apply
    `chatgpt-plugin/skills/news-video-workflow/references/packaging-seo.md`:

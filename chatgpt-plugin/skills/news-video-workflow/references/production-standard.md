@@ -24,20 +24,20 @@ attribution and the difference between confirmation, hypothesis, interpretation
 and prediction. Check published-topic history and identify a new angle before
 repeating a story. Define the concrete question the video answers.
 
-Open in 0-10 seconds with "Bienvenidos a NewSphere." followed by the video title
-read aloud as the headline (Studio checks `opening_reads_title` and shows the
-same title as an on-screen headline card), without revealing the payoff. Use
-10-25 seconds for the sharpest supported tension and a hint of NewSphere's
-stance, then one short like/subscribe/bell CTA with a polarizing comment question
-about this story by ~35 seconds. Use the next stretch for the informational promise and a specific
-"hoy vamos a ver" roadmap plus the first hard fact before ~55 seconds. A second
-CTA is optional, only after minute two and only at a natural break. Develop the
+Open by reading the video title aloud as the headline in the first sentence
+(Studio checks `opening_reads_title` and shows the same title as an on-screen
+headline card), without revealing the payoff. A daily brief follows it with
+"Esto es NewSphere." and a one-line menu of its stories; a single-story episode
+puts "Bienvenidos a NewSphere." before it; a Short opens with its title-hook and
+nothing else. Use 10-25 seconds for the sharpest supported tension and a hint of
+NewSphere's stance and deliver the first hard fact by ~40 seconds. Never ask for
+a like, subscription or the bell before the closing (`early_cta` blocks release). Develop the
 explanation through facts, examples and consequences, with at least two sourced
 "itch" beats (broken promise, contradiction, who pays, missing figure, double
 standard, unanswered question) and the strongest counter-argument answered in
 one line. Finish with the answer, NewSphere's verdict explicitly marked as
-opinion, the practical implications and a brief branded despedida that repeats
-the comment question, with one final CTA and a forward hook. Add a question
+opinion, the practical implications and a brief closing with a polarizing
+comment question, the only like/subscribe request and a forward hook. Add a question
 only when it contributes something new. No channel biography, filler, repeated
 explanations, unsupported sensationalism, invented urgency or inflated claims of
 exclusivity.
@@ -136,12 +136,11 @@ probe alone cannot establish editorial quality.
 - **A / Editorial accuracy:** inspect important claims against sources, dates and
   statistics; preserve references and exclude unsupported claims.
 - **B / Narrative:** apply the script-direction entertainment edit before TTS.
-  Verify the retention structure: a short branded welcome followed by the read
-  title, the true tension by ~20 s, one like/subscribe/bell CTA plus a
-  polarizing comment question by ~35 s, a specific "hoy vamos a ver" roadmap and first
-  hard fact before ~55 s, at least two sourced itch beats, an answered
-  counter-argument, a verdict marked as opinion, a resolved payoff and a short
-  branded despedida with a final CTA. Check the red lines: no invented facts,
+  Verify the retention structure for the format: the read title first, the
+  true tension by ~20 s and the first hard fact by ~40 s, the daily-brief menu
+  when applicable, at least two sourced itch beats, an answered
+  counter-argument, a verdict marked as opinion, a resolved payoff and a
+  closing with the polarizing question and the only CTA (`early_cta` false). Check the red lines: no invented facts,
   exact legal status, no attacks on vulnerable groups or victims. Review an actual opening and middle passage for conversational
   energy, passion, personality, an understandable concrete example and useful
   changes of beat. Check humour fits the subject, secondary figures do not become

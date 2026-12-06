@@ -5,28 +5,41 @@ description: Use VideoNews AI Studio for conversational NewSphere news research,
 
 # VideoNews AI Studio
 
-## NewSphere economic and social desk
+## NewSphere desk: attention first, facts always
 
-When the user has not specified a topic, look first for changes to household
-finances and everyday public services in Spain. Prioritize housing, employment,
-taxes, benefits, prices, energy and regulation with practical consequences. Compare the concrete
-consequence, novelty, source support, visual evidence and overlap with the
-channel before selecting. Record why an exceptional off-beat story matters.
+Channel data (December 2026, 1,518 public videos): Shorts earn a median of
+roughly 400-800 views; single-story 3-4 minute explainers about 10. Within the
+long videos, political conflict with named actors, breaking events, technology,
+games and space beat statistics explainers (paro, IPC, IVA: 2-6 views).
 
-Use optional `editorial_format` in the brief for a related 3–4 story
-`DAILY_BRIEF` (5–8 minutes), a `DEEP_DIVE` (6–10 minutes) or an exceptional
-`BREAKING_EXPLAINER` (2–4 minutes). These are editorial ranges. Set the
-actual target according to the supported material; `save_editorial_brief`
-rejects a target outside the format's range. A single-story episode of the
-classic 3–4 minute template omits `editorial_format` and keeps the welcome. Keep `format: long`
-and use the same production methods.
+When the user has not specified a topic, choose stories people already argue
+about: political conflict and public figures (Gobierno, PP, PSOE, Vox,
+ministers, courts), corruption and judicial cases, breaking events with human
+consequences (weather, accidents, migration), then technology/AI, video games,
+space and science with a Spanish angle. Housing, prices, taxes and jobs qualify
+when there is a dispute, a broken promise or a named culprit, not as a
+statistics explainer ("qué mide el paro"). Rate `audience_fit` honestly from the
+reporting (named actors, dispute, stakes people already discuss);
+`rank_editorial_candidates` sorts by it first. Never invent demand or metrics.
+Compare novelty, source support, visual evidence and overlap before selecting.
 
-For briefs with one of these formats, open on a sourced fact or practical
-consequence within ten seconds. Deliver the title promise within thirty.
-Put any invitation at the end and link to a published episode only when it
-genuinely develops the topic. This opening replaces the welcome and early CTA
-in the legacy production template. The diagnostics report repetition and
-template openings. The agent must review novelty and claim support.
+**Daily output: one long brief plus Shorts.** The default daily long episode is a
+`DAILY_BRIEF` of three stories (four only when all are strong), about 330
+seconds. Every story in it may also become a 9:16 Short (`format: short`,
+40-58 s); produce at least two Shorts per daily run from the two most disputed
+stories. Shorts are separate Studio projects with their own brief, sources,
+script, portrait visuals and metadata. `DEEP_DIVE` (6–10 minutes) and
+`BREAKING_EXPLAINER` (2–4 minutes) remain for exceptional single stories, and
+the classic single-story template omits `editorial_format` and keeps the
+welcome. `save_editorial_brief` rejects a target outside the format's range.
+
+The opening always reads the title first (see script-direction.md). A daily
+brief follows it with "Esto es NewSphere." and a one-line menu; a Short starts
+with its title-hook and nothing else. Like/subscribe requests go only in the
+closing: Studio reports `early_cta` and `review_video` blocks long videos that
+ask within the first two minutes and Shorts that ask before their final quarter.
+The diagnostics report repetition and template openings. The agent must review
+novelty and claim support.
 
 An optional landscape storyboard `callouts` list adds short editorial cards
 in both preview and final. Each card carries `phrase` (unique exact phrase in
@@ -178,15 +191,16 @@ own declared opinion (`editorial_stance` in the brief) that looks for the itch:
 broken promises, contradictions, who pays, figures that do not add up, double
 standards and unanswered questions, with the strongest counter-argument answered
 in one line and a verdict marked as opinion. Dynamic, passionate spoken Spanish;
-"Bienvenidos a NewSphere." followed by the video title read aloud as the
-headline (`working_title`; Studio checks `opening_reads_title` and draws it as an
-opening headline card); the sharpest supported tension by ~20 seconds; one
-like/subscribe/bell CTA with a polarizing comment question by ~35 seconds; a specific "hoy vamos a ver" roadmap and first hard fact before ~55
-seconds; personality, appropriate light humour, concrete everyday examples and
-selective numerical anchors. A second CTA is optional and only after minute two.
-Perform its entertainment edit before saving narration: rewrite the dullest
-middle passage, cut table-reading and repeated explanations, and land a payoff
-plus a short branded despedida with a final CTA. Factual correctness alone does
+the video title read aloud as the first sentence (`working_title`; Studio checks
+`opening_reads_title` and draws it as an opening headline card; a single-story
+episode puts "Bienvenidos a NewSphere." before it, a daily brief follows it with
+"Esto es NewSphere." and a one-line menu); the sharpest supported tension by ~20
+seconds and the first hard fact by ~40; personality, appropriate light humour,
+concrete everyday examples and selective numerical anchors. No like/subscribe
+request before the closing (`early_cta`). Perform its entertainment edit before
+saving narration: rewrite the dullest middle passage, cut table-reading and
+repeated explanations, and land a payoff plus a closing with the polarizing
+question and the only CTA. Factual correctness alone does
 not pass the narrative gate.
 Draft three story-specific
 tension lines, choose one supported by evidence that pays off the

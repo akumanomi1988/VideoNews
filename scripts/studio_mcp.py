@@ -1734,6 +1734,9 @@ class VideoNewsStudio:
                     problems.append("Long-form packaging requires three title candidates and two thumbnail concepts")
                 from scripts.packaging_quality import blocking_packaging_problems
                 problems.extend(blocking_packaging_problems(project))
+            elif project.get("format") == "short":
+                from scripts.packaging_quality import blocking_short_problems
+                problems.extend(blocking_short_problems(project))
             if "\ufffd" in metadata_text or any(ord(character) < 32 and character not in "\n\r\t"
                                                     for character in metadata_text):
                 problems.append("YouTube metadata contains invalid Unicode or control characters")

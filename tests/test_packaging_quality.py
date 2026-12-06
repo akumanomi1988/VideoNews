@@ -183,3 +183,53 @@ def test_captions_client_explains_owner_authorization_without_opening_a_browser(
                            encoding="utf-8")
     with pytest.raises(CaptionsNotAuthorized, match="--authorize"):
         _real_captions_client([tmp_path / "missing.json", upload_only])
+
+
+def test_early_cta_is_flagged_for_long_and_short_scripts():
+    from scripts.editorial_quality import early_cta
+    from scripts.editorial_overlays import words
+
+    body = "Dato contrastado sobre la noticia con fuentes y consecuencias claras. " * 40
+    early = words("Bienvenidos a NewSphere. Dale a like y suscríbete. " + body)
+    late = words("Bienvenidos a NewSphere. " + body + "Si te ha servido, suscríbete.")
+    assert early_cta(early, "long") is True
+    assert early_cta(late, "long") is False
+    short_body = "Dato con fuente y consecuencia. " * 20
+    assert early_cta(words("Suscríbete. " + short_body), "short") is True
+    assert early_cta(words(short_body + "Suscríbete."), "short") is False
+
+
+def test_long_gate_blocks_an_early_subscribe_request():
+    from scripts.packaging_quality import blocking_packaging_problems
+
+    title = "Feijóo prometió bajar el IRPF: ahora dice que depende de la caja"
+    body = "Dato contrastado sobre la promesa fiscal y sus consecuencias. " * 40
+    project = {"script": f"Bienvenidos a NewSphere. {title}. Suscríbete y activa la campana. " + body,
+               "format": "long", "youtube_metadata": {"title": title, "thumbnail_text": "PROMETIÓ Y CALLA"}}
+    assert any("first two minutes" in p for p in blocking_packaging_problems(project))
+    project["script"] = f"Bienvenidos a NewSphere. {title}. " + body + "Suscríbete si te ha servido."
+    assert blocking_packaging_problems(project) == []
+
+
+def test_short_gate_requires_the_title_hook_first():
+    from scripts.packaging_quality import blocking_short_problems
+
+    title = "Interior sabía lo de Ceuta y no movió un dedo"
+    body = "La jueza tiene correos que lo muestran y la declaración llega el dieciocho. " * 8
+    good = {"format": "short", "youtube_metadata": {"title": title},
+            "script": "Interior sabía lo de Ceuta y no movió un dedo. " + body + "¿Dimisión o no? Síguenos."}
+    assert blocking_short_problems(good) == []
+    buried = dict(good, script=body + "Interior sabía lo de Ceuta y no movió un dedo.")
+    assert any("first sentence" in p for p in blocking_short_problems(buried))
+
+
+def test_ranking_puts_attention_ahead_of_household_desk():
+    from scripts.editorial_quality import RUBRIC, rank_candidates
+
+    base = dict(repeats_event=False, exception_reason="", source_urls=["https://example.com/a"])
+    stats = dict(base, title="Paro de noviembre", topic="empleo",
+                 ratings={**{k: 2 for k in RUBRIC}, "audience_fit": 0})
+    clash = dict(base, title="Dimisión en Interior", topic="política", source_urls=["https://example.com/b"],
+                 ratings={**{k: 2 for k in RUBRIC}, "novelty": 1, "audience_fit": 2})
+    assert [c["title"] for c in rank_candidates([stats, clash], set())["eligible"]] == [
+        "Dimisión en Interior", "Paro de noviembre"]

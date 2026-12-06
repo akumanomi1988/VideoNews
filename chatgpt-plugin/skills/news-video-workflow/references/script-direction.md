@@ -161,54 +161,77 @@ concrete revisions; do not invent a retention score or pretend actual listening.
 
 ## NewSphere retention structure
 
-Every long episode follows this skeleton. Times assume the ~210-240 second
-default; scale them proportionally for another approved duration. Keep every
-claim source-bound: marketing energy is pacing, clarity and confidence, never a
-false promise, invented number or manufactured emergency.
+Channel data (December 2026, 1,518 public videos) set these rules: Shorts earn a
+median of roughly 400-800 views while single-story 3-4 minute explainers sit at
+about 10, and viewers left episodes that asked for a like before giving them
+anything. So the daily long video is a multi-story brief, every story also gets a
+Short, and the like/subscribe request lives at the end. Keep every claim
+source-bound: marketing energy is pacing, clarity and confidence, never a false
+promise, invented number or manufactured emergency.
+
+### Daily brief (default long episode, `editorial_format: DAILY_BRIEF`)
+
+Three stories (four only when each one is strong), about 330 seconds. The
+strongest, most disputed story leads and carries the title and thumbnail.
+
+1. **Titular (0-8 s).** The first sentence is the video title read aloud as the
+   headline, verbatim or almost: "Feijóo se come su promesa del IRPF, Interior
+   sabía lo de Ceuta y la luz vuelve a dispararse." No "Bienvenidos", no
+   greeting before it. YouTube transcribes speech, so the title's searchable
+   words in the first seconds reinforce it for search, and the viewer knows they
+   clicked the right video. Studio checks it (`opening_reads_title`: at least 70%
+   of the title's content words within the first 50 words) and `review_video`
+   blocks release otherwise. Numbers may be spelled out. The renderer shows the
+   same title as the NEWSPHERE headline card. Settle `working_title` before the
+   script; if the final title changes, update the opening and re-voice.
+2. **Marca y menú (8-25 s).** "Esto es NewSphere." plus one tension line per
+   story, each a sourced fact with a hint of the stance ("y aquí algo no cuadra").
+   That is the roadmap; it must not resolve the stories.
+3. **Historia 1 (~40%).** Fact first, then mechanism, at least two itch beats,
+   the strongest counter-argument in one line with its rebuttal, and a verdict
+   marked as opinion.
+4. **Historias 2 y 3 (~25% each).** Same pattern, tighter: fact, itch, verdict.
+   Use a one-line transition that names the next story concretely.
+5. **Cierre (last 15-20 s).** The verdict of the day in one sentence, one
+   polarizing comment question that viewers will take sides on, the only
+   like/subscribe request of the episode, and a forward hook.
+
+Studio flags `early_cta` (like/subscribe/bell wording in the first ~300 words,
+about two minutes) and `review_video` blocks long-form release on it.
+
+### Single-story episode (classic template or `BREAKING_EXPLAINER`)
+
+Use only when one story genuinely carries the whole episode.
 
 1. **Bienvenida y titular (0-10 s).** "Bienvenidos a NewSphere." followed
-   immediately by the video title read aloud as the headline, verbatim or almost:
-   "Bienvenidos a NewSphere. Ceuta: noventa y tres mil entradas y nadie asume
-   responsabilidades." YouTube transcribes speech, so saying the title's searchable
-   words in the first seconds reinforces the title for search and tells the viewer
-   they clicked the right video. Studio checks it: at least 70% of the title's
-   content words must be spoken within the first 50 words (`opening_reads_title`
-   in `save_script` and `save_youtube_metadata` diagnostics), and `review_video`
-   blocks NewSphere long-form release otherwise. Numbers may be spelled out. The
-   renderer shows the same title as an on-screen NEWSPHERE headline card over the
-   opening. Settle the title (`working_title` in the brief) before writing the
-   script; if the final title changes, update the opening and re-voice.
-2. **Golpe y tensión (10-25 s).** The sharpest true stake, contrast or detail
-   from the reporting, plus a first taste of NewSphere's stance ("y aquí hay algo
-   que no cuadra"), still without resolving it. This is the hook; it must be
-   supported and fulfilled later.
-3. **Llamada a la acción (25-35 s).** One short, natural CTA tied to the story:
-   like, subscribe and bell, plus a polarizing comment question about this story
-   that viewers will take sides on ("¿parche o solución?", "¿tiene razón Hacienda
-   o es un sablazo?", "¿quién debería dimitir aquí?"). "¿Qué cambiarías tú?" is
-   the fallback only when the story has no real dispute. Two sentences maximum.
-   Do not stack a second early CTA.
-4. **Promesa y hoja de ruta (35-50 s).** Say what the viewer will understand by
-   the end and preview 2-3 concrete things the video covers: not "hablaremos de
-   la reforma", but "veremos qué cambia, a quién perjudica y lo que no te están
-   contando". Deliver the first hard fact here; never later than ~55 s.
-5. **Desarrollo con cosquillas (50 s to ~75%).** Alternate facts, mechanism,
-   examples, contrast and consequence. Include at least two itch beats from the
-   editorial line (promise vs. result, contradiction, who pays, missing figure,
-   double standard, unanswered question, convenient timing) and the strongest
-   counter-argument in one line with its rebuttal. Each beat adds something. An
-   optional second CTA is allowed only after minute two at a real narrative turn.
-6. **Nuestra opinión y payoff (~75-95%).** Answer the opening question with the
-   best-supported answer, then deliver NewSphere's verdict, explicitly marked as
-   opinion ("aquí va nuestra opinión: ..."), and the practical implication or
-   what to watch next.
-7. **Despedida (last 5-10 s).** A short, branded sign-off: thank the viewer, one
-   final subscribe/like CTA, repeat the polarizing question, and a forward hook
-   for the next topic. Name the channel naturally. No fake urgency and no "esto
-   es todo".
+   immediately by the title read aloud, as above (`opening_reads_title`).
+2. **Golpe y tensión (10-25 s).** The sharpest true stake plus a first taste of
+   the stance, still unresolved.
+3. **Promesa y hoja de ruta (25-40 s).** What the viewer will understand and 2-3
+   concrete things the video covers; deliver the first hard fact here.
+4. **Desarrollo con cosquillas (40 s to ~75%).** Facts, mechanism, examples,
+   at least two itch beats and the answered counter-argument.
+5. **Nuestra opinión y payoff (~75-95%).** The answer, the verdict marked as
+   opinion and what to watch next.
+6. **Despedida (last 10 s).** Thanks, the polarizing question, the only
+   like/subscribe request, a forward hook.
 
-These times are ceilings, not targets. If the welcome fits in one sentence and
-the CTA in one line, reach the roadmap and the first hard fact sooner.
+### Short (`format: short`, 9:16, 40-58 s)
+
+One story, one idea, about 110-150 spoken words.
+
+1. **Gancho = título (0-3 s).** The first sentence is the Short's title, a
+   sourced claim with conflict ("Interior sabía lo de Ceuta y no movió un
+   dedo."). No brand intro, no greeting, no "hoy vamos a hablar". `review_video`
+   blocks a Short whose title words are not in the first 20 spoken words.
+2. **Prueba (3-20 s).** The two facts that make the hook true, with who said it.
+3. **Cosquilla (20-40 s).** The contradiction, who pays or the unanswered question.
+4. **Veredicto y pregunta (last 10 s).** NewSphere's opinion in one sentence and
+   a polarizing question. A follow/subscribe line is allowed only in the final
+   quarter; mention that the full brief is on the channel only if it is published.
+
+These times are ceilings, not targets. Reach the first hard fact sooner whenever
+the material allows it.
 
 ### Tono apasionado
 
@@ -231,16 +254,14 @@ a bad decision bad, never volume or invention.
 Marketing language bank — use sparingly, vary it, and never recycle the same
 phrase in consecutive episodes:
 
-- Openers (after the welcome and the read title): "Esto te va a tocar el
+- Openers (after the read title): "Esto te va a tocar el
   bolsillo."; "Hay un dato que lo cambia todo."; "España acaba de mover una pieza
   y casi nadie lo ha notado."; "Y lo más llamativo no es la cifra, es quién calla."
 - Itch pivots: "Ahora, la parte que no sale en la nota de prensa."; "Lo curioso
   es que hace dos años decían justo lo contrario."; "Haz la cuenta: no sale."
-- Roadmap: "Hoy vamos a ver tres cosas: qué ha pasado, por qué importa y qué
-  viene ahora."; "En los próximos minutos: el dato, el mecanismo y a quién le
-  toca."
-- Early CTA: "Si quieres entender estas historias antes que nadie, dale a like,
-  suscríbete y activa la campana. Y mójate en comentarios: ¿solución o parche?"
+- Menu (daily brief): "Esto es NewSphere. Hoy: la promesa que se cae, el
+  aviso que nadie escuchó y la factura que vuelve a subir."
+- Comment question (closing): "Mójate en comentarios: ¿solución o parche?"
 - Opinion markers: "Aquí va nuestra opinión."; "Para nosotros, esto tiene un
   nombre."; "Llamémoslo por lo que es."
 - Payoff: "Y esta es la respuesta corta."; "Ahora ya sabes por qué..."; "Lo que
@@ -253,9 +274,9 @@ natural Spanish, avoid ALL CAPS in narration, and never imply that the key
 information is hidden or that the story is breaking when it is not. Viral
 phrasing is clarity and rhythm, not deception.
 
-Do not open with a bare hook and then greet; the welcome and the read title come
-first and must be short. Do not let the welcome or the CTA delay the first hard fact beyond ~55 s,
-and never let a CTA replace a beat of real information.
+The read title always comes first (after "Bienvenidos a NewSphere." only in a
+single-story episode). Never ask for a like, subscription or the bell before the
+closing; never let a CTA replace a beat of real information.
 
 ## Required script workflow
 
@@ -313,9 +334,9 @@ For each beat, record:
 Use a story shape suited to the reporting, not a forced three-act formula. A
 useful default for a news explainer is:
 
-1. Branded welcome and the title read as headline, then the sharpest supported
-   tension with a hint of the stance.
-2. Early like/subscribe CTA with a polarizing comment question.
+1. The title read as headline (after the branded welcome in a single-story
+   episode), then the sharpest supported tension with a hint of the stance.
+2. In a daily brief, the one-line menu of the stories.
 3. What happened, what is confirmed, and why it matters now.
 4. How it works: the people, decisions, systems or timeline behind it.
 5. What complicates the simple explanation; distinguish fact from claims,
@@ -343,11 +364,12 @@ end of every paragraph.
 - Pair important sentences with a planned visual that adds evidence or
   explanation. Do not use generic stock-search phrases as a substitute for a
   visual idea. Keep synthetic illustrations distinct from documentary evidence.
-- Read the opening aloud. After "Bienvenidos a NewSphere." it must read the
-  title (`working_title`) almost verbatim, not a category. Then ask: would the tension line make someone keep watching, and
+- Read the opening aloud. It must read the title (`working_title`) almost
+  verbatim, not a category, as the first sentence (after "Bienvenidos a
+  NewSphere." in a single-story episode). Then ask: would the tension line make someone keep watching, and
   is it true? If it could introduce dozens of unrelated stories, rewrite it.
-- Read the CTA aloud. It must sound like a presenter, not a slogan, and the
-  comment question must make viewers take a side on this story.
+- Read the closing CTA aloud. It must sound like a presenter, not a slogan, and
+  the comment question must make viewers take a side on this story.
 - Read the opinion aloud. It must be clearly marked as opinion, follow from the
   facts already given, aim at decisions and public conduct, and be sharp enough
   that someone could disagree. A verdict nobody could dispute is not an opinion.
@@ -363,20 +385,17 @@ end of every paragraph.
 
 Before saving the script, check:
 
-- Does the opening read the video title right after the welcome (Studio's
-  `opening_reads_title` is true)?
+- Does the opening read the video title first (Studio's `opening_reads_title`
+  is true)?
 - Does the opening name this story concretely without spoiling the payoff?
-- Is the true stake clear by ~20 seconds, and the CTA done by ~35 seconds?
-- By ~45-55 seconds, is there a specific "hoy vamos a ver" roadmap and the first
-  hard fact?
+- Is the true stake clear by ~20 seconds and the first hard fact in by ~40?
+- Is there no like/subscribe request before the closing (`early_cta` false)?
 - Does the opening deliver on the approved title/thumbnail promise?
-- Does the early CTA include like, subscribe, bell and a polarizing comment
-  question about this story, without delaying information?
 - Is there a declared stance, at least two sourced itch beats, one answered
   counter-argument and a verdict marked as opinion?
 - Do the red lines hold: no invented facts, exact legal status, no insults or
   attacks on vulnerable groups, respect for victims?
-- Is there a real despedida with a final CTA at the end?
+- Is there a real closing with the polarizing question and the only CTA?
 - Does the narration sound passionate and convinced without exaggeration?
 - Is there a concrete reason this story matters now?
 - Does every beat add a fact, explanation, complication or consequence?
@@ -435,12 +454,12 @@ PROCESS
    mechanism, resolve a question, or show a consequence. Link every material
    factual claim to source IDs in the map; do not speak citation labels.
 4. Write lively, passionate narration in natural Spanish from Spain using the
-   NewSphere retention structure. Open with "Bienvenidos a NewSphere." and read
-   the working title as the headline, then the sharpest supported tension with a
-   hint of the stance. By ~35 seconds, deliver one short like/subscribe/bell CTA
-   with a polarizing comment question about this story. Before ~50 seconds, state the promise and a specific
-   2-3 item roadmap of what the video will explain, and deliver the first hard
-   fact. Then alternate fact, mechanism, example, contrast and consequence with
+   NewSphere retention structure for this format. The first sentence reads the
+   working title as the headline (a single-story episode puts "Bienvenidos a
+   NewSphere." before it; a daily brief follows it with "Esto es NewSphere." and
+   a one-line menu; a Short starts with the title and nothing else). Then the
+   sharpest supported tension with a hint of the stance and the first hard fact
+   by ~40 seconds. No like/subscribe request before the closing. Then alternate fact, mechanism, example, contrast and consequence with
    varied sentence lengths, direct address, conversational reactions and a useful
    everyday analogy. Include light humour when the subject permits it, without
    forcing a joke. Choose a few numerical anchors; do not narrate a table or
@@ -448,11 +467,9 @@ PROCESS
    Attribute claims and distinguish confirmed facts, interested-party demands,
    analysis and forecasts. Build at least two itch beats on sourced facts and
    answer the strongest counter-argument in one line.
-5. A second CTA is optional and only after minute two, at a natural turn. Do not
-   block information behind it or repeat it every minute. Then finish: answer the
-   opening question, deliver NewSphere's verdict marked as opinion, give the
-   practical implication and close with a brief branded despedida that repeats
-   the polarizing question, one final CTA and a forward hook. Do not add a generic
+5. Finish: answer the opening question, deliver NewSphere's verdict marked as
+   opinion, give the practical implication and close with the polarizing
+   question, the only like/subscribe request and a forward hook. Do not add a generic
    introduction, repetitive caveats, filler, an empty cliffhanger or a summary
    that repeats the whole video.
 6. Pair each beat with a specific visual idea that adds evidence or explanation.
@@ -475,8 +492,8 @@ D. A short source-to-claim checklist and estimated spoken duration.
 E. A brief editorial note identifying the concrete example, personality/humour
    choice (or why humour is unsuitable), numerical anchors, the passion choices,
    the weakest beat rewritten during the entertainment edit, and where the
-   welcome and read title, tension, early CTA, roadmap, itch beats,
-   counter-argument, verdict, second CTA (if any) and despedida sit.
+   read title, tension, menu or roadmap, itch beats, counter-argument, verdict,
+   polarizing question and the closing CTA sit.
    Keep this out of spoken narration.
 
 Do not claim predicted views, virality, search demand or retention improvements.
