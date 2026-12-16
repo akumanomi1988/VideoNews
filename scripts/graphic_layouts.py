@@ -69,9 +69,12 @@ def item(draw,spec,index,box,font):
         draw.text((x+18,y+14),line,font=font(size),fill=INK);y+=size+8
     if spec.kind=='statistical_chart':
         maximum=max(v.value for v in spec.items) or 1.
-        length=(w-220)*entry.value/maximum
+        value_font=font(26)
+        value_labels=[f'{datum.value:g} {spec.unit}' for datum in spec.items]
+        value_width=max(draw.textlength(label,font=value_font) for label in value_labels)
+        length=max(1,w-max(220,value_width+56))*entry.value/maximum
         draw.rounded_rectangle((x+18,y+8,x+18+max(1,length),y+34),radius=12,fill=ACCENTS[index%len(ACCENTS)],outline=INK,width=2)
-        draw.text((x+w-180,y),f'{entry.value:g} {spec.unit}',font=font(26),fill=INK)
+        draw.text((x+w-18,y),value_labels[index],font=value_font,fill=INK,anchor='rt')
 
 
 def connections(draw,spec,positions,font):

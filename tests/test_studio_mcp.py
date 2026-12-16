@@ -148,7 +148,8 @@ def test_rubber_hose_thumbnail_draws_cream_ink_card(studio, project):
         assert r > 200 and g > 190 and b > 150
 
 
-def test_long_voice_job_retains_assets_saved_by_another_worker(studio, project, monkeypatch):
+@pytest.mark.parametrize(("actual_provider", "actual_voice"), [("kokoro", "em_alex"), ("voicebox", "Dani")])
+def test_long_voice_job_retains_assets_saved_by_another_worker(studio, project, monkeypatch, actual_provider, actual_voice):
     from scripts import tts_service
     def worker(text, folder, config, provider, voice, speed):
         current = studio._read(project["id"])
@@ -157,13 +158,15 @@ def test_long_voice_job_retains_assets_saved_by_another_worker(studio, project, 
         (folder / "narration.mp3").write_bytes(b"controlled audio")
         (folder / "narration.wav").write_bytes(b"controlled PCM")
         (folder / "word_boundaries.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nThis\n")
-        return {"provider": "kokoro", "voice": "em_alex"}
+        return {"provider": actual_provider, "voice": actual_voice}
     monkeypatch.setattr(tts_service, "synthesize", worker)
     monkeypatch.setattr(studio, "_probe_duration", lambda path: 20)
-    studio.generate_voice(project["id"], provider="kokoro", voice="em_alex")
+    output = studio.generate_voice(project["id"], provider="auto")
     saved = studio.get_project(project["id"])
     assert saved["asset_records"] == [{"id": "persisted-during-synthesis"}]
-    assert saved["voice_metadata"]["provider"] == "kokoro"
+    assert saved["voice_metadata"]["provider"] == actual_provider
+    assert output["provider"] == actual_provider and output["voice_name"] == actual_voice
+    assert Path(output["voice"]).name == "narration.wav"
 
 
 def test_draft_is_persisted_atomically_and_no_review_token_leaks(studio, project):
@@ -1263,6 +1266,10 @@ def test_studio_status_reports_effective_azure_provider_and_live_channel_fields(
         "youtube_channel_matches_policy": True,
         "youtube_authorization_error": None,
     }
+    # Azure is the effective provider only when paid generation is enabled; do
+    # not let the developer's local .env decide this assertion.
+    monkeypatch.setenv("VIDEO_ENABLE_PAID_IMAGE_GENERATION", "true")
+    monkeypatch.delenv("MEDIA_SOURCE", raising=False)
     monkeypatch.setattr(studio, "_config", lambda: config)
     monkeypatch.setattr(studio, "_readonly_youtube_verification",
                         lambda _config, _policy: live)

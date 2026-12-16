@@ -69,6 +69,10 @@ class EditorialBrief(_StrictBriefModel):
     privacy_status: Literal["public", "private", "unlisted"]
     approval_status: Literal["proposed", "approved"]
     duration_tolerance_seconds: int = Field(ge=3, le=300)
+    # The YouTube title the opening narration reads aloud as its headline.
+    working_title: str | None = Field(default=None, min_length=1, max_length=100)
+    # NewSphere's one-sentence opinion, grounded in the verified sources.
+    editorial_stance: str | None = Field(default=None, min_length=1, max_length=1000)
 
 
 class CandidateAssessment(_StrictBriefModel):
@@ -128,6 +132,12 @@ def rank_editorial_candidates(candidates: list[CandidateAssessment]) -> dict:
 
 
 @mcp.tool()
+def find_related_videos(job_id: str, terms: list[str], limit: int = 5) -> dict:
+    """Find published catalogue candidates for an editor to consider as the next video."""
+    return call('find_related_videos', job_id=job_id, terms=terms, limit=limit)
+
+
+@mcp.tool()
 def plan_end_screen(job_id: str, related_project_id: str, relationship: str,
                     playlist_id: str | None = None) -> dict:
     """Create a local handoff for placing a related video in YouTube Studio."""
@@ -148,6 +158,12 @@ def save_script(job_id: str, narration: str | list[dict]) -> dict:
 
 
 @mcp.tool()
+def save_editorial_review(job_id: str, review: dict) -> dict:
+    """Store the agent's question, answer and sourced beats for the saved narration."""
+    return call('save_editorial_review', job_id=job_id, review=review)
+
+
+@mcp.tool()
 def save_storyboard(job_id: str, scenes: list[dict]) -> dict:
     """Persist ChatGPT-authored scene instructions and visual prompts."""
     return call("save_storyboard", job_id=job_id, scenes=scenes)
@@ -155,7 +171,7 @@ def save_storyboard(job_id: str, scenes: list[dict]) -> dict:
 
 @mcp.tool()
 def save_youtube_metadata(job_id: str, metadata: dict) -> dict:
-    """Persist the reviewed title, description, tags, thumbnail idea and synthetic-media flag."""
+    """Persist title, description, tags, 2-3 hashtags, thumbnail copy and synthetic-media flag; returns packaging_diagnostics."""
     return call("save_youtube_metadata", job_id=job_id, metadata=metadata)
 
 
@@ -202,7 +218,7 @@ def list_assets(job_id: str) -> list[dict]:
 @mcp.tool()
 def generate_voice(job_id: str, voice: str | None = None, provider: str | None = None,
                    speed: float | None = None) -> dict:
-    """Narrate using Kokoro CPU with acoustic alignment, or explicitly selected Edge."""
+    """Narrate with auto (Voicebox local, LAN, then Kokoro) or an explicit provider."""
     return call("start_job", action="generate_voice", project_id=job_id,
                 arguments={"voice": voice, "provider": provider, "speed": speed})
 
@@ -249,6 +265,12 @@ def publish_youtube(job_id: str,
 def retry_youtube_thumbnail(job_id: str) -> dict:
     """Set the project's custom thumbnail on its verified published video; never uploads a video."""
     return call("retry_youtube_thumbnail", job_id=job_id)
+
+
+@mcp.tool()
+def upload_youtube_captions(job_id: str) -> dict:
+    """Attach the Spanish caption track to the project's verified published video; never uploads a video."""
+    return call("upload_youtube_captions", job_id=job_id)
 
 
 @mcp.tool()

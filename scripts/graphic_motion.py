@@ -60,9 +60,14 @@ def render(engine,spec,folder,digest,font):
                     start=min(start,origin)
                     span=(y+bh if axis=='Y' else x+bw)-start
             boundary=f'{start}+{span}*{ease_out("T",cue,effect_duration)}'
-            # Compute only one grayscale mask plane, not three unchanged RGB
-            # planes per pixel. Preserve the original transparent layer alpha.
-            filters.append(f"color=white:s={w}x{h}:r=24,format=gray,geq=lum='if(lte({axis},{boundary}),255,0)'[mask{i}]")
+            # The reveal is constant along the other axis. Evaluate a strip
+            # and expand it with nearest-neighbour scaling to retain hard edges.
+            mask_width, mask_height = (w, 2) if axis == 'X' else (2, h)
+            filters.append(
+                f"color=white:s={mask_width}x{mask_height}:r=24,format=gray,"
+                f"geq=lum='if(lte({axis},{boundary}),255,0)',"
+                f"scale={w}:{h}:flags=neighbor,format=gray[mask{i}]"
+            )
             filters.append(f'[{i+1}:v]format=rgba,split[image{i}][extract{i}]')
             filters.append(f'[extract{i}]alphaextract[alpha{i}]')
             filters.append(f'[alpha{i}][mask{i}]blend=all_mode=multiply[mergedalpha{i}]')

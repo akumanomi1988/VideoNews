@@ -566,7 +566,7 @@ class VideoAssembler(VideoAssemblerInterface):
                 df.write(f"Command: {' '.join(cmd)}\n\n")
                 df.write(f"Filter complex:\n{';'.join(filters)}\n\n")
 
-            result = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=600)
+            result = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=1800)
             with open(debug_log, 'a', encoding='utf-8') as df:
                 df.write(f"\nExit code: {result.returncode}\n")
                 df.write(f"\nStderr:\n{result.stderr}\n")

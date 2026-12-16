@@ -1,0 +1,634 @@
+{
+  "brief": {
+    "selection_mode": "manual",
+    "selected_story": {
+      "title": "Vivienda y financiación | Tres datos para entender el mercado",
+      "summary": "Archivo de noviembre de 2026. Tres publicaciones del INE sobre ventas, hipotecas y precios muestran indicadores, periodos y comparaciones diferentes.",
+      "primary_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+      "why_selected": "¿Por qué caen las compraventas registradas mientras aumentan las hipotecas?"
+    },
+    "alternatives": [],
+    "verified_sources": [
+      {
+        "title": "Estadística de transmisiones de derechos de la propiedad",
+        "url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "published_at": "2026-11-17",
+        "supports": "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      },
+      {
+        "title": "Índice de Precios de Vivienda, segundo trimestre de 2026",
+        "url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "published_at": "2026-09-07",
+        "supports": "El IPV de la vivienda libre comprada por hogares creció un 12,2 % interanual en el segundo trimestre de 2026. Ajusta cambios en composición y calidad."
+      },
+      {
+        "title": "Estadística de Hipotecas, septiembre de 2026",
+        "url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "published_at": "2026-11-25",
+        "supports": "En septiembre de 2026 se registraron 46.469 hipotecas sobre viviendas, +2,3 % interanual. El interés medio fue 3,05 %. Resultados provisionales."
+      }
+    ],
+    "format": "long",
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 304,
+    "duration_tolerance_seconds": 46,
+    "editorial_format": "DAILY_BRIEF",
+    "editorial_angle": "¿Por qué caen las compraventas registradas mientras aumentan las hipotecas?",
+    "tone": "Castellano directo, preguntas concretas y ejemplos explícitos.",
+    "target_audience": "Personas en España que quieren entender vivienda y economía cotidiana",
+    "language": "es-ES",
+    "narrative_concept": "Archivo de noviembre de 2026. Tres publicaciones del INE sobre ventas, hipotecas y precios muestran indicadores, periodos y comparaciones diferentes.",
+    "opening_hook": "En septiembre de dos mil veintiséis se registraron menos ventas de viviendas que un año antes y más hipotecas sobre viviendas.",
+    "visual_strategy": "Explicaciones visuales y revelaciones ligadas a palabras alineadas.",
+    "image_sources": [
+      "Composiciones originales de GraphicsEngine"
+    ],
+    "destination": "NewSphere",
+    "privacy_status": "private",
+    "approval_status": "approved"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "narration": "En septiembre de dos mil veintiséis se registraron menos ventas de viviendas que un año antes y más hipotecas sobre viviendas. A primera vista parece que una cifra se ha equivocado. El tercer dato, el índice de precios del trimestre anterior, ayuda a ordenar la lectura. Cada publicación cuenta una parte distinta del mercado. Pongamos a cada una su nombre y su fecha.",
+      "visual_prompt": "Landscape 16:9. A cartoon analyst sits at a kitchen table and sorts three objects into adjacent zones: a small house, a sheet of papers and a price tag. Large expressions, clear staging, tactile desk with warm practical light. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Tres datos que miden cosas distintas",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Ventas de vivienda",
+          "phrase": "menos ventas",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        },
+        {
+          "text": "Hipotecas sobre viviendas",
+          "phrase": "más hipotecas",
+          "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1",
+          "seconds": 1.8
+        },
+        {
+          "text": "Índice de precios",
+          "phrase": "índice de precios",
+          "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "narration": "Primera noticia. Las compraventas inscritas en el registro bajaron un trece coma cuatro por ciento frente a septiembre del año anterior. El recuento provisional fue de cincuenta y cuatro mil quinientas cuarenta y ocho. Es una fotografía de la actividad inscrita. La fecha de inscripción puede ir después del momento en que las partes acordaron la compraventa. Esa diferencia importa cuando intentamos ordenar los acontecimientos de un mes.",
+      "visual_prompt": "Gráfico original. La primera publicación cuenta ventas",
+      "visual_concept": "La primera publicación cuenta ventas",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-03",
+      "narration": "Una comparación con el año anterior pone septiembre al lado de septiembre. La comparación mensual lo pone al lado de agosto. En esas dos columnas aparecen una caída anual y una subida mensual del diez coma seis por ciento. Las dos salen del mismo recuento. La próxima vez que leas que las operaciones suben o bajan, busca la fecha de la barra con la que se comparan.",
+      "visual_prompt": "Gráfico original. El calendario cambia la lectura",
+      "visual_concept": "El calendario cambia la lectura",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-04",
+      "narration": "Segunda noticia. La estadística de hipotecas de septiembre registra cuarenta y seis mil cuatrocientas sesenta y nueve constituidas sobre viviendas. Son un dos coma tres por ciento más que un año antes. La garantía hipotecaria es la vivienda. Aquí el registro está contando hipotecas constituidas, de modo que la unidad estadística es distinta a la de una compraventa. Vale la pena mantener las dos notas separadas en la pantalla.",
+      "visual_prompt": "Gráfico original. La segunda noticia cuenta préstamos",
+      "visual_concept": "La segunda noticia cuenta préstamos",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se registraron 46.469 hipotecas sobre viviendas, +2,3 % interanual. El interés medio fue 3,05 %. Resultados provisionales."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-05",
+      "narration": "Pensemos en dos operaciones imaginarias. Una familia compra un piso con sus ahorros y la venta puede quedar inscrita sin que se constituya una hipoteca. Otra escritura registra un préstamo con garantía hipotecaria. La estadística de hipotecas observa la garantía constituida. Además, los registros pueden incorporar documentos en momentos distintos. Por eso las dos series sirven para seguir tendencias con sus propias definiciones. Restar sus totales del mes sería mezclar universos.",
+      "visual_prompt": "Landscape 16:9. A lively hand-inked comparison without letters: on the left a cheerful buyer puts a stack of coins beside a little model house, on the right a borrower and a clerk point at the mortgage papers of another simple model house. Wide staged composition, clean separation, all props era-neutral cartoon shapes. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Cuándo las dos cifras se separan",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se registraron 46.469 hipotecas sobre viviendas, +2,3 % interanual. El interés medio fue 3,05 %. Resultados provisionales."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Compra sin constituir hipoteca",
+          "phrase": "con sus ahorros",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        },
+        {
+          "text": "Préstamo con garantía hipotecaria",
+          "phrase": "registra un préstamo",
+          "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1",
+          "seconds": 1.8
+        },
+        {
+          "text": "Documentos en momentos distintos",
+          "phrase": "momentos distintos",
+          "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-06",
+      "narration": "El tipo medio de las hipotecas sobre viviendas fue del tres coma cero cinco por ciento. Esa media describe las operaciones recogidas por el INE, y resume condiciones diferentes en un único número. Para comparar dos ofertas de verdad hacen falta otros elementos, como el capital, el plazo, las comisiones y los gastos incorporados. La media ayuda a colocar una cifra en contexto. La cuota de una oferta requiere sus condiciones completas.",
+      "visual_prompt": "Gráfico original. Cómo leer el interés medio",
+      "visual_concept": "Cómo leer el interés medio",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se registraron 46.469 hipotecas sobre viviendas, +2,3 % interanual. El interés medio fue 3,05 %. Resultados provisionales."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-07",
+      "narration": "La tercera noticia viene de otra publicación. En el segundo trimestre de dos mil veintiséis, el índice de precios de vivienda subió un doce coma dos por ciento respecto al mismo trimestre del año anterior. El índice sigue las compras de vivienda libre por hogares y ajusta la composición y la calidad. Eso permite seguir precios con un criterio constante cuando cambia el peso de los tipos de vivienda que se venden. Dentro del mismo trimestre, la vivienda nueva subió un siete coma cuatro por ciento respecto a un año antes. En la de segunda mano, el incremento fue del doce coma nueve. Es una diferencia entre dos grupos de viviendas, en el mismo periodo y bajo el mismo indicador. El índice agregado puede ser útil para ver la dirección general, y el desglose revela cuánto cambia la lectura al elegir un grupo.",
+      "visual_prompt": "Gráfico original. Tercera noticia: el precio",
+      "visual_concept": "Tercera noticia: el precio",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "El IPV de la vivienda libre comprada por hogares creció un 12,2 % interanual en el segundo trimestre de 2026. Ajusta cambios en composición y calidad.",
+        "En el segundo trimestre de 2026 el IPV anual fue +7,4 % en nueva y +12,9 % en segunda mano."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-08",
+      "narration": "La serie de precios que acabamos de citar abarca abril, mayo y junio. Las compraventas y las hipotecas que hemos citado corresponden a septiembre. Si dibujo tres flechas juntas y olvido el calendario, puedo sugerir que los precios cambiaron justo cuando cambiaron las ventas. Con estos datos esa conexión queda abierta. Para estudiarla habría que usar series del mismo periodo, y mirar si el ámbito territorial y las definiciones permiten compararlas.",
+      "visual_prompt": "Gráfico original. El trimestre y el mes",
+      "visual_concept": "El trimestre y el mes",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "El IPV de la vivienda libre comprada por hogares creció un 12,2 % interanual en el segundo trimestre de 2026. Ajusta cambios en composición y calidad."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-09",
+      "narration": "Si estás siguiendo una compra, las tres estadísticas te permiten hacer preguntas distintas. Las compraventas indican cuánta actividad hubo. Las hipotecas describen financiación con una garantía concreta. El índice muestra cómo evolucionó el precio de un conjunto de viviendas. Una dirección útil consiste en buscar primero el municipio o el área que te interesa y luego el periodo. Después toca comprobar si hay datos comparables para lo que quieres saber.",
+      "visual_prompt": "Gráfico original. Tres preguntas para una decisión",
+      "visual_concept": "Tres preguntas para una decisión",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-10",
+      "narration": "Hay una última distinción que ayuda a seguir las próximas publicaciones. Una nota provisional puede revisarse. Un dato de un solo mes se entiende mejor cuando lo comparas con otros meses de la misma serie. Si cambian varias cifras a la vez, la tarea es formular una pregunta y reunir observaciones que puedan contestarla. Por ejemplo, qué pasó con el registro de ventas y con los precios de una zona a lo largo del mismo trimestre.",
+      "visual_prompt": "Gráfico original. Qué cambios seguir",
+      "visual_concept": "Qué cambios seguir",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-11",
+      "narration": "Las tres publicaciones se pueden leer juntas cuando se mantiene visible qué cuenta cada una y de qué fecha procede. Saber eso permite plantear una pregunta mejor sobre vivienda. Si quieres seguir la parte del registro, tienes una explicación de las compraventas de septiembre en NewSphere. Allí se desarrolla el intervalo entre la escritura y su inscripción y por qué importa al leer este dato.",
+      "visual_prompt": "Landscape 16:9. A cheerful Rubber Hose archivist places the folded report on the left end of a real desk. Reserve the right half as quiet cream wall for a YouTube Studio end screen. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Para seguir con el registro",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Siguiente vídeo: compraventas de septiembre",
+          "phrase": "tienes una explicación",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        }
+      ]
+    }
+  ],
+  "graphics": [
+    {
+      "scene_id": "scene-02",
+      "specification": {
+        "kind": "fact_card",
+        "title": "La primera publicación cuenta ventas",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "−13,4 % respecto a septiembre de 2025",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "54.548 inscripciones",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "La estadística usa la inscripción",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          }
+        ],
+        "cue_phrases": [
+          "trece coma cuatro por ciento",
+          "cincuenta y cuatro mil quinientas cuarenta y ocho",
+          "fecha de inscripción"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-03",
+      "specification": {
+        "kind": "fact_card",
+        "title": "El calendario cambia la lectura",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Anual: septiembre frente a septiembre",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Mensual: septiembre frente a agosto",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "+10,6 % mensual",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          }
+        ],
+        "cue_phrases": [
+          "año anterior",
+          "comparación mensual",
+          "diez coma seis por ciento"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-04",
+      "specification": {
+        "kind": "fact_card",
+        "title": "La segunda noticia cuenta préstamos",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "46.469 hipotecas sobre viviendas",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          },
+          {
+            "label": "+2,3 % anual",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          },
+          {
+            "label": "Unidad: hipoteca constituida",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "cuarenta y seis mil cuatrocientas sesenta y nueve",
+          "dos coma tres por ciento",
+          "unidad estadística"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-06",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Cómo leer el interés medio",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Septiembre: 3,05 % de interés medio",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          },
+          {
+            "label": "La media resume distintas operaciones",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          },
+          {
+            "label": "Una oferta tiene capital, plazo y gastos",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "tres coma cero cinco por ciento",
+          "condiciones diferentes",
+          "el capital el plazo"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-07",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Tercera noticia: el precio",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Segundo trimestre de 2026",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "+12,2 % en el índice anual",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Ajuste por composición y calidad",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Vivienda nueva: +7,4 % anual",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Segunda mano: +12,9 % anual",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "segundo trimestre de dos mil veintiséis",
+          "doce coma dos por ciento",
+          "la composición y la calidad",
+          "siete coma cuatro por ciento",
+          "doce coma nueve"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-08",
+      "specification": {
+        "kind": "timeline",
+        "title": "El trimestre y el mes",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Abril–junio: precios",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Septiembre: operaciones e hipotecas",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Compara periodos y zonas equivalentes",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "abril mayo y junio",
+          "corresponden a septiembre",
+          "mismo periodo"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-09",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Tres preguntas para una decisión",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Actividad: cuántas operaciones",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Financiación: hipotecas constituidas",
+            "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1"
+          },
+          {
+            "label": "Precio: evolución de un índice",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "cuánta actividad hubo",
+          "una garantía concreta",
+          "evolucionó el precio"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-10",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Qué cambios seguir",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Notas provisionales: posibles revisiones",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Usa varios meses de una misma serie",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Pregunta por zona y trimestre",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          }
+        ],
+        "cue_phrases": [
+          "puede revisarse",
+          "otros meses",
+          "una zona"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Vivienda y financiación | Tres datos para entender el mercado",
+    "description": "Archivo de noviembre de 2026. Tres publicaciones del INE sobre ventas, hipotecas y precios muestran indicadores, periodos y comparaciones diferentes.\n\nPiloto editorial local. Los periodos de referencia figuran en pantalla.\n\nInstituto Nacional de Estadística (INE) · 2026-11-17 · Estadística de transmisiones de derechos de la propiedad — https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757\nInstituto Nacional de Estadística (INE) · 2026-09-07 · Índice de Precios de Vivienda, segundo trimestre de 2026 — https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1\nInstituto Nacional de Estadística (INE) · 2026-11-25 · Estadística de Hipotecas, septiembre de 2026 — https://www.ine.es/dyngs/Prensa/H0926.htm?print=1\n\nGuion, narración y gráficos de NewSphere.\n\n#Vivienda #Economía #NewSphere",
+    "tags": [
+      "vivienda",
+      "hipotecas",
+      "compraventas",
+      "precio de la vivienda",
+      "mercado inmobiliario",
+      "estadística INE",
+      "España",
+      "financiación",
+      "economía doméstica",
+      "NewSphere"
+    ],
+    "hashtags": [
+      "Vivienda",
+      "Economía",
+      "NewSphere"
+    ],
+    "thumbnail_concept": "Composición Rubber Hose con un sujeto, un gesto y un rótulo corto.",
+    "thumbnail_text": "VENTAS E HIPOTECAS",
+    "thumbnail_scene_id": "scene-05",
+    "thumbnail_layout": "rubber_hose",
+    "thumbnail_concepts": [
+      "Composición Rubber Hose con un sujeto, un gesto y un rótulo corto.",
+      "Tres recortes de datos con fechas visibles y una pregunta central."
+    ],
+    "title_candidates": [
+      "Vivienda y financiación | Tres datos para entender el mercado",
+      "¿Por qué bajan las compraventas y suben las hipotecas?",
+      "Vivienda en España | Menos ventas registradas y más hipotecas"
+    ],
+    "language": "es",
+    "category_id": "25",
+    "contains_synthetic_media": false
+  },
+  "continuation": {
+    "related_project_id": "8d154b25b3e1444a90ac21c1124d7213",
+    "relationship": "Explica cómo se construye la primera serie del resumen y por qué importa el registro.",
+    "playlist_id": "PLFQi1I0_QMoo"
+  },
+  "generate_illustrations": true,
+  "chapters": [
+    {
+      "scene_id": "scene-01",
+      "title": "El mercado en tres cifras"
+    },
+    {
+      "scene_id": "scene-02",
+      "title": "Compraventas inscritas"
+    },
+    {
+      "scene_id": "scene-04",
+      "title": "Hipotecas constituidas sobre viviendas"
+    },
+    {
+      "scene_id": "scene-07",
+      "title": "Precios por tipo de vivienda"
+    },
+    {
+      "scene_id": "scene-09",
+      "title": "Cómo usar las tres series"
+    }
+  ],
+  "editorial_review": {
+    "question": "¿Por qué caen las compraventas registradas mientras aumentan las hipotecas?",
+    "answer": "Ventas, hipotecas y precios observan unidades y periodos distintos.",
+    "change": "El INE publicó resultados de ventas, hipotecas y precios con direcciones diferentes.",
+    "why_it_matters": "Leerlos juntos exige alinear las unidades antes de interpretar una contradicción.",
+    "caveats": "Operaciones e hipotecas son provisionales. El IPV citado cubre el segundo trimestre.",
+    "beats": [
+      {
+        "scene_id": "scene-01",
+        "phrase": "menos ventas",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Tres datos que miden cosas distintas"
+      },
+      {
+        "scene_id": "scene-02",
+        "phrase": "trece coma cuatro por ciento",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "La primera publicación cuenta ventas"
+      },
+      {
+        "scene_id": "scene-03",
+        "phrase": "año anterior",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "El calendario cambia la lectura"
+      },
+      {
+        "scene_id": "scene-04",
+        "phrase": "cuarenta y seis mil cuatrocientas sesenta y nueve",
+        "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1",
+        "new_information": "La segunda noticia cuenta préstamos"
+      },
+      {
+        "scene_id": "scene-05",
+        "phrase": "con sus ahorros",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Cuándo las dos cifras se separan"
+      },
+      {
+        "scene_id": "scene-06",
+        "phrase": "tres coma cero cinco por ciento",
+        "source_url": "https://www.ine.es/dyngs/Prensa/H0926.htm?print=1",
+        "new_information": "Cómo leer el interés medio"
+      },
+      {
+        "scene_id": "scene-07",
+        "phrase": "segundo trimestre de dos mil veintiséis",
+        "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+        "new_information": "Tercera noticia: el precio"
+      },
+      {
+        "scene_id": "scene-08",
+        "phrase": "abril mayo y junio",
+        "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+        "new_information": "El trimestre y el mes"
+      },
+      {
+        "scene_id": "scene-09",
+        "phrase": "cuánta actividad hubo",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Tres preguntas para una decisión"
+      },
+      {
+        "scene_id": "scene-10",
+        "phrase": "puede revisarse",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Qué cambios seguir"
+      },
+      {
+        "scene_id": "scene-11",
+        "phrase": "tienes una explicación",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Para seguir con el registro"
+      }
+    ]
+  }
+}

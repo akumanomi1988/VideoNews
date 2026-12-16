@@ -1,4 +1,4 @@
-"""Isolated CPU synthesis and acoustic forced alignment of a known transcript.
+"""Isolated narration synthesis and acoustic forced alignment of a known transcript.
 
 No ASR transcript substitution, proportional timing or implicit provider fallback.
 Run with the optional voice runtime, never import its dependencies in Studio.
@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import time
 from pathlib import Path
 
@@ -113,31 +114,55 @@ def timestamp(seconds):
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 
 
+def _voicebox_audio(target, text, speed):
+    import numpy as np
+    from voicebox_client import synthesize_chunk
+
+    rate = 24000
+    tempo = ["-af", f"atempo={speed}"] if speed != 1 else []
+    # Use the same PCM format for every chunk irrespective of Voicebox's engine.
+    # Do not truncate here: align_words reports an oversized chunk explicitly.
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "wav", "-i", "pipe:0",
+         *tempo, "-ar", str(rate), "-ac", "1", "-f", "f32le", "pipe:1"],
+        input=synthesize_chunk(target, text), capture_output=True, timeout=60, check=True,
+    )
+    return np.frombuffer(result.stdout, dtype="<f4").copy(), rate
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--request", type=Path, required=True)
     args = parser.parse_args()
     request = json.loads(args.request.read_text(encoding="utf-8"))
     import numpy as np
-    import onnxruntime as ort
     import soundfile as sf
-    from kokoro_onnx import Kokoro
     from faster_whisper import WhisperModel
     from faster_whisper.tokenizer import Tokenizer
     from download_local_voice import ASSETS, checksum
     folder = Path(request["output_dir"])
     models = Path(request["model_dir"])
     started = time.perf_counter()
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = 4
-    options.inter_op_num_threads = 1
-    model_path = models / "kokoro-v1.0.onnx"
-    for name, expected in ASSETS.items():
-        if checksum(models / name) != expected:
-            raise RuntimeError(f"Kokoro model asset failed its pinned checksum: {name}")
-    session = ort.InferenceSession(str(model_path), sess_options=options,
-                                  providers=["CPUExecutionProvider"])
-    engine = Kokoro.from_session(session, str(models / "voices-v1.0.bin"))
+    target = request.get("voicebox")
+    if target:
+        provider = "voicebox"
+        cache_source = ["voicebox", target["url"], target["profile_id"], target.get("profile_revision")]
+    else:
+        import onnxruntime as ort
+        from kokoro_onnx import Kokoro
+
+        provider = "kokoro"
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
+        options.inter_op_num_threads = 1
+        model_path = models / "kokoro-v1.0.onnx"
+        for name, expected in ASSETS.items():
+            if checksum(models / name) != expected:
+                raise RuntimeError(f"Kokoro model asset failed its pinned checksum: {name}")
+        session = ort.InferenceSession(str(model_path), sess_options=options,
+                                      providers=["CPUExecutionProvider"])
+        engine = Kokoro.from_session(session, str(models / "voices-v1.0.bin"))
+        cache_source = str(model_path)  # Preserve existing Kokoro chunk keys.
     aligner = WhisperModel(request["alignment_model"], device="cpu", compute_type="int8",
                            cpu_threads=4, download_root=str(models / "alignment"),
                            local_files_only=True)
@@ -152,7 +177,7 @@ def main():
     while index < len(texts):
         text = texts[index]
         key = hashlib.sha256(json.dumps([text, request["voice"], request["speed"],
-                                        str(model_path), request["alignment_model"]]).encode()).hexdigest()
+                                        cache_source, request["alignment_model"]]).encode()).hexdigest()
         wav = chunk_dir / f"{key}.wav"
         cache = wav.with_suffix(".json")
         if wav.is_file() and cache.is_file():
@@ -162,10 +187,13 @@ def main():
             samples, rate = sf.read(wav, dtype="float32")
             local_words = cached["words"]
         else:
-            samples, rate = engine.create(text, voice=request["voice"], speed=request["speed"], lang="es")
+            if target:
+                samples, rate = _voicebox_audio(target, text, request["speed"])
+            else:
+                samples, rate = engine.create(text, voice=request["voice"], speed=request["speed"], lang="es")
             samples = np.asarray(samples, dtype=np.float32)
             if not np.isfinite(samples).all() or len(samples) < rate / 10 or np.max(np.abs(samples)) < 1e-5:
-                raise RuntimeError(f"Invalid or silent Kokoro output in chunk {index}")
+                raise RuntimeError(f"Invalid or silent {provider} output in chunk {index}")
             peak = float(np.max(np.abs(samples)))
             if peak > .98:
                 samples *= .98 / peak
@@ -207,14 +235,17 @@ def main():
     srt = "\n".join(f"{i}\n{timestamp(w['start'])} --> {timestamp(w['end'])}\n{w['word']}\n"
                     for i, w in enumerate(words, 1))
     (folder / "word_boundaries.srt").write_text(srt, encoding="utf-8")
-    report = {"provider": "kokoro", "voice": request["voice"], "speed": request["speed"],
-              "device": "cpu", "sample_rate": rate, "duration_seconds": len(samples) / rate,
+    report = {"provider": provider, "voice": request["voice"], "speed": request["speed"],
+              "sample_rate": rate, "duration_seconds": len(samples) / rate,
               "peak": float(np.max(np.abs(samples))), "word_count": len(words),
-              "model_sha256": ASSETS[model_path.name],
               "alignment": "CTranslate2 Whisper cross-attention DTW on known transcript",
               "alignment_model": request["alignment_model"], "alignment_verified": True,
               "model_load_seconds": loaded - started, "total_seconds": time.perf_counter() - started,
               "regions": regions, "words": words}
+    if target:
+        report.update(location=target["location"], profile_id=target["profile_id"])
+    else:
+        report.update(device="cpu", model_sha256=ASSETS[model_path.name])
     (folder / "voice_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

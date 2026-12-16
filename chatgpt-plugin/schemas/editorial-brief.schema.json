@@ -116,6 +116,23 @@
   },
   "additionalProperties": false,
   "properties": {
+    "editorial_format": {
+      "anyOf": [
+        {
+          "enum": [
+            "DAILY_BRIEF",
+            "DEEP_DIVE",
+            "BREAKING_EXPLAINER"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Editorial Format"
+    },
     "selection_mode": {
       "enum": [
         "manual",
@@ -247,14 +264,11 @@
       "title": "Duration Tolerance Seconds",
       "type": "integer"
     },
-    "editorial_format": {
+    "working_title": {
       "anyOf": [
         {
-          "enum": [
-            "DAILY_BRIEF",
-            "DEEP_DIVE",
-            "BREAKING_EXPLAINER"
-          ],
+          "maxLength": 100,
+          "minLength": 1,
           "type": "string"
         },
         {
@@ -262,7 +276,21 @@
         }
       ],
       "default": null,
-      "title": "Editorial Format"
+      "title": "Working Title"
+    },
+    "editorial_stance": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Editorial Stance"
     }
   },
   "required": [

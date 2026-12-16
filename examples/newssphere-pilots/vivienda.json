@@ -1,0 +1,402 @@
+{
+  "brief": {
+    "selection_mode": "manual",
+    "selected_story": {
+      "title": "Vivienda en España | Qué significa que se vendan menos pisos",
+      "summary": "En septiembre de 2026 se registraron menos ventas de viviendas que un año antes. Explicamos qué mide esa caída y cómo contrastarla con un índice de precios.",
+      "primary_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+      "why_selected": "¿Una caída de compraventas significa que los pisos se están abaratando?"
+    },
+    "alternatives": [],
+    "verified_sources": [
+      {
+        "title": "Estadística de transmisiones de derechos de la propiedad",
+        "url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "published_at": "2026-11-17",
+        "supports": "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      },
+      {
+        "title": "Índice de Precios de Vivienda, segundo trimestre de 2026",
+        "url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "published_at": "2026-09-07",
+        "supports": "El IPV de la vivienda libre comprada por hogares creció un 12,2 % interanual en el segundo trimestre de 2026. Ajusta cambios en composición y calidad."
+      }
+    ],
+    "format": "long",
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 155,
+    "duration_tolerance_seconds": 23,
+    "editorial_format": "BREAKING_EXPLAINER",
+    "editorial_angle": "¿Una caída de compraventas significa que los pisos se están abaratando?",
+    "tone": "Castellano directo, preguntas concretas y ejemplos explícitos.",
+    "target_audience": "Personas en España que quieren entender vivienda y economía cotidiana",
+    "language": "es-ES",
+    "narrative_concept": "En septiembre de 2026 se registraron menos ventas de viviendas que un año antes. Explicamos qué mide esa caída y cómo contrastarla con un índice de precios.",
+    "opening_hook": "En septiembre de dos mil veintiséis se inscribieron menos compraventas de viviendas que un año antes.",
+    "visual_strategy": "Explicaciones visuales y revelaciones ligadas a palabras alineadas.",
+    "image_sources": [
+      "Composiciones originales de GraphicsEngine"
+    ],
+    "destination": "NewSphere",
+    "privacy_status": "private",
+    "approval_status": "approved"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "narration": "En septiembre de dos mil veintiséis se inscribieron menos compraventas de viviendas que un año antes. La caída fue del trece coma cuatro por ciento. Para alguien que busca piso, la pregunta útil es si eso abarata la compra. La respuesta exige mirar también el precio y comprobar de qué periodo hablamos.",
+      "visual_prompt": "Landscape 16:9. A renter with round pie-cut eyes moves a small stylized apartment token from a tabletop stack to a registry tray, with a second tray of simple price tags in the background; close action and practical window light. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Menos operaciones en septiembre",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Septiembre de 2026",
+          "phrase": "septiembre de dos mil veintiséis",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        },
+        {
+          "text": "−13,4 % de compraventas en un año",
+          "phrase": "trece coma cuatro por ciento",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        },
+        {
+          "text": "Comprobar el precio",
+          "phrase": "mirar también el precio",
+          "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "narration": "El registro provisional contó cincuenta y cuatro mil quinientas cuarenta y ocho operaciones. Frente a septiembre de dos mil veinticinco, la actividad bajó. Frente a agosto de dos mil veintiséis, aumentó un diez coma seis por ciento. El mes de referencia decide qué comparación estamos leyendo.",
+      "visual_prompt": "Gráfico original. La misma cifra, dos comparaciones",
+      "visual_concept": "La misma cifra, dos comparaciones",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-03",
+      "narration": "Una operación cuenta una vivienda transmitida que llega al registro. Un precio dice cuánto se pagó por ella. Imagina dos calles con la misma cantidad de ventas. En una se venden pisos pequeños y en la otra cambian de manos viviendas grandes. El contador de ventas quedaría empatado, aunque los importes fueran distintos.",
+      "visual_prompt": "Landscape 16:9. Two broad stacks of little model houses sit side by side on a registry desk while a worried Rubber Hose buyer holds two blank price tags of different shapes. Large character above the thumbnail title zone, clear upper space for overlays. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Operaciones y precios",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Operaciones registradas",
+          "phrase": "una operación cuenta",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        },
+        {
+          "text": "Precio pagado",
+          "phrase": "un precio dice",
+          "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+          "seconds": 1.8
+        },
+        {
+          "text": "Ejemplo: el mismo número de ventas",
+          "phrase": "quedaría empatado",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-04",
+      "narration": "Para seguir el precio, el Instituto Nacional de Estadística usa un índice de viviendas libres compradas por hogares. Ajusta los cambios de composición y calidad. En el segundo trimestre de dos mil veintiséis, ese índice subió un doce coma dos por ciento respecto al año anterior. El periodo de ese índice termina antes de septiembre.",
+      "visual_prompt": "Gráfico original. Qué mide el índice de precios",
+      "visual_concept": "Qué mide el índice de precios",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "El IPV de la vivienda libre comprada por hogares creció un 12,2 % interanual en el segundo trimestre de 2026. Ajusta cambios en composición y calidad."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-05",
+      "narration": "Una cifra cubre de abril a junio. La otra corresponde a septiembre. Además, ambas resumen datos de España. Para explicar lo ocurrido en un municipio durante un trimestre determinado, tocaría reunir una serie de ventas y una serie de precios de esa zona y comprobar cuándo empieza y termina cada observación.",
+      "visual_prompt": "Gráfico original. Qué periodos se pueden comparar",
+      "visual_concept": "Qué periodos se pueden comparar",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "El IPV de la vivienda libre comprada por hogares creció un 12,2 % interanual en el segundo trimestre de 2026. Ajusta cambios en composición y calidad."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-06",
+      "narration": "Si estás siguiendo un mercado concreto, apunta primero el periodo de referencia. Después distingue qué mide la cifra. Las operaciones indican actividad. Los precios de viviendas comparables ayudan a entender cuánto cuesta comprar. Separar estas dos preguntas evita sacar una conclusión sobre el precio a partir de un titular sobre registros.",
+      "visual_prompt": "Gráfico original. Una comprobación práctica",
+      "visual_concept": "Una comprobación práctica",
+      "style": "NewSphere GraphicsEngine",
+      "composition": "Rótulos centrados y área inferior despejada para subtítulos.",
+      "camera_movement": "static",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "data_visualization"
+    },
+    {
+      "id": "scene-07",
+      "narration": "La caída de septiembre describe cuántas compraventas quedaron inscritas en ese periodo. Su utilidad está en medir la actividad y abrir preguntas sobre el mercado. Para ver cómo se lee el registro, en NewSphere tienes una explicación de las compraventas de septiembre y del tiempo que puede separar la firma de la inscripción.",
+      "visual_prompt": "Landscape 16:9. A rubber-limbed archivist sets one folder into a stack at the left of a Registry counter. Leave the right half as quiet parchment-tinted wall for an interactive end-screen card. Clearly non-realistic 1930s Rubber Hose hand-inked cel cartoon, exaggerated flexible limbs and white four-fingered gloves, heavy rounded black outlines, warm cream, mustard and faded teal. Upper space for brief on-screen evidence and quiet lower edge for captions. No typography, letterforms, logos, photography, photorealism or 3D.",
+      "visual_concept": "Cómo se cuentan esas ventas",
+      "style": "RUBBER_HOSE",
+      "composition": "Personajes caricaturescos y composición en profundidad, con márgenes superiores e inferiores para rótulos y subtítulos.",
+      "camera_movement": "slow_push_in",
+      "transition": "dissolve",
+      "documented_facts": [
+        "En septiembre de 2026 se inscribieron 54.548 compraventas de viviendas, un 13,4 % menos que un año antes y un 10,6 % más que en agosto. Dato provisional."
+      ],
+      "visual_type": "illustration",
+      "callouts": [
+        {
+          "text": "Siguiente vídeo: compraventas de septiembre",
+          "phrase": "en newsphere tienes una explicación",
+          "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+          "seconds": 1.8
+        }
+      ]
+    }
+  ],
+  "graphics": [
+    {
+      "scene_id": "scene-02",
+      "specification": {
+        "kind": "fact_card",
+        "title": "La misma cifra, dos comparaciones",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "54.548 operaciones",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Comparación anual: caída",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Comparación mensual: +10,6 %",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          }
+        ],
+        "cue_phrases": [
+          "cincuenta y cuatro mil quinientas cuarenta y ocho",
+          "la actividad bajó",
+          "diez coma seis por ciento"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-04",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Qué mide el índice de precios",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Viviendas libres compradas por hogares",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Ajuste por composición y calidad",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Segundo trimestre de 2026: +12,2 % anual",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "viviendas libres compradas por hogares",
+          "cambios de composición y calidad",
+          "doce coma dos por ciento"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-05",
+      "specification": {
+        "kind": "timeline",
+        "title": "Qué periodos se pueden comparar",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Abril a junio de 2026 · IPV",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          },
+          {
+            "label": "Septiembre de 2026 · Ventas",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Mismo lugar y periodo para comparar",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "abril a junio",
+          "corresponde a septiembre",
+          "de esa zona"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene-06",
+      "specification": {
+        "kind": "fact_card",
+        "title": "Una comprobación práctica",
+        "aspect_ratio": "16:9",
+        "animation": "reveal",
+        "items": [
+          {
+            "label": "Periodo de referencia",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Operaciones como medida de actividad",
+            "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757"
+          },
+          {
+            "label": "Precios de viviendas comparables",
+            "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1"
+          }
+        ],
+        "cue_phrases": [
+          "periodo de referencia",
+          "indican actividad",
+          "precios de viviendas comparables"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Vivienda en España | Qué significa que se vendan menos pisos",
+    "description": "En septiembre de 2026 se registraron menos ventas de viviendas que un año antes. Explicamos qué mide esa caída y cómo contrastarla con un índice de precios.\n\nPiloto editorial local. Los periodos de referencia figuran en pantalla.\n\nInstituto Nacional de Estadística (INE) · 2026-11-17 · Estadística de transmisiones de derechos de la propiedad — https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757\nInstituto Nacional de Estadística (INE) · 2026-09-07 · Índice de Precios de Vivienda, segundo trimestre de 2026 — https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1\n\nGuion, narración y gráficos de NewSphere.\n\n#Vivienda #Economía #NewSphere",
+    "tags": [
+      "vivienda",
+      "mercado inmobiliario",
+      "compraventas de vivienda",
+      "precio vivienda",
+      "España",
+      "INE",
+      "vivienda segunda mano",
+      "estadística de vivienda",
+      "alquiler y vivienda",
+      "NewSphere"
+    ],
+    "hashtags": [
+      "Vivienda",
+      "Economía",
+      "NewSphere"
+    ],
+    "thumbnail_concept": "Composición Rubber Hose con un sujeto, un gesto y un rótulo corto.",
+    "thumbnail_text": "¿BAJAN LOS PISOS?",
+    "thumbnail_scene_id": "scene-03",
+    "thumbnail_layout": "rubber_hose",
+    "thumbnail_concepts": [
+      "Composición Rubber Hose con un sujeto, un gesto y un rótulo corto.",
+      "Contraste entre un contador de viviendas y una etiqueta de precio."
+    ],
+    "title_candidates": [
+      "Vivienda en España | Qué significa que se vendan menos pisos",
+      "¿Se abaratan los pisos cuando cae la compraventa?",
+      "Menos compraventas de vivienda y dos datos que explican el precio"
+    ],
+    "language": "es",
+    "category_id": "25",
+    "contains_synthetic_media": false
+  },
+  "continuation": {
+    "related_project_id": "8d154b25b3e1444a90ac21c1124d7213",
+    "relationship": "Amplía el desglose del registro de compraventas de septiembre de 2026.",
+    "playlist_id": "PLFQi1I0_QMoo"
+  },
+  "generate_illustrations": true,
+  "editorial_review": {
+    "question": "¿Una caída de compraventas significa que los pisos se están abaratando?",
+    "answer": "Una caída de compraventas no basta para saber si baja el precio.",
+    "change": "Bajaron las compraventas registradas de septiembre en términos interanuales.",
+    "why_it_matters": "El titular puede confundirse con un abaratamiento del piso.",
+    "caveats": "Los dos indicadores usan periodos distintos. El dato nacional no describe un inmueble.",
+    "beats": [
+      {
+        "scene_id": "scene-01",
+        "phrase": "septiembre de dos mil veintiséis",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Menos operaciones en septiembre"
+      },
+      {
+        "scene_id": "scene-02",
+        "phrase": "cincuenta y cuatro mil quinientas cuarenta y ocho",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "La misma cifra, dos comparaciones"
+      },
+      {
+        "scene_id": "scene-03",
+        "phrase": "una operación cuenta",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Operaciones y precios"
+      },
+      {
+        "scene_id": "scene-04",
+        "phrase": "viviendas libres compradas por hogares",
+        "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+        "new_information": "Qué mide el índice de precios"
+      },
+      {
+        "scene_id": "scene-05",
+        "phrase": "abril a junio",
+        "source_url": "https://ine.es/dyngs/Prensa/IPV2T26.htm?print=1",
+        "new_information": "Qué periodos se pueden comparar"
+      },
+      {
+        "scene_id": "scene-06",
+        "phrase": "periodo de referencia",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Una comprobación práctica"
+      },
+      {
+        "scene_id": "scene-07",
+        "phrase": "en newsphere tienes una explicación",
+        "source_url": "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736171438&idp=1254735576757",
+        "new_information": "Cómo se cuentan esas ventas"
+      }
+    ]
+  }
+}

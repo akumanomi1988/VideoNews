@@ -96,7 +96,9 @@ truth if an interface changes.
    chosen event and alternatives, verified sources, format/aspect ratio, exact
    target duration and tolerance, angle, tone, audience, language, narrative
    concept, sourced hook, visual strategy, image provenance plan, destination,
-   privacy and approval state. `format` and aspect ratio must agree. The chosen
+   privacy and approval state. Add the optional `working_title` (the YouTube
+   title the opening will read aloud, at most 100 characters) and
+   `editorial_stance` (NewSphere's one-sentence opinion on the sourced facts). `format` and aspect ratio must agree. The chosen
    story's `primary_url` must also appear in `verified_sources`.
 4. If the user delegated selection but not production, persist a proposed brief,
    summarize it and wait for approval. If the user explicitly delegated full
@@ -113,15 +115,20 @@ truth if an interface changes.
 
 ## 4. Write a scene-linked script and storyboard
 
-1. Follow `script-direction.md` and its NewSphere retention structure: open with a
-   one-sentence branded welcome that names the topic without spoiling the payoff,
-   then the sharpest supported tension by ~20 seconds, then one like/subscribe/
-   bell CTA with the "¿qué cambiarías tú?" comment question by ~35 seconds. Put a
-   specific "hoy vamos a ver" roadmap and the first hard fact before ~55 seconds.
-   A second CTA is optional and only after minute two. Resolve the promise and
-   close with a short branded despedida and a final CTA. Write with conviction:
-   human stakes first, concrete verbs, direct address, no fake outrage and no
-   doom adjectives the sources do not support; keep tragic stories respectful.
+1. Follow `script-direction.md`, its editorial line and its NewSphere retention
+   structure for the format: the `working_title` read aloud as the first
+   sentence (daily brief: then "Esto es NewSphere." and a one-line menu;
+   single story: "Bienvenidos a NewSphere." before it; Short: the title-hook and
+   nothing else), the sharpest supported tension with a hint of the stance by
+   ~20 seconds and the first hard fact by ~40. Build at least two sourced itch
+   beats and answer the strongest counter-argument in one line. Resolve the
+   promise, deliver NewSphere's verdict marked as opinion and close with the
+   polarizing question and the only like/subscribe request; `save_script`
+   reports `early_cta`, which must be false. Write with conviction: human stakes first, concrete
+   verbs, direct address, irony or indignation only where the facts justify it;
+   no insults, exact legal status, and keep tragic stories respectful.
+   `save_script` returns `script_diagnostics.opening_reads_title`; fix a false
+   value before voice synthesis.
    Create a source-linked beat map. The active agent writes the Spanish narration;
    `save_script` does not call another LLM. Explain mechanisms and consequences.
    Review the draft for repetition, generic questions and excessive caveats before
@@ -180,16 +187,18 @@ truth if an interface changes.
 
 ## 6. Create voice, acoustic alignment and captions
 
-1. Call `generate_voice(project_id, provider="kokoro", voice="em_alex",
-   speed=1.0)` for the current NewSphere default. This runs on CPU and writes
-   primary PCM/WAV narration. Edge is an explicit alternative; never switch
-   silently if Kokoro or its aligner fails.
+1. Call `generate_voice(project_id, provider="auto", voice="Nuno", speed=1.0)`.
+   Studio tries Voicebox on this PC, then on the private LAN, then local Kokoro.
+   For current NewSphere videos prefer the Spanish male Voicebox profile Nuno;
+   exclude Guille/Guillermo and Dani from automatic selection. Kokoro defaults
+   to male Spanish `em_alex` if Voicebox is unavailable. Both produce PCM/WAV
+   with local acoustic alignment. Report the actual provider, profile and route.
 2. Treat voice synthesis as a long-running job. Poll `get_job`; do not issue a
    second synthesis for the same project while the first is active. On failure,
    inspect job/PID and `voice_report.json`, alignment output, narration WAV and
    preserved completed chunks before deciding whether to resume.
-3. Check persisted `voice_metadata`: provider and voice must be Kokoro/
-   `em_alex`, alignment must be acoustically verified against the known script,
+3. Check persisted `voice_metadata` for the actual provider, voice and route.
+   Alignment must be acoustically verified against the known script,
    and actual narration duration must fall within the approved target tolerance.
    Reject unresolved or low-confidence regions; do not distribute timestamps by
    word count, characters or scene percentages.
@@ -202,11 +211,15 @@ truth if an interface changes.
 
 1. Call `save_youtube_metadata` after applying
    [packaging and SEO guidance](packaging-seo.md). Use a truthful, searchable
-   title of at most 90 characters and opening description lines that stand alone;
-   include 3-5 scope bullets, dated sources, credits
-   and 2-3 clickable hashtags written into the description. Add 10-15 natural
-   Spanish tags (broad, entity, topic, region, brand) under 500 total characters
-   — the current uploader publishes tags but not the separate `hashtags` field.
+   title of at most 90 characters (subject + fact + conflict or verdict) equal to
+   the `working_title` the opening reads, and opening description lines that
+   stand alone; include 3-5 scope bullets, an opinion note, dated sources and
+   credits. Save 2-3 `hashtags`; Studio normalizes them and the uploader appends
+   those missing from the description. Add 10-15 natural Spanish tags (broad,
+   entity, topic, region, brand `NewSphere`) under 500 total characters; tags
+   are never converted into hashtags. Fix every relevant flag in the returned
+   `packaging_diagnostics` (opening reads title, thumbnail label list or
+   unsupported characters, hashtags, tags).
    Keep the authored description around or below 3800 characters because the
    uploader appends channel text, save Spanish language `es`, category, three
    title candidates and two thumbnail concepts, and keep metadata Unicode intact
@@ -214,7 +227,9 @@ truth if an interface changes.
 2. Plan a strong thumbnail composition in the storyboard and name the selected
    source scene using `thumbnail_scene_id`. After metadata is saved and images
    exist, call `create_thumbnail` with `thumbnail_layout="rubber_hose"` for
-   the cream ink card and 3-6 concrete words. `overlay` and `framed` remain
+   the cream ink card and one provocative idea in 2-5 CAPS words (claim,
+   verdict, conflict or pointed question; never `A - B - C` labels and only
+   supported characters). `overlay` and `framed` remain
    valid for specific cases. It creates a 1280×720 thumbnail from a selected
    project scene and authored text. Poll the job and read back the stored
    thumbnail path. Saving metadata again can clear the generated thumbnail path,
@@ -224,10 +239,16 @@ truth if an interface changes.
    without music and record that reason. Never infer a commercial license from
    a filename or a track's presence on disk. No music is preferable to
    unauthorized music.
-4. Call `render_preview`, poll the job and inspect the preview/contact sheet.
+4. Save the final metadata before rendering: the renderer draws the YouTube
+   title as the opening NEWSPHERE headline card over the read title. If the
+   title changes after rendering, `review_video` reports the stale headline and
+   the video must be rendered again. An editorial callout anchored in the first
+   ~2.5 s of narration leaves no room for the headline and fails the render;
+   anchor it later.
+5. Call `render_preview`, poll the job and inspect the preview/contact sheet.
    Then call `render_video` and poll it to completion. Use the normal Studio
    renderer; do not produce a shortcut video outside project services.
-5. Confirm final artifact exists, is readable and has expected 16:9 dimensions,
+6. Confirm final artifact exists, is readable and has expected 16:9 dimensions,
    H.264 video, AAC audio, expected duration, non-silent narration and no
    clipping. Use `ffprobe`/the review report, not only requested render options.
 
@@ -273,6 +294,16 @@ truth if an interface changes.
    about five minutes. If it still reports `failed`, the video is published:
    call `retry_youtube_thumbnail(job_id)`, which only sets the thumbnail on the
    verified upload and never inserts another video.
+   `publish_youtube` also returns `captions_status` for the Spanish caption
+   track built from the verified word boundaries (cues of up to 12 words):
+   `set`, `not_authorized` or `failed`. Captions never block or undo a verified
+   publication. `not_authorized` means the owner has not granted the captions
+   scope yet; report the command in `captions_warning`
+   (`.\.venv\Scripts\python.exe -m scripts.youtube_captions --authorize`) and
+   never open a consent browser from an unattended run. After authorization or
+   a `failed` status, call `upload_youtube_captions(job_id)`; it is idempotent
+   per caption file and never uploads video. It also backfills captions on
+   earlier published projects.
    Report synthetic-media API status only if returned; distinguish the submitted
    YouTube declaration from any value read back through the API.
 4. Confirm retry idempotency with a safe project read or the supported Studio

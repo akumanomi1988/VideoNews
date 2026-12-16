@@ -266,7 +266,7 @@ optional engine is not yet verified. The current production voice is not changed
 silently by installing the isolated audition environment.
 # Kokoro production narration
 
-New narrations default to isolated CPU Kokoro ONNX, `em_alex` at speed 1.0.
+New narrations at speed 1.0 try local Voicebox, LAN Voicebox and then CPU Kokoro ONNX using `em_alex` by default. See [local voice setup](LOCAL_VOICE.md).
 `generate_voice` accepts optional `provider`, `voice`, and `speed`; explicit historic
 Edge voice calls remain compatible. The known transcript is acoustically aligned
 with CTranslate2 Whisper base int8. Missing models or uncertain alignment fail

@@ -79,12 +79,50 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Callout,Arial,58,&H00232327,&H00232327,&H00DCEFFC,&H00232327,-1,0,0,0,100,100,0,0,3,17,0,8,84,84,94,1
+Style: Headline,Arial,62,&H00DCEFFC,&H00DCEFFC,&H00232327,&H00232327,-1,0,0,0,100,100,0,0,3,18,0,7,84,84,70,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    return header + "".join(
-        f"Dialogue: 0,{_ass_time(cue['start'])},{_ass_time(cue['end'])},Callout,,0,0,0,,"
-        f"{{\\fad(140,170)}}{cue['text']}\n"
-        for cue in cues
-    )
+    return header + "".join(_dialogue(cue) for cue in cues)
+
+
+def _dialogue(cue):
+    timing = f"Dialogue: 0,{_ass_time(cue['start'])},{_ass_time(cue['end'])}"
+    if cue.get("style") == "Headline":
+        from scripts.packaging_quality import wrap_headline
+        body = "\\N".join(wrap_headline(cue["text"]))
+        return (f"{timing},Headline,,0,0,0,,{{\\fad(200,260)}}"
+                f"{{\\fs34\\c&H002C5CD6&}}NEWSPHERE\\N{{\\r}}{body}\n")
+    return f"{timing},Callout,,0,0,0,,{{\\fad(140,170)}}{cue['text']}\n"
+
+
+HEADLINE_SECONDS = 8.0
+HEADLINE_MIN_SECONDS = 2.0
+
+
+def opening_headline(project, duration, callouts=()):
+    """Show the YouTube title as an on-screen headline while it is read aloud.
+
+    Returns None for portrait projects or when no title is saved yet. Raises when
+    an early editorial callout leaves no room for a readable headline.
+    """
+    from scripts.packaging_quality import headline_text
+
+    title = project.get("youtube_metadata", {}).get("title", "")
+    if project.get("aspect_ratio") != "16:9" or not title:
+        return None
+    start = 0.2
+    if project.get("word_boundaries"):
+        from scripts.MediaManagers.SRT_Processor import SRTProcessor
+        entries = SRTProcessor(project["word_boundaries"]).parse_srt()
+        if entries:
+            start = max(0.0, entries[0]["start"])
+    end = min(duration, start + HEADLINE_SECONDS)
+    later = [cue["start"] for cue in callouts if cue["start"] >= start]
+    if later:
+        end = min(end, later[0] - 0.1)
+    if any(cue["start"] < start < cue["end"] for cue in callouts) or end - start < HEADLINE_MIN_SECONDS:
+        raise ValueError("The first editorial callout leaves no room for the opening headline; "
+                         f"anchor it at least {HEADLINE_MIN_SECONDS + 0.5:.0f} s after the narration starts")
+    return {"style": "Headline", "text": headline_text(title), "start": start, "end": end}

@@ -17,8 +17,17 @@ point. Render every image in the NewSphere Rubber Hose style: 1930s hand-inked c
 with noodle limbs, white gloves, oval shoes and pie-cut eyes; thick black contours,
 flat cel shading, light halftone, sepia grain and a cream, mustard, terracotta and
 faded-teal palette. Keep that treatment consistent; never mix in photorealism, 3D
-renders or modern vector flat art. People are anonymous vintage cartoon characters,
-never portraits of real identifiable individuals and never caricatures of victims.
+renders or modern vector flat art. Public figures named in the reporting (politicians,
+ministers, spokespeople, officials) may appear as recognisable editorial caricatures in
+this cartoon idiom: keep and exaggerate the features that identify them, but always as a
+hand-inked caricature, never a photorealistic likeness. Private individuals, bystanders,
+minors and victims stay anonymous, and no real person is drawn committing an unsupported
+action or crime.
+Stage every scene as if it had been photographed on location, even when the moment is
+invented: credible room geometry, motivated practical light, people blocking the space with
+clear eyelines, hands doing one specific thing, props at believable scale, and real
+foreground-midground-background depth. An invented scene must read as a real moment in a
+real place, never as a stagey diorama or a figure floating on an empty background.
 Name the exact action and count from the reporting (for example "three red rescue
 boats beside one wooden boat with nineteen passengers") plus three to five sourced
 details: clothing, gear, terrain, weather, hour and the visible consequence. Do not

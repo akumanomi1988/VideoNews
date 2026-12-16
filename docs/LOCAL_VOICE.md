@@ -40,12 +40,43 @@ is not upgraded or modified. Setup does not register a service or paid provider.
 
 ## Production provider and alignment
 
-New Studio narrations default to Kokoro `em_alex`, speed 1.0, CPU. Set
-`TTS_PROVIDER=edge` to explicitly choose the existing network provider. Supported
+New Studio narrations default to `TTS_PROVIDER=auto` at speed 1.0. Studio tries
+the Voicebox desktop API on loopback, then available Voicebox servers in the
+private LAN, then local CPU Kokoro. The current NewSphere preference is the
+Spanish male Voicebox profile `Nuno`; `Guille`/`Guillermo` and `Dani` are excluded
+from automatic selection. Set `VOICEBOX_PROFILE` to the name or ID of another
+preferred Spanish profile and `VOICEBOX_EXCLUDED_PROFILES` to a comma-separated
+list of profiles that must not be used. An explicit per-job voice selection takes
+precedence over the automatic exclusions only when Voicebox is explicitly pinned;
+the normal `auto` route continues to honor the exclusion list.
+Kokoro uses the configured male Spanish voice or `em_alex`. A failed Voicebox
+attempt restarts the full narration with the next provider.
+
+- Local Voicebox defaults to `http://127.0.0.1:17493`. Override it with
+  `VOICEBOX_LOCAL_URL` and keep Voicebox running.
+- On Windows, auto-discovery checks port 17493 on nearby private IPv4 addresses
+  on interfaces with a default gateway. To reach another subnet, an isolated
+  interface or a custom port, set `VOICEBOX_LAN_URLS` to comma-separated HTTP
+  origins using private IPv4 addresses. A remote Voicebox must accept LAN
+  connections. Use this on a trusted LAN because the API can run without
+  authentication and Voicebox receives the narration text. Set
+  `VOICEBOX_DISCOVER_LAN=false` to use only configured LAN addresses.
+- Voicebox uses its saved profile and installed engine via `/generate/stream`.
+  VideoNews sends an empty effects chain, so narration keeps full-band audio
+  instead of the profile's saved character effects. It aligns the returned WAV
+  locally with the same Whisper model it uses for Kokoro. See
+  `voice_report.json` for actual provider/voice and route. See
+  [Voicebox Remote Mode](https://docs.voicebox.sh/overview/remote-mode).
+
+Use `provider="kokoro"` to pin Kokoro or `provider="voicebox"` to require
+Voicebox for an individual job. Set `TTS_PROVIDER=edge` to explicitly choose
+the existing network provider. Supported
 Kokoro voices are `em_alex`, `ef_dora`, and `em_santa`; the MCP call accepts
 `generate_voice(job_id, provider="kokoro", voice="em_alex", speed=1.0)`.
 An existing call with an explicit `es-ES-...Neural` voice still selects Edge.
-There is no automatic fallback when local speech or alignment fails.
+`TTS_PROVIDER=auto` moves to the next Voicebox server and then Kokoro when a
+provider or its alignment fails. Pinning `provider="voicebox"` or
+`provider="kokoro"` fails instead of switching provider.
 
 The isolated worker loads Kokoro and multilingual Whisper base once per job.
 CTranslate2 runs Whisper in CPU int8 mode. Its `align` operation consumes the

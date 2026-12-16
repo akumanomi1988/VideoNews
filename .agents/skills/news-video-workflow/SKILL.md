@@ -15,30 +15,47 @@ canonical plugin instructions and the repeatable production runbook:
    production reference.
 3. Before drafting any narration, read and apply
    `chatgpt-plugin/skills/news-video-workflow/references/script-direction.md`,
-   including its NewSphere voice, entertainment edit, reusable hook, beat-map
-   and script prompt. Narration should be dynamic, passionate, conversational and
-   witty when appropriate; rewrite numerical catalogues and flat exposition before
-   generating voice. Follow its retention structure: one branded welcome sentence
-   naming the story, the sharpest supported tension by ~20 seconds, one
-   like/subscribe/bell CTA with the "¿qué cambiarías tú?" comment question by ~35
-   seconds, a specific "hoy vamos a ver" roadmap and first hard fact before ~55
-   seconds, and a branded despedida with a final CTA. A second CTA is optional and
-   only after minute two. Read the visual and production-standard guidance when
+   including its editorial line, NewSphere voice, entertainment edit, reusable
+   hook, beat-map and script prompt. NewSphere gives the correct sourced facts
+   and then its own declared opinion (`editorial_stance`). The opinion is right
+   of centre: liberal-conservative, belonging to no party, with the central
+   government scrutinised first and the facts never bent. It looks for broken
+   promises, contradictions, who pays, figures that do not add up, double
+   standards and unanswered questions, answers the best counter-argument and
+   closes with a verdict marked as opinion, aimed at decisions and public conduct,
+   never at vulnerable groups or victims. Narration should be dynamic,
+   passionate, conversational and ironic when it fits; rewrite numerical
+   catalogues and flat exposition before generating voice. Follow its retention
+   structure for the format: the video title read aloud as the first sentence
+   (`working_title`, checked as `opening_reads_title`; daily brief: then "Esto es
+   NewSphere." and a one-line menu; single story: "Bienvenidos a NewSphere."
+   before it; Short: the title-hook and nothing else), the sharpest supported
+   tension by ~20 seconds, the first hard fact by ~40, and a closing with the
+   polarizing question and the only like/subscribe request (`early_cta` false).
+   The daily default is a three-story `DAILY_BRIEF` plus at least two 9:16
+   Shorts; pick stories people already argue about (conflict, named public
+   figures, breaking events, technology, games, space) over statistics
+   explainers. Read the visual and production-standard guidance when
    those stages are part of the request.
 4. Before saving titles, descriptions or tags, read and apply
    `chatgpt-plugin/skills/news-video-workflow/references/packaging-seo.md`:
-   searchable subject, honest promise shared by title/thumbnail/opening,
-   title within 90 characters, description opening lines that stand alone,
-   10-15 natural Spanish tags and 2-3 clickable hashtags in the description.
+   provocative, sourced title (subject + fact + conflict or verdict) within 90
+   characters that the opening reads aloud, a thumbnail that says one
+   provocative thing (never a list of labels), description opening lines that
+   repeat the subject, 10-15 natural Spanish tags and 2-3 `hashtags`. Fix the
+   flags in the returned `packaging_diagnostics`.
 5. Before storyboarding, also read
    `chatgpt-plugin/skills/news-video-workflow/references/visual-direction.md`.
    It governs scene illustrations and deterministic GraphicsEngine charts:
    graphics share the RUBBER_HOSE palette and inked paper feel, use a layout
-   that explains the data, and animate only from verified Kokoro cues. For music,
+   that explains the data, and animate only from verified acoustic cues. For music,
    use only an intact, catalog-verified track with explicit commercial rights;
    when one fits, start very quietly (`music_level=0.06`, `ducking=10`), otherwise
-   record no music. Local Spanish Kokoro choices are `ef_dora`, `em_alex` and
-   `em_santa` (default: `em_alex`).
+   record no music. Generate narration with `provider="auto"`. Studio checks
+   local Voicebox, then the private LAN, then local Kokoro. For current NewSphere
+   videos it prefers the Spanish male Voicebox profile Nuno and excludes Guille/
+   Guillermo and Dani from automatic selection; it falls back to `em_alex` if
+   Voicebox is unavailable. Report the actual provider, profile and route.
 
 Use the MCP tools exposed by this repository's configured VideoNews server.
 Start with `studio_status`, then operate one project ID sequentially. Confirm
@@ -77,7 +94,11 @@ global skills as another source of VideoNews policy.
   use the `StylePreset` enum key `RUBBER_HOSE` for NewSphere art, not a display
   label. Write news-specific prompts (who acts, how many, where, when, object,
   visible change, 3-5 sourced details); the preset supplies the 1930s hand-inked
-  look. Use `thumbnail_layout="rubber_hose"` with 3-6 punchy, honest words. A
+  look. Public figures named in the reporting may be drawn as recognisable
+  editorial caricatures in that idiom (exaggerated identifying features, never a
+  photorealistic likeness); private individuals, bystanders, minors and victims
+  stay anonymous. Stage invented scenes as real moments: blocking, eyelines,
+  motivated practical light, believable props and depth, not a stagey diorama. Use `thumbnail_layout="rubber_hose"` with a loud, alarming 2-4 word CAPS bait hook (honest; see packaging-seo.md). A
   rejected style is a preflight failure; check
   `list_assets` before retrying so completed paid assets are not regenerated.
 - **Windows MCP workers must not emit Colorama output.** Colorama may wrap the
@@ -92,12 +113,17 @@ global skills as another source of VideoNews policy.
   exact scene IDs/order with `save_script`, confirm valid assets remain linked,
   and rerun voice once. Never invent word times or start concurrent synthesis.
 - **Packaging is part of the brief, not a label at the end.** Apply
-  `packaging-seo.md`: name the searchable subject, keep the title within 90
-  characters, make the thumbnail and opening promise the same thing, put the
-  entity and topic in the first description lines, keep 10-15 natural Spanish
-  tags under 500 characters, and write 2-3 clickable hashtags into the
-  description (the separate `hashtags` field is not published). Never use
-  invented urgency, fake exclusives, keyword stuffing or claimed metrics.
+  `packaging-seo.md`: settle the title as `working_title` before the script,
+  because the narrator reads it right after the welcome and the renderer draws
+  it as the opening headline card; save metadata before rendering. Keep the
+  title within 90 characters, make thumbnail and opening promise the same thing,
+  put the entity and topic in the first description lines, keep 10-15 natural
+  Spanish tags under 500 characters, and save 2-3 `hashtags` (the uploader
+  appends those missing from the description; tags never become hashtags).
+  `review_video` blocks long-form release when the opening does not read the
+  title, the rendered headline is stale, or the thumbnail text is a label list
+  or uses unsupported characters. Never use invented urgency, fake exclusives,
+  keyword stuffing or claimed metrics.
 - **Use unmarked illustrations and exports.** Keep IA badges out of images,
   thumbnails and renders. Set the YouTube declaration according to
   the packaging guidance, independently from internal asset provenance.
@@ -127,3 +153,9 @@ global skills as another source of VideoNews policy.
   reconcile only an unambiguous matching video ID. A returned thumbnail URL is
   evidence of a thumbnail, but does not by itself prove the API's synthetic
   media flag; report that flag only if observed.
+- **Captions follow the verified upload.** `publish_youtube` reports
+  `captions_status`. On `not_authorized`, tell the owner to run
+  `.\.venv\Scripts\python.exe -m scripts.youtube_captions --authorize` once from
+  the Windows console; never open a consent browser in an unattended run. After
+  that grant, or on `failed`, call `upload_youtube_captions(job_id)`; it never
+  uploads video and can backfill earlier published projects.

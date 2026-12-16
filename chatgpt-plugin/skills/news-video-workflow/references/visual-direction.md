@@ -37,6 +37,10 @@ not a requirement to make every scene a brown sepia postcard.
 
 ## Current NewSphere style: Rubber Hose
 
+Use Rubber Hose for all new NewSphere illustrations. Keep explanatory graphics
+in the same ink-and-paper palette. Represent verified document findings with
+source-linked extracts and original graphics drawn in that treatment.
+
 Pass `style="RUBBER_HOSE"` to `generate_images` and state the intent in each
 `visual_prompt`; the preset supplies the rendering language, not the story.
 
@@ -46,8 +50,15 @@ Pass `style="RUBBER_HOSE"` to `generate_images` and state the intent in each
   sepia grain and soft vignette; cream, mustard, terracotta, faded teal.
 - Every scene keeps this look. Do not mix in photorealism, 3D renders, anime or
   modern vector flat design.
-- People are anonymous vintage cartoon characters, never portraits of real,
-  identifiable individuals and never caricatures of victims or protected groups.
+- Public figures named in the reporting (politicians, ministers, spokespeople,
+  officials) are allowed as **recognisable editorial caricatures** in this cartoon
+  idiom: keep and exaggerate the features that identify them (hairline, beard,
+  glasses, build, posture, signature clothing, tie colour) so a viewer can tell
+  who they are. Always as a hand-inked caricature, never a photorealistic
+  likeness, never a traced photo.
+- Private individuals, bystanders, minors and victims stay anonymous. Never draw a
+  real person committing an unsupported action or crime; the caricature shows only
+  what the sources support.
 - No lettering, logos, watermarks, UI, charts or readable data inside the image;
   add exact numbers and labels through GraphicsEngine.
 - When the story involves death, injury, rescue or distress, keep the frame
@@ -75,8 +86,9 @@ Use this order, one or two sentences per block:
    movement room, subtitle-safe margin.
 5. `[Light, texture, mood]` — motivated light and materials, not a list of
    adjectives.
-6. `[Truth boundary]` — "synthetic illustration, anonymous vintage cartoon
-   characters, no real identifiable people" plus scene-specific exclusions.
+6. `[Truth boundary]` — "synthetic 1930s rubber-hose illustration, recognisable
+   caricature of the public figure named in the story, anonymous bystanders, not
+   documentary footage" plus scene-specific exclusions.
 
 Bad: "A dramatic scene about immigration in Spain. Cinematic, emotional, highly
 detailed."
@@ -94,7 +106,40 @@ If the reporting does not give a detail, do not invent it. Use a functional map,
 timeline or diagram instead; `generate_graphic` keeps exact numbers and
 attribution.
 
-## Prompt construction
+## Stage invented scenes as real moments
+
+An invented scene is allowed; a staged-looking scene is not. Build each frame as if a
+photographer had stood in that room at that hour:
+
+- **Real geometry.** Name the room and its furniture: a press-room desk with two
+  microphones on short stands, a debate set with four lecterns on a lit platform, a
+  consular counter with a glass screen and a stamp pad. Objects sit on surfaces at
+  believable scale, not floating in cream space.
+- **Blocking and eyelines.** Say where each person stands or sits, what they look at and
+  what their hands do: one speaker leaning into a microphone, another turning to face
+  him, a third listening with arms crossed. Bodies overlap and cast contact shadows.
+- **Motivated light.** Light comes from a named source: a studio key light, a window at
+  the left, a hanging bulb, a lamp on the desk. Keep one light logic per frame.
+- **Depth.** Foreground object (a lectern edge, a microphone, a folder), focal subject,
+  background context (a lit backdrop, a corridor, a wall of notices). No empty stage.
+- **Plausible detail.** Use what the reporting gives: press badges as plain shapes,
+  water glasses, folded notes, cables on the floor, an empty chair pushed back. Do not
+  invent readable text, logos or data.
+
+Caricature follows the same staging rules. Draw the public figure as a cartoon person in
+a real place, in a real posture: the same blocking, light and depth as any other scene,
+with their identifying features exaggerated but the body language and setting grounded.
+
+Weak: "Feijóo arguing with Colau, cartoon style, dramatic."
+Strong: "Horizontal 16:9 medium-wide shot of a television debate set: four lecterns in a
+shallow arc on a raised platform under cool key light, one man in a dark suit leaning
+towards a microphone and pointing at the lectern beside him, a woman in a green jacket
+turning towards him with a raised hand, a third figure standing between them; cables
+taped to the platform floor, a blurred lit backdrop behind. Foreground lectern edge,
+midground the three figures, background studio lights. Synthetic 1930s rubber-hose
+illustration, recognisable editorial caricature, no readable text."
+
+
 
 Write prompts in English, with this order:
 
@@ -163,7 +208,7 @@ Motion comes in two levels:
    (0.5 s apart) and then hold. It claims nothing about narration timing, so it
    needs no voice and is the right motion for graphics made before
    `generate_images`. Pass `animation: "none"` only for a deliberate still.
-2. **Narration-timed.** After Kokoro acoustic alignment, upgrade the scenes
+2. **Narration-timed.** After verified acoustic alignment, upgrade the scenes
    where timing teaches something to `reveal`, `bars`, `highlight`, `timeline`,
    `path`, `move` or `before_after`, binding each item to an exact spoken
    `cue_phrase` and occurrence (or verified word index). Never estimate seconds.
